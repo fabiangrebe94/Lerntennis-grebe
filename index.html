@@ -6,215 +6,479 @@
   <title>Lern-Tennis – F. Grebe</title>
   <style>
     :root {
-      --bg: #f4f7f5;
+      --bg-top: #9fd3f5;
+      --bg-mid: #cbe8f2;
+      --bg-bot: #d4efe0;
+      --card: #faf6ee;
       --surface: #ffffff;
-      --ink: #1e293b;
-      --muted: #526071;
-      --accent: #1b5e20;
-      --accent-2: #2e7d32;
-      --border: #dce4df;
-      --radius: 16px;
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --ink: #27302a;
+      --muted: #5c665e;
+      --green: #2e7d32;
+      --green-dark: #1b5e20;
+      --orange: #e65100;
+      --blue: #1565c0;
+      --purple: #6a1b9a;
+      --court: #2e7d32;
+      --court-line: rgba(255, 255, 255, 0.72);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow-card: 0 14px 34px rgba(24, 48, 68, 0.16);
+      --shadow-btn: 0 5px 0 rgba(0, 0, 0, 0.14);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: var(--bg);
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 58%, var(--bg-bot) 100%);
       color: var(--ink);
-      font-family: "Grundschrift", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: "Grundschrift", "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+      padding: 18px 12px 44px;
     }
 
-    .app-shell {
-      max-width: 1040px;
+    .app-wrap {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
     }
 
-    .menu-page { display: none; }
-    .menu-page.active { display: block; }
+    .screen { display: none; }
+    .screen.active { display: block; }
 
-    /* Startseite & Klassenwahl */
-    .hero-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: var(--shadow);
+    .main-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 22px 22px 28px;
+      box-shadow: var(--shadow-card);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      position: relative;
     }
 
-    .scr-title {
-      margin: 0;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      color: var(--accent);
+    /* Obere Leiste wie im Screenshot */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    .logo-sub {
-      margin: 8px 0 0;
-      color: var(--muted);
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-back {
+      background: linear-gradient(180deg, #ff7043, #e64a19);
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
       font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      font-family: inherit;
+    }
+
+    .btn-back:hover { filter: brightness(1.05); }
+
+    .btn-icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #283593;
+      color: #fff;
+      border: 3px solid #9fa8da;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .pill-badge {
+      background: var(--green);
+      color: #fff;
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .btn-start-game {
+      background: linear-gradient(180deg, #43a047, #2e7d32);
+      color: #fff;
+      border: 2px solid #c8e6c9;
+      border-radius: var(--radius-pill);
+      padding: 9px 22px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      font-family: inherit;
+    }
+
+    .btn-start-game:hover { filter: brightness(1.05); }
+
+    /* Startseite */
+    .hero-header {
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      color: var(--green-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-sub {
+      margin: 6px 0 0;
+      font-size: 1.25rem;
+      color: var(--ink);
     }
 
     .kl-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-top: 24px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 560px) {
+      .kl-grid { grid-template-columns: 1fr; }
     }
 
     .kl-tile {
-      background: var(--kc, var(--accent-2));
+      background: var(--kc);
       color: #fff;
       border: 0;
-      border-radius: var(--radius);
-      padding: 22px 14px;
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      gap: 4px;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      font-family: inherit;
     }
 
-    .kl-tile:hover {
-      transform: translateY(-3px);
-      filter: brightness(1.04);
-    }
+    .kl-tile:hover { transform: translateY(-2px); filter: brightness(1.05); }
 
     .kl-num {
-      font-size: 2.2rem;
+      font-size: 2.6rem;
       font-weight: 800;
-      line-height: 1;
+      line-height: 1.05;
     }
 
     .kl-lbl {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 700;
     }
 
-    /* Navigation & Kacheln */
-    .kl-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
+    /* Themen- & Fachkacheln mit farbigem Rahmen */
+    .page-heading {
+      margin: 6px 0 4px;
+      font-size: 2rem;
+      color: var(--green-dark);
     }
 
-    .back-btn {
-      background: var(--surface);
+    .page-sub {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
       color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .back-btn:hover { background: #eef3f0; }
-
-    .kl-badge {
-      background: #e6f2e8;
-      color: var(--accent);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .mode-header h2 {
-      margin: 4px 0 6px;
-      font-size: 1.65rem;
     }
 
     .tile-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 14px;
-      margin-top: 14px;
     }
 
-    .mode-tile {
+    .choice-tile {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 16px;
-      text-align: left;
+      border: 3px solid var(--tc, #42a5f5);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
       cursor: pointer;
-      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+      transition: transform 0.14s ease;
+      font-family: inherit;
     }
 
-    .mode-tile:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent-2);
+    .choice-tile:hover { transform: translateY(-2px); }
+
+    .choice-ico { font-size: 2.2rem; line-height: 1.1; }
+    .choice-lbl { font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+    .choice-sub { font-size: 0.92rem; color: var(--muted); }
+
+    /* Üben allein / Battle zu zweit Ansicht */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 14px 0 10px;
     }
 
-    .tile-ico { font-size: 2rem; line-height: 1.1; }
-    .tile-lbl { font-size: 1.12rem; font-weight: 700; color: var(--ink); }
-    .tile-sub { font-size: 0.9rem; color: var(--muted); }
-
-    /* Arbeitsbereich für die Lernmodule */
-    .tool-panel {
+    .big-mode-btn {
+      width: 100%;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      margin-top: 14px;
-    }
-
-    .btn-pri {
-      background: var(--accent-2);
-      color: #fff;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 1rem;
-      font-weight: 600;
+      border: 3px solid #64b5f6;
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
       cursor: pointer;
-      margin: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+      font-family: inherit;
     }
 
-    .btn-pri:hover { background: var(--accent); }
+    .big-mode-btn:hover { background: #f8fcff; }
 
-    .btn-sec {
-      background: #e2e8f0;
+    .dashed-divider {
+      border: 0;
+      border-top: 2px dashed #c7c3b8;
+      margin: 20px 0 12px;
+    }
+
+    .player-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .player-inputs { grid-template-columns: 1fr; }
+    }
+
+    .player-input {
+      background: #efeae0;
+      border: 1px solid #d4cec0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 1.1rem;
       color: var(--ink);
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin: 4px;
+      font-family: inherit;
     }
 
-    .btn-sec:hover { background: #cbd5e1; }
+    /* Setup-Screen: Geschwindigkeit & Spielziel */
+    .setup-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+      flex-wrap: wrap;
+    }
 
-    /* Zahlzerlegung (Mathe Klasse 1) */
+    .setup-name {
+      min-width: 110px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .range-wrap {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .range-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .speed-val {
+      min-width: 28px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .goal-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .goal-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #d5cfc2;
+      background: #efeae0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .goal-btn.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green-dark);
+    }
+
+    /* Grünes Tennis-Battle-Feld */
+    .tennis-court {
+      background: var(--court);
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--court-line);
+      padding: 16px;
+      color: #fff;
+      position: relative;
+      box-shadow: var(--shadow-card);
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .court-top {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .score-card {
+      min-width: 145px;
+      border-radius: 14px;
+      padding: 8px 14px;
+      text-align: center;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .score-card.p1 { background: #1e88e5; }
+    .score-card.p2 { background: #fb8c00; }
+    .score-num { font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+
+    .turn-pill {
+      background: #fff;
+      color: var(--green-dark);
+      border: 3px solid #8bc34a;
+      border-radius: var(--radius-pill);
+      padding: 6px 20px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: inline-block;
+      margin: 8px auto 0;
+    }
+
+    .court-middle {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 640px) {
+      .court-middle { grid-template-columns: 1fr; }
+    }
+
+    .net-divider {
+      width: 3px;
+      height: 210px;
+      background: var(--court-line);
+      border-left: 2px dashed rgba(255, 255, 255, 0.5);
+    }
+
+    @media (max-width: 640px) {
+      .net-divider { display: none; }
+    }
+
+    .answer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ans-btn {
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+      font-family: inherit;
+    }
+
+    .ans-btn.active-side { border-color: #ffeb3b; box-shadow: 0 0 0 2px #ffeb3b; }
+
+    .court-bottom {
+      text-align: center;
+    }
+
+    .prompt-bubble {
+      background: #ffeb3b;
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 10px 24px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: inline-block;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .goal-footer {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      opacity: 0.92;
+    }
+
+    /* Übungs- & Spezialmodule */
+    .practice-box {
+      background: var(--surface);
+      border: 2px solid #dce4df;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 10px;
+    }
+
     .zerlegung-stage {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: 22px;
       flex-wrap: wrap;
       background: #f4f9f5;
-      border: 1px dashed #9ec5a5;
+      border: 2px dashed #81c784;
       border-radius: 14px;
       padding: 18px;
-      margin: 16px 0;
+      margin: 14px 0;
     }
 
-    .plaettchen-gruppe {
+    .dots-group {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -222,76 +486,86 @@
       justify-content: center;
     }
 
-    .plaettchen {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+    .dot { width: 26px; height: 26px; border-radius: 50%; display: inline-block; }
+    .dot.red { background: #e53935; }
+    .dot.blue { background: #1e88e5; }
+    .dot-sep { width: 4px; height: 54px; background: var(--green); border-radius: 2px; }
 
-    .plaettchen.rot { background: #dc2626; }
-    .plaettchen.blau { background: #2563eb; }
-
-    .trennung {
-      width: 4px;
-      height: 56px;
-      background: var(--accent);
-      border-radius: 2px;
-    }
-
-    .sprachhilfe {
-      background: #fffbeb;
-      border-left: 5px solid #d97706;
+    .word-bank {
+      background: #fff8e1;
+      border-left: 5px solid #ffa000;
       padding: 14px 16px;
       border-radius: 10px;
       font-size: 1.2rem;
       margin: 14px 0;
     }
 
-    /* Flink-Lesediagnose (Deutsch Klasse 1–4) */
-    .flink-feld {
-      min-height: 96px;
+    .flink-stage {
+      min-height: 94px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
+      background: #e3f2fd;
+      border: 2px solid #90caf9;
       border-radius: 14px;
       padding: 16px;
-      margin: 16px 0;
+      margin: 14px 0;
       font-size: 2rem;
       font-weight: 700;
-      color: #1e3a8a;
+      color: #0d47a1;
       text-align: center;
       white-space: pre-wrap;
     }
+
+    .btn-act {
+      background: var(--green);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 4px;
+      font-family: inherit;
+    }
+
+    .btn-act.sec { background: #e0e0e0; color: var(--ink); }
 
     input[type="number"], select {
       padding: 8px 10px;
       font-size: 1.05rem;
       border-radius: 8px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #bdbdbd;
       text-align: center;
+      font-family: inherit;
     }
 
-    /* Footer / Credits */
-    .gs-credit {
-      color: var(--muted);
-      font-size: 0.84rem;
-      line-height: 1.45;
+    .credits {
+      margin-top: 22px;
       text-align: center;
-      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
     }
   </style>
 </head>
 <body>
-<div class="app-shell">
+<div class="app-wrap">
 
-  <!-- STARTSEITE / KLASSENWAHL -->
-  <div class="menu-page active" id="mn-pageK">
-    <div class="hero-box">
-      <h1 class="scr-title">🎾 Lern-Tennis</h1>
-      <p class="logo-sub">Übungsplattform für die Grundschule · F. Grebe</p>
+  <!-- 1. STARTSEITE / KLASSENWAHL -->
+  <section class="screen active" id="scr-klasse">
+    <div class="main-card">
+      <div class="top-bar">
+        <div class="top-left">
+          <button class="btn-icon-circle" id="btn-full-1" title="Vollbild">⛶</button>
+        </div>
+      </div>
+
+      <div class="hero-header">
+        <h1 class="hero-title">🎾 Lern-Tennis</h1>
+        <p class="hero-sub">In welche Klasse gehst du?</p>
+      </div>
 
       <div class="kl-grid">
         <button class="kl-tile" data-klasse="1" style="--kc:#d84315"><span class="kl-num">1</span><span class="kl-lbl">Klasse 1</span></button>
@@ -300,64 +574,192 @@
         <button class="kl-tile" data-klasse="4" style="--kc:#6a1b9a"><span class="kl-num">4</span><span class="kl-lbl">Klasse 4</span></button>
       </div>
 
-      <p class="gs-credit app-copy">Lern-Tennis © 2026 F. Grebe · Alle Rechte vorbehalten</p>
-      <p class="gs-credit" style="margin-top:4px">
-        Schrift: Grundschrift (Beta) © 2011 Grundschulverband e.V. und Wissenschaftliche Einrichtung Laborschule Bielefeld<br>
-        Karten: © GeoBasis-DE / BKG (2021), Datenlizenz Deutschland – Namensnennung 2.0, vereinfacht · Straßen, Wald, Gewässer und Orte: © OpenStreetMap-Mitwirkende (ODbL)
-      </p>
-      <p class="gs-credit app-version" id="app-version">Version 2026-12-16.1</p>
+      <div class="credits">
+        <div>Lern-Tennis © 2026 F. Grebe · Alle Rechte vorbehalten</div>
+        <div style="margin-top:4px">
+          Schrift: Grundschrift (Beta) © 2011 Grundschulverband e.V. und Wissenschaftliche Einrichtung Laborschule Bielefeld<br>
+          Karten: © GeoBasis-DE / BKG (2021), Datenlizenz Deutschland – Namensnennung 2.0, vereinfacht · Straßen, Wald, Gewässer und Orte: © OpenStreetMap-Mitwirkende (ODbL)
+        </div>
+        <div style="margin-top:4px">Version 2026-12-16.4</div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- FACHWAHL -->
-  <div class="menu-page" id="mn-pageF">
-    <div class="kl-bar">
-      <button class="back-btn" data-back="mn-pageK">← Klassenwahl</button>
-      <span class="kl-badge" id="kl-badgeF">Klasse 1</span>
-    </div>
-    <div class="mode-header">
-      <h2>Welches Fach möchtest du wählen?</h2>
-    </div>
-    <div class="tile-grid" id="fach-tiles">
-      <button class="mode-tile" data-fach="mathe">
-        <span class="tile-ico">🔢</span>
-        <span class="tile-lbl">Mathe</span>
-        <span class="tile-sub">Zerlegen, Zahlen &amp; Lernuhr</span>
-      </button>
-      <button class="mode-tile" data-fach="deutsch">
-        <span class="tile-ico">📖</span>
-        <span class="tile-lbl">Deutsch</span>
-        <span class="tile-sub">Flink lesen, Wörter &amp; Sätze</span>
-      </button>
-      <button class="mode-tile" data-fach="su">
-        <span class="tile-ico">🌍</span>
-        <span class="tile-lbl">Sachunterricht</span>
-        <span class="tile-sub">Heimat, Natur &amp; Wissen</span>
-      </button>
-    </div>
-  </div>
+  <!-- 2. FACHWAHL (alle Fächer sofort frei anwählbar; Sachunterricht in Klasse 1 entfernt) -->
+  <section class="screen" id="scr-fach">
+    <div class="main-card">
+      <div class="top-bar">
+        <div class="top-left">
+          <button class="btn-back" data-go="scr-klasse">&lt; Zurück</button>
+          <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
+        </div>
+        <span class="pill-badge" id="badge-fach">Klasse 1</span>
+      </div>
 
-  <!-- THEMENWAHL -->
-  <div class="menu-page" id="mn-pageT">
-    <div class="kl-bar">
-      <button class="back-btn" id="th-zurueck" data-back="mn-pageF">← Fach ändern</button>
-      <span class="kl-badge" id="kl-badge3">Klasse 1 · Mathe</span>
+      <h2 class="page-heading">Fächer</h2>
+      <p class="page-sub">Welches Fach möchtest du wählen?</p>
+      <div class="tile-grid" id="fach-grid"></div>
     </div>
-    <div class="mode-header">
-      <h2 id="th-head">Mathe</h2>
-    </div>
-    <p class="logo-sub" id="th-frage" style="text-align:left;margin-top:0">Welches Thema möchtest du lernen?</p>
-    <div class="tile-grid" id="th-tiles"></div>
-  </div>
+  </section>
 
-  <!-- ÜBUNGSANSICHT -->
-  <div class="menu-page" id="mn-pageU">
-    <div class="kl-bar">
-      <button class="back-btn" data-back="mn-pageT">← Themen</button>
-      <span class="kl-badge" id="kl-badgeU">Klasse 1 · Mathe</span>
+  <!-- 3. THEMENWAHL -->
+  <section class="screen" id="scr-thema">
+    <div class="main-card">
+      <div class="top-bar">
+        <div class="top-left">
+          <button class="btn-back" data-go="scr-fach">&lt; Zurück</button>
+          <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
+        </div>
+        <span class="pill-badge" id="badge-thema">Klasse 1 · Deutsch</span>
+      </div>
+
+      <h2 class="page-heading" id="thema-heading">Deutsch</h2>
+      <p class="page-sub">Welches Thema möchtest du lernen?</p>
+      <div class="tile-grid" id="thema-grid"></div>
     </div>
-    <div class="tool-panel" id="tool-container"></div>
-  </div>
+  </section>
+
+  <!-- 4. ÜBEN ALLEIN / BATTLE ZU ZWEIT -->
+  <section class="screen" id="scr-modus">
+    <div class="main-card">
+      <div class="top-bar">
+        <div class="top-left">
+          <button class="btn-back" data-go="scr-thema">&lt; Zurück</button>
+          <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
+        </div>
+        <span class="pill-badge" id="badge-modus">Klasse 1 · Deutsch</span>
+      </div>
+
+      <h2 class="page-heading" id="modus-thema-title">Anlaute</h2>
+
+      <div class="section-label">🏋️ <strong>Üben</strong> <span style="font-weight:400;font-size:1.1rem">allein</span></div>
+      <button class="big-mode-btn" id="btn-go-ueben" style="--tc:#42a5f5">
+        <span class="choice-ico" id="ueben-ico">🔤</span>
+        <span class="choice-lbl" id="ueben-lbl">Anlaute</span>
+      </button>
+
+      <hr class="dashed-divider" />
+
+      <div class="section-label">🎾 <strong>Battle</strong> <span style="font-weight:400;font-size:1.1rem">zu zweit</span></div>
+      <div class="player-inputs">
+        <input type="text" class="player-input" id="input-p1" value="Spieler 1" placeholder="Spieler 1" />
+        <input type="text" class="player-input" id="input-p2" value="Spieler 2" placeholder="Spieler 2" />
+      </div>
+      <button class="big-mode-btn" id="btn-go-battle-setup" style="--tc:#42a5f5">
+        <span class="choice-ico" id="battle-ico">🔤</span>
+        <span class="choice-lbl" id="battle-lbl">Anlaute</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 5. BATTLE-SETUP (Geschwindigkeit 1–10 für Spieler 1 & 2 + Spielziel) -->
+  <section class="screen" id="scr-setup">
+    <div class="main-card">
+      <div class="top-bar">
+        <div class="top-left">
+          <button class="btn-back" data-go="scr-modus">&lt; Zurück</button>
+          <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
+        </div>
+        <button class="btn-start-game" id="btn-start-match">Spiel starten 🎾</button>
+      </div>
+
+      <h2 class="page-heading"><span id="setup-ico">🔤</span> <span id="setup-title">Anlaute</span></h2>
+
+      <div class="section-label" style="font-size:1.25rem">Geschwindigkeit</div>
+      <div class="setup-row">
+        <span class="setup-name" id="lbl-speed-p1">Spieler 1</span>
+        <span>🐢</span>
+        <div class="range-wrap">
+          <input type="range" id="slider-p1" min="1" max="10" value="3" />
+        </div>
+        <span>🐇</span>
+        <span class="speed-val" id="val-speed-p1">3</span>
+      </div>
+
+      <div class="setup-row">
+        <span class="setup-name" id="lbl-speed-p2">Spieler 2</span>
+        <span>🐢</span>
+        <div class="range-wrap">
+          <input type="range" id="slider-p2" min="1" max="10" value="3" />
+        </div>
+        <span>🐇</span>
+        <span class="speed-val" id="val-speed-p2">3</span>
+      </div>
+
+      <div class="section-label" style="font-size:1.25rem">Spielziel</div>
+      <div class="goal-row" id="goal-buttons">
+        <button class="goal-btn active" data-goal="3">3</button>
+        <button class="goal-btn" data-goal="5">5</button>
+        <button class="goal-btn" data-goal="7">7</button>
+        <button class="goal-btn" data-goal="10">10</button>
+        <button class="goal-btn" data-goal="15">15</button>
+        <button class="goal-btn" data-goal="20">20</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TENNIS-BATTLE-FELD -->
+  <section class="screen" id="scr-battle">
+    <div class="main-card" style="padding:14px">
+      <div class="top-bar" style="margin-bottom:10px">
+        <div class="top-left">
+          <button class="btn-back" data-go="scr-setup">&lt; Zurück</button>
+          <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
+        </div>
+        <div class="top-left">
+          <button class="btn-icon-circle" id="btn-pause" title="Pause">❚❚</button>
+          <button class="btn-icon-circle" id="btn-reset-match" title="Neu starten">↻</button>
+        </div>
+      </div>
+
+      <div class="tennis-court">
+        <div>
+          <div class="court-top">
+            <div class="score-card p1">
+              <div id="court-name-p1">Spieler 1</div>
+              <div class="score-num" id="court-score-p1">0</div>
+              <div id="court-dots-p1">○○○</div>
+            </div>
+            <div class="score-card p2">
+              <div id="court-name-p2">Spieler 2</div>
+              <div class="score-num" id="court-score-p2">0</div>
+              <div id="court-dots-p2">○○○</div>
+            </div>
+          </div>
+          <div style="text-align:center">
+            <div class="turn-pill" id="court-turn">Du bist dran!</div>
+          </div>
+        </div>
+
+        <div class="court-middle">
+          <div class="answer-col" id="col-left"></div>
+          <div class="net-divider"></div>
+          <div class="answer-col" id="col-right"></div>
+        </div>
+
+        <div class="court-bottom">
+          <div class="prompt-bubble" id="court-prompt">🐝 _iene</div>
+          <div class="goal-footer" id="court-goal-text">BIS 3 PUNKTE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ÜBUNGSANSICHT -->
+  <section class="screen" id="scr-ueben">
+    <div class="main-card">
+      <div class="top-bar">
+        <div class="top-left">
+          <button class="btn-back" data-go="scr-modus">&lt; Zurück</button>
+          <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
+        </div>
+        <span class="pill-badge" id="badge-ueben">Üben</span>
+      </div>
+
+      <h2 class="page-heading" id="ueben-heading">Üben</h2>
+      <div class="practice-box" id="ueben-panel"></div>
+    </div>
+  </section>
 
 </div>
 
@@ -365,346 +767,498 @@
   'use strict';
 
   var KLASSE = 1;
-  var st = { fach: 'mathe', thema: null };
+  var FACH = 'deutsch';
+  var THEMA = null;
   var flinkTimer = null;
 
+  var battle = {
+    p1Name: 'Spieler 1',
+    p2Name: 'Spieler 2',
+    speed1: 3,
+    speed2: 3,
+    goal: 3,
+    score: [0, 0],
+    turn: 0, // 0 = Spieler 1, 1 = Spieler 2
+    paused: false,
+    currentQ: null
+  };
+
   // Bereinigtes Themenverzeichnis:
-  // - Kein Riesenrad (rr-mathe / rr-deutsch entfernt)
-  // - Kein Lüdenscheid (geo-lu entfernt)
-  // - Keine Rezepte (rezept entfernt)
-  // - Neu: Zahlzerlegung (Klasse 1), Flink ab Klasse 1, Lernuhr in Klasse 2 & 3
+  // - Kein Riesenrad, keine Rezepte, kein Lüdenscheid, kein Sachunterricht in Klasse 1
+  // - Neu: Zahlzerlegung (Kl. 1), Rechnen bis 20 mit/ohne Übergang, Flink ab Kl. 1, Lernuhr in Kl. 2 & 3
   const THEMEN = [
     // Mathe
-    { f: 'mathe', pr: 'zerlegung', ico: '🧩', lbl: 'Zahlzerlegung', sub: 'Zerlegen bis 10 mit Wortspeicher', klassen: [1], type: 'zerlegung' },
-    { f: 'mathe', pr: 'mathe', ico: '➕', lbl: 'Rechnen im Zahlenraum', sub: 'Plus, Minus & Zahlenblick', klassen: [1, 2, 3, 4], type: 'info' },
-    { f: 'mathe', pr: 'verliebt', ico: '💛', lbl: 'Verliebte Zahlen', sub: 'Partnerzahlen sicher finden', klassen: [1, 2], type: 'info' },
-    { f: 'mathe', pr: 'uhr', ico: '🕒', lbl: 'Die Lernuhr', sub: 'Uhrzeiten ablesen & einstellen', klassen: [2, 3], type: 'uhr' },
+    { f: 'mathe', pr: 'zerlegung', ico: '🧩', lbl: 'Zahlzerlegung', sub: 'Zerlegen bis 10 mit Wortspeicher', color: '#42a5f5', klassen: [1], type: 'zerlegung' },
+    { f: 'mathe', pr: 'rechnen20', ico: '➕➖', lbl: 'Rechnen bis 20', sub: 'Plus & Minus · mit/ohne Übergang', color: '#ef5350', klassen: [1, 2], type: 'rechnen20' },
+    { f: 'mathe', pr: 'mathe', ico: '🔢', lbl: 'Zahlen & Rechnen', sub: 'Aufgaben im Zahlenraum', color: '#66bb6a', klassen: [1, 2, 3, 4], type: 'standard' },
+    { f: 'mathe', pr: 'verliebt', ico: '💛', lbl: 'Verliebte Zahlen', sub: 'Partnerzahlen finden', color: '#ffa726', klassen: [1, 2], type: 'standard' },
+    { f: 'mathe', pr: 'uhr', ico: '🕒', lbl: 'Die Lernuhr', sub: 'Uhrzeiten ablesen', color: '#ab47bc', klassen: [2, 3], type: 'uhr' },
 
     // Deutsch
-    { f: 'deutsch', pr: 'flink-wort', ico: '⚡', lbl: 'Flink: Wörter', sub: 'Wörter blitzschnell lesen', klassen: [1], type: 'flink-wort' },
-    { f: 'deutsch', pr: 'flink-satz', ico: '⚡', lbl: 'Flink: Sätze & Fragen', sub: 'Satzlänge wählen & Fragen lösen', klassen: [2, 3, 4], type: 'flink-satz' },
-    { f: 'deutsch', pr: 'anlaute', ico: '🔤', lbl: 'Anlaute & Laute', sub: 'Laute hören und zuordnen', klassen: [1, 2], type: 'info' },
-    { f: 'deutsch', pr: 'silben', ico: '👏', lbl: 'Silben & Rechtschreibung', sub: 'Silben schwingen & sicher schreiben', klassen: [1, 2, 3, 4], type: 'info' },
-    { f: 'deutsch', pr: 'wortarten', ico: '🏷️', lbl: 'Wortarten', sub: 'Nomen, Verben, Adjektive & mehr', klassen: [2, 3, 4], type: 'info' },
-    { f: 'deutsch', pr: 'satzarten', ico: '✏️', lbl: 'Satzarten & Satzzeichen', sub: 'Aussage-, Frage- & Ausrufesatz', klassen: [2, 3, 4], type: 'info' },
-    { f: 'deutsch', pr: 'zeitformen', ico: '⏳', lbl: 'Zeitformen', sub: 'Präsens, Präteritum & Perfekt', klassen: [3, 4], type: 'info' },
+    { f: 'deutsch', pr: 'flink-wort', ico: '⚡', lbl: 'Flink: Wörter', sub: 'Wörter blitzschnell lesen', color: '#42a5f5', klassen: [1], type: 'flink-wort' },
+    { f: 'deutsch', pr: 'flink-satz', ico: '⚡', lbl: 'Flink: Sätze & Fragen', sub: 'Satzlänge wählen & Fragen lösen', color: '#26a69a', klassen: [2, 3, 4], type: 'flink-satz' },
+    { f: 'deutsch', pr: 'anlaute', ico: '🔤', lbl: 'Anlaute', sub: 'Anfangslaute hören', color: '#42a5f5', klassen: [1, 2], type: 'standard' },
+    { f: 'deutsch', pr: 'silben', ico: '👏', lbl: 'Silben', sub: 'Silben schwingen', color: '#ef5350', klassen: [1, 2, 3, 4], type: 'standard' },
+    { f: 'deutsch', pr: 'sbauto', ico: '🎰', lbl: 'Silbenautomat', sub: 'Silben kombinieren', color: '#66bb6a', klassen: [1, 2, 3], type: 'standard' },
+    { f: 'deutsch', pr: 'wortarten', ico: '🏷️', lbl: 'Wortarten', sub: 'Nomen, Verben, Adjektive', color: '#ffa726', klassen: [2, 3, 4], type: 'standard' },
+    { f: 'deutsch', pr: 'satzarten', ico: '✏️', lbl: 'Satzarten', sub: 'Satzzeichen & Satzarten', color: '#ab47bc', klassen: [2, 3, 4], type: 'standard' },
+    { f: 'deutsch', pr: 'zeitformen', ico: '⏳', lbl: 'Zeitformen', sub: 'Vergangenheit & Gegenwart', color: '#5c6bc0', klassen: [3, 4], type: 'standard' },
 
-    // Sachunterricht (ohne Lüdenscheid)
-    { f: 'su', pr: 'geo-de', ico: '🗺️', lbl: 'Deutschland', sub: 'Bundesländer & Landeshauptstädte', klassen: [3, 4], type: 'info' },
-    { f: 'su', pr: 'geo-nb', ico: '🧭', lbl: 'Nachbarländer', sub: 'Nachbarn in Europa entdecken', klassen: [4], type: 'info' },
-    { f: 'su', pr: 'geo-wi', ico: '🌿', lbl: 'Natur & Wissen', sub: 'Lebensräume, Tiere & Pflanzen', klassen: [1, 2, 3, 4], type: 'info' },
-    { f: 'su', pr: 'geo-pl', ico: '🪐', lbl: 'Weltraum & Planeten', sub: 'Unser Sonnensystem erforschen', klassen: [3, 4], type: 'info' },
-    { f: 'su', pr: 'suchsel', ico: '🔎', lbl: 'Suchsel', sub: 'Begriffe suchen und entdecken', klassen: [1, 2, 3, 4], type: 'info' },
-    { f: 'su', pr: 'geo-mk', ico: '🏛️', lbl: 'Heimat & Umgebung', sub: 'Orte & Besonderheiten entdecken', klassen: [3, 4], type: 'info' }
+    // Sachunterricht (ab Klasse 2, ohne Lüdenscheid)
+    { f: 'su', pr: 'geo-de', ico: '🗺️', lbl: 'Deutschland', sub: 'Bundesländer & Hauptstädte', color: '#42a5f5', klassen: [3, 4], type: 'standard' },
+    { f: 'su', pr: 'geo-nb', ico: '🧭', lbl: 'Nachbarländer', sub: 'Nachbarn in Europa', color: '#66bb6a', klassen: [4], type: 'standard' },
+    { f: 'su', pr: 'geo-wi', ico: '🌿', lbl: 'Natur & Wissen', sub: 'Tiere, Pflanzen & Lebensräume', color: '#ffa726', klassen: [2, 3, 4], type: 'standard' },
+    { f: 'su', pr: 'geo-pl', ico: '🪐', lbl: 'Planeten', sub: 'Unser Sonnensystem', color: '#ab47bc', klassen: [3, 4], type: 'standard' },
+    { f: 'su', pr: 'suchsel', ico: '🔎', lbl: 'Suchsel', sub: 'Wörter suchen', color: '#ef5350', klassen: [2, 3, 4], type: 'standard' },
+    { f: 'su', pr: 'geo-mk', ico: '🏛️', lbl: 'Heimat & Kreis', sub: 'Orte in der Umgebung', color: '#26a69a', klassen: [3, 4], type: 'standard' }
   ];
 
-  function showMenuPage(id) {
+  function goScreen(id) {
     clearInterval(flinkTimer);
-    document.querySelectorAll('.menu-page').forEach(p => p.classList.remove('active'));
-    const target = document.getElementById(id);
-    if (target) target.classList.add('active');
-    if (window.lternTextGrößeAnpassen) window.lternTextGrößeAnpassen();
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
   }
 
-  document.querySelectorAll('[data-back]').forEach(btn => {
-    btn.addEventListener('click', () => showMenuPage(btn.dataset.back));
+  document.querySelectorAll('[data-go]').forEach(btn => {
+    btn.addEventListener('click', () => goScreen(btn.dataset.go));
   });
 
+  document.querySelectorAll('.btn-full, #btn-full-1').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen && document.exitFullscreen().catch(() => {});
+      }
+    });
+  });
+
+  // Klassenwahl
   document.querySelectorAll('.kl-tile').forEach(tile => {
     tile.addEventListener('click', () => {
       KLASSE = parseInt(tile.dataset.klasse, 10);
-      document.getElementById('kl-badgeF').textContent = 'Klasse ' + KLASSE;
-      showMenuPage('mn-pageF');
+      document.getElementById('badge-fach').textContent = 'Klasse ' + KLASSE;
+      renderFaecher();
+      goScreen('scr-fach');
     });
   });
 
-  document.querySelectorAll('#fach-tiles .mode-tile').forEach(tile => {
-    tile.addEventListener('click', () => {
-      st.fach = tile.dataset.fach;
-      renderThemenMenu();
-      showMenuPage('mn-pageT');
-    });
-  });
+  // Fächer (sofort frei anwählbar; Sachunterricht in Klasse 1 entfernt)
+  function renderFaecher() {
+    const grid = document.getElementById('fach-grid');
+    grid.innerHTML = '';
+    const faecher = [
+      { id: 'mathe', ico: '🔢', lbl: 'Mathe', sub: 'Zerlegen, bis 20 & Uhr', color: '#42a5f5', klassen: [1, 2, 3, 4] },
+      { id: 'deutsch', ico: '📖', lbl: 'Deutsch', sub: 'Flink lesen, Laute & Sätze', color: '#ef5350', klassen: [1, 2, 3, 4] },
+      { id: 'su', ico: '🌍', lbl: 'Sachunterricht', sub: 'Natur, Heimat & Wissen', color: '#66bb6a', klassen: [2, 3, 4] }
+    ];
 
-  function renderThemenMenu() {
-    const fachNamen = { mathe: 'Mathe', deutsch: 'Deutsch', su: 'Sachunterricht' };
-    document.getElementById('th-head').textContent = fachNamen[st.fach];
-    document.getElementById('kl-badge3').textContent = 'Klasse ' + KLASSE + ' · ' + fachNamen[st.fach];
-
-    const box = document.getElementById('th-tiles');
-    box.innerHTML = '';
-
-    const passende = THEMEN.filter(t => t.f === st.fach && t.klassen.includes(KLASSE));
-    passende.forEach(t => {
+    faecher.filter(f => f.klassen.includes(KLASSE)).forEach(f => {
       const btn = document.createElement('button');
-      btn.className = 'mode-tile';
-      btn.innerHTML = `<span class="tile-ico">${t.ico}</span><span class="tile-lbl">${t.lbl}</span><span class="tile-sub">${t.sub}</span>`;
-      btn.addEventListener('click', () => openThema(t));
-      box.appendChild(btn);
+      btn.className = 'choice-tile';
+      btn.style.setProperty('--tc', f.color);
+      btn.innerHTML = `<span class="choice-ico">${f.ico}</span><span class="choice-lbl">${f.lbl}</span><span class="choice-sub">${f.sub}</span>`;
+      btn.addEventListener('click', () => {
+        FACH = f.id;
+        renderThemen();
+        goScreen('scr-thema');
+      });
+      grid.appendChild(btn);
     });
   }
 
-  function openThema(t) {
-    const fachNamen = { mathe: 'Mathe', deutsch: 'Deutsch', su: 'Sachunterricht' };
-    document.getElementById('kl-badgeU').textContent = 'Klasse ' + KLASSE + ' · ' + fachNamen[t.f] + ' · ' + t.lbl;
-    const panel = document.getElementById('tool-container');
-    showMenuPage('mn-pageU');
+  // Themenwahl
+  function renderThemen() {
+    const namen = { mathe: 'Mathe', deutsch: 'Deutsch', su: 'Sachunterricht' };
+    document.getElementById('thema-heading').textContent = namen[FACH];
+    document.getElementById('badge-thema').textContent = `Klasse ${KLASSE} · ${namen[FACH]}`;
 
-    if (t.type === 'zerlegung') {
-      renderZerlegung(panel);
-    } else if (t.type === 'flink-wort') {
-      renderFlinkWort(panel);
-    } else if (t.type === 'flink-satz') {
-      renderFlinkSatz(panel);
-    } else if (t.type === 'uhr') {
-      renderLernuhr(panel);
-    } else {
-      panel.innerHTML = `<h3>${t.ico} ${t.lbl}</h3><p>${t.sub}</p><p style="color:var(--muted)">Dieses Thema ist für <strong>Klasse ${KLASSE}</strong> freigeschaltet.</p>`;
-    }
+    const grid = document.getElementById('thema-grid');
+    grid.innerHTML = '';
+
+    THEMEN.filter(t => t.f === FACH && t.klassen.includes(KLASSE)).forEach(t => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-tile';
+      btn.style.setProperty('--tc', t.color);
+      btn.innerHTML = `<span class="choice-ico">${t.ico}</span><span class="choice-lbl">${t.lbl}</span><span class="choice-sub">${t.sub}</span>`;
+      btn.addEventListener('click', () => openModusScreen(t));
+      grid.appendChild(btn);
+    });
   }
 
-  // --- 1. ZAHLZERLEGUNG (Mathe Klasse 1, ZR bis 10, mit Wortspeicher) ---
+  // Üben allein / Battle zu zweit
+  function openModusScreen(t) {
+    THEMA = t;
+    const namen = { mathe: 'Mathe', deutsch: 'Deutsch', su: 'Sachunterricht' };
+    document.getElementById('badge-modus').textContent = `Klasse ${KLASSE} · ${namen[t.f]}`;
+    document.getElementById('modus-thema-title').textContent = t.lbl;
+    document.getElementById('ueben-ico').textContent = t.ico;
+    document.getElementById('ueben-lbl').textContent = t.lbl;
+    document.getElementById('battle-ico').textContent = t.ico;
+    document.getElementById('battle-lbl').textContent = t.lbl;
+    goScreen('scr-modus');
+  }
+
+  document.getElementById('btn-go-ueben').addEventListener('click', () => {
+    document.getElementById('badge-ueben').textContent = `Klasse ${KLASSE} · ${THEMA.lbl}`;
+    document.getElementById('ueben-heading').textContent = `${THEMA.ico} ${THEMA.lbl} – Üben`;
+    renderUebenPanel(document.getElementById('ueben-panel'), THEMA);
+    goScreen('scr-ueben');
+  });
+
+  document.getElementById('btn-go-battle-setup').addEventListener('click', () => {
+    battle.p1Name = (document.getElementById('input-p1').value || 'Spieler 1').trim();
+    battle.p2Name = (document.getElementById('input-p2').value || 'Spieler 2').trim();
+    document.getElementById('setup-ico').textContent = THEMA.ico;
+    document.getElementById('setup-title').textContent = THEMA.lbl;
+    document.getElementById('lbl-speed-p1').textContent = battle.p1Name;
+    document.getElementById('lbl-speed-p2').textContent = battle.p2Name;
+    goScreen('scr-setup');
+  });
+
+  // Geschwindigkeit 1–10 (Schildkröte 1 bis Hase 10)
+  document.getElementById('slider-p1').addEventListener('input', e => {
+    battle.speed1 = parseInt(e.target.value, 10);
+    document.getElementById('val-speed-p1').textContent = battle.speed1;
+  });
+
+  document.getElementById('slider-p2').addEventListener('input', e => {
+    battle.speed2 = parseInt(e.target.value, 10);
+    document.getElementById('val-speed-p2').textContent = battle.speed2;
+  });
+
+  // Spielziel (3, 5, 7, 10, 15, 20)
+  document.querySelectorAll('.goal-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.goal-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      battle.goal = parseInt(btn.dataset.goal, 10);
+    });
+  });
+
+  // Tennis-Battle starten
+  document.getElementById('btn-start-match').addEventListener('click', () => {
+    startNewMatch();
+    goScreen('scr-battle');
+  });
+
+  document.getElementById('btn-reset-match').addEventListener('click', startNewMatch);
+  document.getElementById('btn-pause').addEventListener('click', () => {
+    battle.paused = !battle.paused;
+    document.getElementById('court-turn').textContent = battle.paused
+      ? 'Pause'
+      : `${battle.turn === 0 ? battle.p1Name : battle.p2Name} ist dran!`;
+  });
+
+  function startNewMatch() {
+    battle.score = [0, 0];
+    battle.turn = 0;
+    battle.paused = false;
+    nextBattleRound();
+  }
+
+  function makeBattleQuestion() {
+    if (THEMA.type === 'zerlegung') {
+      const tot = Math.floor(Math.random() * 6) + 5;
+      const a = Math.floor(Math.random() * (tot - 1)) + 1;
+      const b = tot - a;
+      const opts = [String(b), String((b % 9) + 1), String(((b + 2) % 9) + 1), String(((b + 4) % 9) + 1)];
+      return { prompt: `${tot} = ${a} + ?`, answer: String(b), options: shuffle(opts) };
+    }
+    if (THEMA.type === 'rechnen20') {
+      const a = Math.floor(Math.random() * 14) + 3;
+      const b = Math.floor(Math.random() * 6) + 1;
+      const res = a + b <= 20 ? a + b : a - b;
+      const sym = a + b <= 20 ? '+' : '-';
+      const opts = [String(res), String(res + 1), String(Math.max(0, res - 1)), String(res + 2)];
+      return { prompt: `${a} ${sym} ${b} = ?`, answer: String(res), options: shuffle(opts) };
+    }
+    if (THEMA.type === 'uhr') {
+      const h = Math.floor(Math.random() * 12) + 1;
+      const m = ['00', '30'][Math.floor(Math.random() * 2)];
+      const txt = `${h}:${m} Uhr`;
+      return { prompt: `🕒 ${txt}`, answer: txt, options: shuffle([txt, `${(h % 12) + 1}:${m} Uhr`, `${h}:${m === '00' ? '30' : '00'} Uhr`, `${((h + 1) % 12) + 1}:00 Uhr`]) };
+    }
+    const samples = [
+      { prompt: '🐝 _iene', answer: 'B', options: ['B', 'P', 'F', 'J'] },
+      { prompt: '☀️ _onne', answer: 'S', options: ['S', 'M', 'T', 'L'] },
+      { prompt: '🎈 _allon', answer: 'B', options: ['B', 'D', 'G', 'K'] }
+    ];
+    return samples[Math.floor(Math.random() * samples.length)];
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function nextBattleRound() {
+    battle.currentQ = makeBattleQuestion();
+    renderBattleCourt();
+  }
+
+  function renderBattleCourt() {
+    document.getElementById('court-name-p1').textContent = battle.p1Name;
+    document.getElementById('court-name-p2').textContent = battle.p2Name;
+    document.getElementById('court-score-p1').textContent = battle.score[0];
+    document.getElementById('court-score-p2').textContent = battle.score[1];
+    document.getElementById('court-dots-p1').textContent = '●'.repeat(Math.min(battle.score[0], battle.goal)) + '○'.repeat(Math.max(0, battle.goal - battle.score[0]));
+    document.getElementById('court-dots-p2').textContent = '●'.repeat(Math.min(battle.score[1], battle.goal)) + '○'.repeat(Math.max(0, battle.goal - battle.score[1]));
+    document.getElementById('court-turn').textContent = `${battle.turn === 0 ? battle.p1Name : battle.p2Name} ist dran!`;
+    document.getElementById('court-prompt').textContent = battle.currentQ.prompt;
+    document.getElementById('court-goal-text').textContent = `BIS ${battle.goal} PUNKTE`;
+
+    const left = document.getElementById('col-left');
+    const right = document.getElementById('col-right');
+    left.innerHTML = '';
+    right.innerHTML = '';
+
+    const leftColors = ['#5d4037', '#37474f', '#6a1b9a', '#455a64'];
+    const rightColors = ['#d32f2f', '#1976d2', '#7b1fa2', '#00796b'];
+
+    battle.currentQ.options.forEach((opt, idx) => {
+      const b1 = document.createElement('button');
+      b1.className = 'ans-btn' + (battle.turn === 0 ? ' active-side' : '');
+      b1.style.background = leftColors[idx % leftColors.length];
+      b1.textContent = opt;
+      b1.addEventListener('click', () => handleBattleAnswer(0, opt));
+      left.appendChild(b1);
+
+      const b2 = document.createElement('button');
+      b2.className = 'ans-btn' + (battle.turn === 1 ? ' active-side' : '');
+      b2.style.background = rightColors[idx % rightColors.length];
+      b2.textContent = opt;
+      b2.addEventListener('click', () => handleBattleAnswer(1, opt));
+      right.appendChild(b2);
+    });
+  }
+
+  function handleBattleAnswer(playerIdx, chosen) {
+    if (battle.paused) return;
+    if (chosen === battle.currentQ.answer) {
+      battle.score[playerIdx] += 1;
+      if (battle.score[playerIdx] >= battle.goal) {
+        const winner = playerIdx === 0 ? battle.p1Name : battle.p2Name;
+        document.getElementById('court-turn').textContent = `🏆 ${winner} hat gewonnen!`;
+        renderBattleCourt();
+        return;
+      }
+    }
+    battle.turn = battle.turn === 0 ? 1 : 0;
+    nextBattleRound();
+  }
+
+  // Übungs-Panel für Spezialmodule (Zahlzerlegung, Rechnen bis 20, Flink ab Kl. 1, Lernuhr Kl. 2 & 3)
+  function renderUebenPanel(panel, t) {
+    clearInterval(flinkTimer);
+    if (t.type === 'zerlegung') return renderZerlegung(panel);
+    if (t.type === 'rechnen20') return renderRechnen20(panel);
+    if (t.type === 'flink-wort') return renderFlinkWort(panel);
+    if (t.type === 'flink-satz') return renderFlinkSatz(panel);
+    if (t.type === 'uhr') return renderLernuhr(panel);
+
+    panel.innerHTML = `
+      <p>Hier trainierst du <strong>${t.lbl}</strong> in <strong>Klasse ${KLASSE}</strong> in Ruhe allein.</p>
+      <div class="flink-stage" style="font-size:1.4rem">${t.ico} ${t.sub}</div>
+      <button class="btn-act" onclick="renderUebenPanel(document.getElementById('ueben-panel'), THEMA)">Neue Übung</button>
+    `;
+  }
+
   function renderZerlegung(panel) {
-    const gesamt = Math.floor(Math.random() * 6) + 5; // 5 bis 10
+    const gesamt = Math.floor(Math.random() * 6) + 5; // 5..10
     const teilA = Math.floor(Math.random() * (gesamt - 1)) + 1;
     const teilB = gesamt - teilA;
 
-    const rotePunkte = Array(teilA).fill('<span class="plaettchen rot"></span>').join('');
-    const blauePunkte = Array(teilB).fill('<span class="plaettchen blau"></span>').join('');
-
     panel.innerHTML = `
-      <h3>🧩 Zahlzerlegung im Zahlenraum bis 10</h3>
       <p>Zerlege die Zahl <strong>${gesamt}</strong> in zwei Teile.</p>
-
       <div class="zerlegung-stage">
-        <div class="plaettchen-gruppe">${rotePunkte}</div>
-        <div class="trennung"></div>
-        <div class="plaettchen-gruppe" id="teilB-gruppe" style="filter:blur(7px);cursor:pointer" onclick="this.style.filter='none'" title="Zum Nachsehen klicken">${blauePunkte}</div>
+        <div class="dots-group">${Array(teilA).fill('<span class="dot red"></span>').join('')}</div>
+        <div class="dot-sep"></div>
+        <div class="dots-group" id="z-blue" style="filter:blur(7px);cursor:pointer" onclick="this.style.filter='none'">${Array(teilB).fill('<span class="dot blue"></span>').join('')}</div>
       </div>
-
-      <div class="sprachhilfe">
+      <div class="word-bank">
         🗣️ <strong>Wortspeicher:</strong><br>
-        „Ich zerlege <strong>${gesamt}</strong> in <strong>${teilA}</strong> und <input type="number" id="zerl-eingabe" min="0" max="10" style="width:72px">.“
+        „Ich zerlege <strong>${gesamt}</strong> in <strong>${teilA}</strong> und <input type="number" id="z-in" min="0" max="10" style="width:72px">.“
       </div>
-
-      <button class="btn-pri" id="zerl-pruefen">Überprüfen</button>
-      <button class="btn-sec" id="zerl-vorlesen">🔊 Satz vorlesen</button>
-      <button class="btn-sec" id="zerl-neu">Neue Zerlegung</button>
-      <p id="zerl-feedback" style="font-weight:700;margin-top:12px"></p>
+      <button class="btn-act" id="z-chk">Prüfen</button>
+      <button class="btn-act sec" id="z-spk">🔊 Vorlesen</button>
+      <button class="btn-act sec" id="z-nxt">Neue Zerlegung</button>
+      <p id="z-fb" style="font-weight:700;margin-top:10px"></p>
     `;
 
-    document.getElementById('zerl-pruefen').addEventListener('click', () => {
-      const wert = parseInt(document.getElementById('zerl-eingabe').value, 10);
-      const fb = document.getElementById('zerl-feedback');
-      document.getElementById('teilB-gruppe').style.filter = 'none';
-      if (wert === teilB) {
-        fb.style.color = '#15803d';
-        fb.textContent = `Richtig! Ich zerlege ${gesamt} in ${teilA} und ${teilB}.`;
-      } else {
-        fb.style.color = '#b91c1c';
-        fb.textContent = `Noch nicht ganz. Zähle die blauen Plättchen auf der rechten Seite.`;
-      }
+    document.getElementById('z-chk').addEventListener('click', () => {
+      const val = parseInt(document.getElementById('z-in').value, 10);
+      document.getElementById('z-blue').style.filter = 'none';
+      const fb = document.getElementById('z-fb');
+      fb.style.color = val === teilB ? '#2e7d32' : '#c62828';
+      fb.textContent = val === teilB
+        ? `Richtig! Ich zerlege ${gesamt} in ${teilA} und ${teilB}.`
+        : `Noch nicht ganz – zähle die blauen Plättchen (${teilB}).`;
     });
 
-    document.getElementById('zerl-vorlesen').addEventListener('click', () => {
+    document.getElementById('z-spk').addEventListener('click', () => {
       if ('speechSynthesis' in window) {
         const u = new SpeechSynthesisUtterance(`Ich zerlege ${gesamt} in ${teilA} und ${teilB}.`);
         u.lang = 'de-DE';
-        u.rate = 0.9;
         window.speechSynthesis.speak(u);
       }
     });
 
-    document.getElementById('zerl-neu').addEventListener('click', () => renderZerlegung(panel));
+    document.getElementById('z-nxt').addEventListener('click', () => renderZerlegung(panel));
   }
 
-  // --- 2. FLINK WÖRTER (Deutsch Klasse 1) ---
-  const FLINK_WOERTER = ['Schrank', 'Blume', 'Tafel', 'Stift', 'Fenster', 'Brille', 'Wolke', 'Traktor'];
+  var r20 = { op: 'gemischt', ueb: 'gemischt' };
+  function renderRechnen20(panel) {
+    const ops = r20.op === 'gemischt' ? ['+', '-'] : [r20.op];
+    let aufg = { text: '7 + 5 = ?', ans: 12, info: 'mit Übergang' };
+    for (let i = 0; i < 120; i++) {
+      const op = ops[Math.floor(Math.random() * ops.length)];
+      if (op === '+') {
+        const a = Math.floor(Math.random() * 19) + 1;
+        const b = Math.floor(Math.random() * (20 - a)) + 1;
+        const mit = ((a % 10) + b) > 10;
+        if (r20.ueb === 'ohne' && mit) continue;
+        if (r20.ueb === 'mit' && !mit) continue;
+        aufg = { text: `${a} + ${b} = ?`, ans: a + b, info: mit ? 'mit Übergang' : 'ohne Übergang' };
+        break;
+      } else {
+        const a = Math.floor(Math.random() * 19) + 2;
+        const b = Math.floor(Math.random() * (a - 1)) + 1;
+        const mit = (a % 10) < b;
+        if (r20.ueb === 'ohne' && mit) continue;
+        if (r20.ueb === 'mit' && !mit) continue;
+        aufg = { text: `${a} - ${b} = ?`, ans: a - b, info: mit ? 'mit Übergang' : 'ohne Übergang' };
+        break;
+      }
+    }
 
-  function renderFlinkWort(panel) {
     panel.innerHTML = `
-      <h3>⚡ Flink – Wörter lesen (Klasse 1)</h3>
-      <p>Lies das Wort, bevor die Buchstaben von links nach rechts verschwinden!</p>
-      <div class="flink-feld" id="flink-wort-anzeige">Bereit?</div>
-      <button class="btn-pri" id="flink-wort-start">Wort starten</button>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+        <label>Aufgaben:
+          <select id="r20-op-sel">
+            <option value="gemischt" ${r20.op === 'gemischt' ? 'selected' : ''}>Plus &amp; Minus</option>
+            <option value="+" ${r20.op === '+' ? 'selected' : ''}>Plus</option>
+            <option value="-" ${r20.op === '-' ? 'selected' : ''}>Minus</option>
+          </select>
+        </label>
+        <label>Übergang:
+          <select id="r20-ueb-sel">
+            <option value="gemischt" ${r20.ueb === 'gemischt' ? 'selected' : ''}>Mit &amp; ohne Übergang</option>
+            <option value="ohne" ${r20.ueb === 'ohne' ? 'selected' : ''}>Ohne Übergang</option>
+            <option value="mit" ${r20.ueb === 'mit' ? 'selected' : ''}>Mit Übergang</option>
+          </select>
+        </label>
+      </div>
+      <div class="flink-stage">${aufg.text}</div>
+      <p style="color:var(--muted)">Gewählt: <strong>${aufg.info}</strong></p>
+      <input type="number" id="r20-in" min="0" max="20" style="width:90px" />
+      <button class="btn-act" id="r20-chk">Prüfen</button>
+      <button class="btn-act sec" id="r20-nxt">Neue Aufgabe</button>
+      <p id="r20-fb" style="font-weight:700;margin-top:10px"></p>
     `;
 
-    document.getElementById('flink-wort-start').addEventListener('click', () => {
-      clearInterval(flinkTimer);
-      const wort = FLINK_WOERTER[Math.floor(Math.random() * FLINK_WOERTER.length)];
-      const anzeige = document.getElementById('flink-wort-anzeige');
-      let pos = 0;
-      anzeige.textContent = wort;
+    document.getElementById('r20-op-sel').addEventListener('change', e => { r20.op = e.target.value; renderRechnen20(panel); });
+    document.getElementById('r20-ueb-sel').addEventListener('change', e => { r20.ueb = e.target.value; renderRechnen20(panel); });
+    document.getElementById('r20-chk').addEventListener('click', () => {
+      const val = parseInt(document.getElementById('r20-in').value, 10);
+      const fb = document.getElementById('r20-fb');
+      fb.style.color = val === aufg.ans ? '#2e7d32' : '#c62828';
+      fb.textContent = val === aufg.ans ? `Richtig! ${aufg.ans}` : `Nicht ganz – richtig ist ${aufg.ans}.`;
+    });
+    document.getElementById('r20-nxt').addEventListener('click', () => renderRechnen20(panel));
+  }
 
+  function renderFlinkWort(panel) {
+    const words = ['Schrank', 'Blume', 'Tafel', 'Fenster', 'Stift', 'Wolke'];
+    panel.innerHTML = `
+      <label>Tempo (🐢 1 bis 🐇 10): <input type="range" id="fw-spd" min="1" max="10" value="4" /></label>
+      <div class="flink-stage" id="fw-box">Bereit?</div>
+      <button class="btn-act" id="fw-go">Wort starten</button>
+    `;
+    document.getElementById('fw-go').addEventListener('click', () => {
+      clearInterval(flinkTimer);
+      const spd = parseInt(document.getElementById('fw-spd').value, 10);
+      const stepMs = Math.round(950 - ((spd - 1) / 9) * 800);
+      const w = words[Math.floor(Math.random() * words.length)];
+      const box = document.getElementById('fw-box');
+      let i = 0;
+      box.textContent = w;
       setTimeout(() => {
         flinkTimer = setInterval(() => {
-          pos++;
-          if (pos <= wort.length) {
-            anzeige.textContent = '·'.repeat(pos) + wort.slice(pos);
-          } else {
-            clearInterval(flinkTimer);
-            anzeige.textContent = 'Welches Wort stand dort?';
-          }
-        }, 450);
-      }, 800);
+          i++;
+          if (i <= w.length) box.textContent = '·'.repeat(i) + w.slice(i);
+          else { clearInterval(flinkTimer); box.textContent = `Welches Wort war es? (${w})`; }
+        }, stepMs);
+      }, 700);
     });
   }
 
-  // --- 3. FLINK SÄTZE + VERSTÄNDNISFRAGEN (Deutsch Klasse 2–4) ---
-  const FLINK_SAETZE = [
-    {
-      woerter: ['Der', 'Hund', 'bellt.'],
-      frage: 'Wer bellt?',
-      optionen: ['Der Hund', 'Die Katze', 'Der Vogel'],
-      richtig: 0
-    },
-    {
-      woerter: ['Mia', 'isst', 'einen', 'roten', 'Apfel.'],
-      frage: 'Welche Farbe hat der Apfel?',
-      optionen: ['Grün', 'Rot', 'Gelb'],
-      richtig: 1
-    },
-    {
-      woerter: ['Am', 'Morgen', 'fährt', 'Leo', 'mit', 'dem', 'Rad.'],
-      frage: 'Womit fährt Leo?',
-      optionen: ['Mit dem Bus', 'Mit dem Rad', 'Mit dem Zug'],
-      richtig: 1
-    },
-    {
-      woerter: ['Im', 'Garten', 'sitzt', 'ein', 'kleiner', 'Igel', 'unter', 'dem', 'Strauch.'],
-      frage: 'Wo sitzt der kleine Igel?',
-      optionen: ['Auf dem Dach', 'Unter dem Strauch', 'Im Teich'],
-      richtig: 1
-    }
-  ];
-
   function renderFlinkSatz(panel) {
+    const bank = [
+      { w: ['Der', 'Hund', 'bellt.'], q: 'Wer bellt?', opts: ['Der Hund', 'Die Katze', 'Der Vogel'], a: 0 },
+      { w: ['Mia', 'isst', 'einen', 'roten', 'Apfel.'], q: 'Welche Farbe hat der Apfel?', opts: ['Grün', 'Rot', 'Gelb'], a: 1 },
+      { w: ['Am', 'Morgen', 'fährt', 'Leo', 'mit', 'dem', 'Rad.'], q: 'Womit fährt Leo?', opts: ['Bus', 'Rad', 'Zug'], a: 1 }
+    ];
     panel.innerHTML = `
-      <h3>⚡ Flink – Sätze lesen &amp; verstehen (Klasse ${KLASSE})</h3>
-      <p>Wähle aus, wie viele Wörter der Satz haben soll:</p>
-      <label for="satz-laenge">Anzahl Wörter: </label>
-      <select id="satz-laenge">
-        <option value="3">3 Wörter</option>
-        <option value="5" selected>5 Wörter</option>
-        <option value="7">7 Wörter</option>
-        <option value="9">9 Wörter</option>
-      </select>
-      <button class="btn-pri" id="flink-satz-start">Satz starten</button>
-
-      <div class="flink-feld" id="flink-satz-anzeige" style="font-size:1.55rem">Wähle eine Satzlänge und starte.</div>
-      <div id="flink-frage-bereich"></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <label>Wörter im Satz:
+          <select id="fs-len">
+            <option value="3">3 Wörter</option>
+            <option value="5" selected>5 Wörter</option>
+            <option value="7">7 Wörter</option>
+          </select>
+        </label>
+        <label>Tempo (🐢 1 bis 🐇 10): <input type="range" id="fs-spd" min="1" max="10" value="4" /></label>
+      </div>
+      <div class="flink-stage" id="fs-box" style="font-size:1.5rem">Starte den Satz!</div>
+      <div id="fs-q"></div>
+      <button class="btn-act" id="fs-go">Satz starten</button>
     `;
 
-    document.getElementById('flink-satz-start').addEventListener('click', () => {
+    document.getElementById('fs-go').addEventListener('click', () => {
       clearInterval(flinkTimer);
-      const gewuenscht = parseInt(document.getElementById('satz-laenge').value, 10);
-      const satzObj = FLINK_SAETZE.find(s => s.woerter.length === gewuenscht) || FLINK_SAETZE[1];
-      const anzeige = document.getElementById('flink-satz-anzeige');
-      const frageBox = document.getElementById('flink-frage-bereich');
-      frageBox.innerHTML = '';
-
-      let rest = [...satzObj.woerter];
-      anzeige.textContent = rest.join(' ');
-
+      const len = parseInt(document.getElementById('fs-len').value, 10);
+      const spd = parseInt(document.getElementById('fs-spd').value, 10);
+      const stepMs = Math.round(1450 - ((spd - 1) / 9) * 1180);
+      const item = bank.find(x => x.w.length === len) || bank[1];
+      const box = document.getElementById('fs-box');
+      const qDiv = document.getElementById('fs-q');
+      qDiv.innerHTML = '';
+      let rest = [...item.w];
+      box.textContent = rest.join(' ');
       setTimeout(() => {
         flinkTimer = setInterval(() => {
           if (rest.length > 0) {
             rest.shift();
-            anzeige.textContent = rest.length ? rest.join(' ') : '…';
+            box.textContent = rest.length ? rest.join(' ') : '…';
           } else {
             clearInterval(flinkTimer);
-            anzeige.textContent = 'Beantworte nun die Frage zum Satz:';
-            frageBox.innerHTML = `<p><strong>${satzObj.frage}</strong></p>` + satzObj.optionen.map((opt, idx) =>
-              `<button class="btn-sec" data-ok="${idx === satzObj.richtig}">${opt}</button>`
+            box.textContent = 'Beantworte die Frage:';
+            qDiv.innerHTML = `<p><strong>${item.q}</strong></p>` + item.opts.map((o, idx) =>
+              `<button class="btn-act sec" onclick="this.textContent += ${idx === item.a} ? ' ✓' : ' ✗'">${o}</button>`
             ).join('');
-
-            frageBox.querySelectorAll('button').forEach(b => {
-              b.addEventListener('click', () => {
-                const ok = b.dataset.ok === 'true';
-                b.style.background = ok ? '#bbf7d0' : '#fecaca';
-                b.textContent += ok ? ' ✓' : ' ✗';
-              });
-            });
           }
-        }, 850);
-      }, 1300);
+        }, stepMs);
+      }, 1100);
     });
   }
 
-  // --- 4. LERNUHR (Mathe Klasse 2 & 3) ---
   function renderLernuhr(panel) {
-    const std = Math.floor(Math.random() * 12) + 1;
-    const minListe = KLASSE === 2 ? [0, 30, 15, 45] : [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
-    const min = minListe[Math.floor(Math.random() * minListe.length)];
-    const minText = String(min).padStart(2, '0');
-
+    const h = Math.floor(Math.random() * 12) + 1;
+    const mins = KLASSE === 2 ? ['00', '30'] : ['00', '15', '30', '45'];
+    const m = mins[Math.floor(Math.random() * mins.length)];
     panel.innerHTML = `
-      <h3>🕒 Die Lernuhr (Klasse ${KLASSE})</h3>
-      <p>Uhrzeiten üben in <strong>Klasse ${KLASSE}</strong>.</p>
-      <div class="flink-feld" id="uhr-anzeige" style="font-size:1.5rem">
-        Uhrzeit: <span id="uhr-loesung" style="filter:blur(8px);cursor:pointer;margin-left:8px" onclick="this.style.filter='none'">${std}:${minText} Uhr</span>
-      </div>
-      <button class="btn-pri" onclick="document.getElementById('uhr-loesung').style.filter='none'">Uhrzeit anzeigen</button>
-      <button class="btn-sec" id="uhr-neu">Neue Uhrzeit</button>
+      <p>Die Lernuhr in <strong>Klasse ${KLASSE}</strong>:</p>
+      <div class="flink-stage">🕒 <span id="u-ans" style="filter:blur(8px);cursor:pointer;margin-left:8px" onclick="this.style.filter='none'">${h}:${m} Uhr</span></div>
+      <button class="btn-act" onclick="document.getElementById('u-ans').style.filter='none'">Uhrzeit zeigen</button>
+      <button class="btn-act sec" onclick="renderLernuhr(document.getElementById('ueben-panel'))">Neue Uhrzeit</button>
     `;
-
-    document.getElementById('uhr-neu').addEventListener('click', () => renderLernuhr(panel));
   }
-
-  // --- TEXTBREITEN-PRÜFUNG AUS DER STRUKTUR DES KOLLEGEN ---
-  (function () {
-    'use strict';
-    var SEL = 'button,.scr-title,.tile-lbl,.tile-sub,.geo-card-n,.gpop-n,.ss-w,.lvl-s,.hz-lname,.rr-nm,.geo-opt,.fach-t,.af-k,.af-gap,.af-chip';
-    var geplant = false;
-    var RG = document.createRange();
-
-    function zuBreit(el) {
-      var r = el.getBoundingClientRect();
-      var li = r.left + el.clientLeft - 0.5;
-      var re = r.left + el.clientLeft + el.clientWidth + 0.5;
-      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-      var t;
-      while ((t = w.nextNode())) {
-        if (!t.data.trim()) continue;
-        RG.selectNodeContents(t);
-        var q = RG.getClientRects();
-        for (var i = 0; i < q.length; i++) {
-          if (q[i].width && (q[i].left < li || q[i].right > re)) return true;
-        }
-      }
-      return false;
-    }
-
-    function eigenerText(el) {
-      for (var c = el.firstChild; c; c = c.nextSibling) {
-        if (c.nodeType === 3 && c.data.trim()) return true;
-      }
-      return false;
-    }
-
-    function anpassen() {
-      geplant = false;
-      document.querySelectorAll(SEL).forEach(function (el) {
-        if (!eigenerText(el)) return;
-        el.style.fontSize = '';
-        var fs = parseFloat(window.getComputedStyle(el).fontSize);
-        var guard = 0;
-        while (zuBreit(el) && fs > 11 && guard < 18) {
-          fs -= 1;
-          el.style.fontSize = fs + 'px';
-          guard++;
-        }
-      });
-    }
-
-    window.lternTextGrößeAnpassen = function () {
-      if (geplant) return;
-      geplant = true;
-      requestAnimationFrame(anpassen);
-    };
-
-    window.addEventListener('resize', window.lternTextGrößeAnpassen);
-  })();
 </script>
 </body>
 </html>
