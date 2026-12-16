@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lern-Tennis – F. Grebe</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #526071;
+      --accent: #1b5e20;
+      --accent-2: #2e7d32;
+      --border: #dce4df;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Grundschrift", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .menu-page { display: none; }
+    .menu-page.active { display: block; }
+
+    /* Startseite & Klassenwahl */
+    .hero-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .scr-title {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--accent);
+    }
+
+    .logo-sub {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .kl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .kl-tile {
+      background: var(--kc, var(--accent-2));
+      color: #fff;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 22px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .kl-tile:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.04);
+    }
+
+    .kl-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .kl-lbl {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    /* Navigation & Kacheln */
+    .kl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .back-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .back-btn:hover { background: #eef3f0; }
+
+    .kl-badge {
+      background: #e6f2e8;
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .mode-header h2 {
+      margin: 4px 0 6px;
+      font-size: 1.65rem;
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .mode-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-2);
+    }
+
+    .tile-ico { font-size: 2rem; line-height: 1.1; }
+    .tile-lbl { font-size: 1.12rem; font-weight: 700; color: var(--ink); }
+    .tile-sub { font-size: 0.9rem; color: var(--muted); }
+
+    /* Arbeitsbereich für die Lernmodule */
+    .tool-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-top: 14px;
+    }
+
+    .btn-pri {
+      background: var(--accent-2);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    .btn-pri:hover { background: var(--accent); }
+
+    .btn-sec {
+      background: #e2e8f0;
+      color: var(--ink);
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    .btn-sec:hover { background: #cbd5e1; }
+
+    /* Zahlzerlegung (Mathe Klasse 1) */
+    .zerlegung-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: #f4f9f5;
+      border: 1px dashed #9ec5a5;
+      border-radius: 14px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+
+    .plaettchen-gruppe {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 190px;
+      justify-content: center;
+    }
+
+    .plaettchen {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .plaettchen.rot { background: #dc2626; }
+    .plaettchen.blau { background: #2563eb; }
+
+    .trennung {
+      width: 4px;
+      height: 56px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .sprachhilfe {
+      background: #fffbeb;
+      border-left: 5px solid #d97706;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      margin: 14px 0;
+    }
+
+    /* Flink-Lesediagnose (Deutsch Klasse 1–4) */
+    .flink-feld {
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      text-align: center;
+      white-space: pre-wrap;
+    }
+
+    input[type="number"], select {
+      padding: 8px 10px;
+      font-size: 1.05rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+    }
+
+    /* Footer / Credits */
+    .gs-credit {
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      text-align: center;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- STARTSEITE / KLASSENWAHL -->
+  <div class="menu-page active" id="mn-pageK">
+    <div class="hero-box">
+      <h1 class="scr-title">🎾 Lern-Tennis</h1>
+      <p class="logo-sub">Übungsplattform für die Grundschule · F. Grebe</p>
+
+      <div class="kl-grid">
+        <button class="kl-tile" data-klasse="1" style="--kc:#d84315"><span class="kl-num">1</span><span class="kl-lbl">Klasse 1</span></button>
+        <button class="kl-tile" data-klasse="2" style="--kc:#1565c0"><span class="kl-num">2</span><span class="kl-lbl">Klasse 2</span></button>
+        <button class="kl-tile" data-klasse="3" style="--kc:#2e7d32"><span class="kl-num">3</span><span class="kl-lbl">Klasse 3</span></button>
+        <button class="kl-tile" data-klasse="4" style="--kc:#6a1b9a"><span class="kl-num">4</span><span class="kl-lbl">Klasse 4</span></button>
+      </div>
+
+      <p class="gs-credit app-copy">Lern-Tennis © 2026 F. Grebe · Alle Rechte vorbehalten</p>
+      <p class="gs-credit" style="margin-top:4px">
+        Schrift: Grundschrift (Beta) © 2011 Grundschulverband e.V. und Wissenschaftliche Einrichtung Laborschule Bielefeld<br>
+        Karten: © GeoBasis-DE / BKG (2021), Datenlizenz Deutschland – Namensnennung 2.0, vereinfacht · Straßen, Wald, Gewässer und Orte: © OpenStreetMap-Mitwirkende (ODbL)
+      </p>
+      <p class="gs-credit app-version" id="app-version">Version 2026-12-16.1</p>
+    </div>
+  </div>
+
+  <!-- FACHWAHL -->
+  <div class="menu-page" id="mn-pageF">
+    <div class="kl-bar">
+      <button class="back-btn" data-back="mn-pageK">← Klassenwahl</button>
+      <span class="kl-badge" id="kl-badgeF">Klasse 1</span>
+    </div>
+    <div class="mode-header">
+      <h2>Welches Fach möchtest du wählen?</h2>
+    </div>
+    <div class="tile-grid" id="fach-tiles">
+      <button class="mode-tile" data-fach="mathe">
+        <span class="tile-ico">🔢</span>
+        <span class="tile-lbl">Mathe</span>
+        <span class="tile-sub">Zerlegen, Zahlen &amp; Lernuhr</span>
+      </button>
+      <button class="mode-tile" data-fach="deutsch">
+        <span class="tile-ico">📖</span>
+        <span class="tile-lbl">Deutsch</span>
+        <span class="tile-sub">Flink lesen, Wörter &amp; Sätze</span>
+      </button>
+      <button class="mode-tile" data-fach="su">
+        <span class="tile-ico">🌍</span>
+        <span class="tile-lbl">Sachunterricht</span>
+        <span class="tile-sub">Heimat, Natur &amp; Wissen</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- THEMENWAHL -->
+  <div class="menu-page" id="mn-pageT">
+    <div class="kl-bar">
+      <button class="back-btn" id="th-zurueck" data-back="mn-pageF">← Fach ändern</button>
+      <span class="kl-badge" id="kl-badge3">Klasse 1 · Mathe</span>
+    </div>
+    <div class="mode-header">
+      <h2 id="th-head">Mathe</h2>
+    </div>
+    <p class="logo-sub" id="th-frage" style="text-align:left;margin-top:0">Welches Thema möchtest du lernen?</p>
+    <div class="tile-grid" id="th-tiles"></div>
+  </div>
+
+  <!-- ÜBUNGSANSICHT -->
+  <div class="menu-page" id="mn-pageU">
+    <div class="kl-bar">
+      <button class="back-btn" data-back="mn-pageT">← Themen</button>
+      <span class="kl-badge" id="kl-badgeU">Klasse 1 · Mathe</span>
+    </div>
+    <div class="tool-panel" id="tool-container"></div>
+  </div>
+
+</div>
+
+<script>
+  'use strict';
+
+  var KLASSE = 1;
+  var st = { fach: 'mathe', thema: null };
+  var flinkTimer = null;
+
+  // Bereinigtes Themenverzeichnis:
+  // - Kein Riesenrad (rr-mathe / rr-deutsch entfernt)
+  // - Kein Lüdenscheid (geo-lu entfernt)
+  // - Keine Rezepte (rezept entfernt)
+  // - Neu: Zahlzerlegung (Klasse 1), Flink ab Klasse 1, Lernuhr in Klasse 2 & 3
+  const THEMEN = [
+    // Mathe
+    { f: 'mathe', pr: 'zerlegung', ico: '🧩', lbl: 'Zahlzerlegung', sub: 'Zerlegen bis 10 mit Wortspeicher', klassen: [1], type: 'zerlegung' },
+    { f: 'mathe', pr: 'mathe', ico: '➕', lbl: 'Rechnen im Zahlenraum', sub: 'Plus, Minus & Zahlenblick', klassen: [1, 2, 3, 4], type: 'info' },
+    { f: 'mathe', pr: 'verliebt', ico: '💛', lbl: 'Verliebte Zahlen', sub: 'Partnerzahlen sicher finden', klassen: [1, 2], type: 'info' },
+    { f: 'mathe', pr: 'uhr', ico: '🕒', lbl: 'Die Lernuhr', sub: 'Uhrzeiten ablesen & einstellen', klassen: [2, 3], type: 'uhr' },
+
+    // Deutsch
+    { f: 'deutsch', pr: 'flink-wort', ico: '⚡', lbl: 'Flink: Wörter', sub: 'Wörter blitzschnell lesen', klassen: [1], type: 'flink-wort' },
+    { f: 'deutsch', pr: 'flink-satz', ico: '⚡', lbl: 'Flink: Sätze & Fragen', sub: 'Satzlänge wählen & Fragen lösen', klassen: [2, 3, 4], type: 'flink-satz' },
+    { f: 'deutsch', pr: 'anlaute', ico: '🔤', lbl: 'Anlaute & Laute', sub: 'Laute hören und zuordnen', klassen: [1, 2], type: 'info' },
+    { f: 'deutsch', pr: 'silben', ico: '👏', lbl: 'Silben & Rechtschreibung', sub: 'Silben schwingen & sicher schreiben', klassen: [1, 2, 3, 4], type: 'info' },
+    { f: 'deutsch', pr: 'wortarten', ico: '🏷️', lbl: 'Wortarten', sub: 'Nomen, Verben, Adjektive & mehr', klassen: [2, 3, 4], type: 'info' },
+    { f: 'deutsch', pr: 'satzarten', ico: '✏️', lbl: 'Satzarten & Satzzeichen', sub: 'Aussage-, Frage- & Ausrufesatz', klassen: [2, 3, 4], type: 'info' },
+    { f: 'deutsch', pr: 'zeitformen', ico: '⏳', lbl: 'Zeitformen', sub: 'Präsens, Präteritum & Perfekt', klassen: [3, 4], type: 'info' },
+
+    // Sachunterricht (ohne Lüdenscheid)
+    { f: 'su', pr: 'geo-de', ico: '🗺️', lbl: 'Deutschland', sub: 'Bundesländer & Landeshauptstädte', klassen: [3, 4], type: 'info' },
+    { f: 'su', pr: 'geo-nb', ico: '🧭', lbl: 'Nachbarländer', sub: 'Nachbarn in Europa entdecken', klassen: [4], type: 'info' },
+    { f: 'su', pr: 'geo-wi', ico: '🌿', lbl: 'Natur & Wissen', sub: 'Lebensräume, Tiere & Pflanzen', klassen: [1, 2, 3, 4], type: 'info' },
+    { f: 'su', pr: 'geo-pl', ico: '🪐', lbl: 'Weltraum & Planeten', sub: 'Unser Sonnensystem erforschen', klassen: [3, 4], type: 'info' },
+    { f: 'su', pr: 'suchsel', ico: '🔎', lbl: 'Suchsel', sub: 'Begriffe suchen und entdecken', klassen: [1, 2, 3, 4], type: 'info' },
+    { f: 'su', pr: 'geo-mk', ico: '🏛️', lbl: 'Heimat & Umgebung', sub: 'Orte & Besonderheiten entdecken', klassen: [3, 4], type: 'info' }
+  ];
+
+  function showMenuPage(id) {
+    clearInterval(flinkTimer);
+    document.querySelectorAll('.menu-page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active');
+    if (window.lternTextGrößeAnpassen) window.lternTextGrößeAnpassen();
+  }
+
+  document.querySelectorAll('[data-back]').forEach(btn => {
+    btn.addEventListener('click', () => showMenuPage(btn.dataset.back));
+  });
+
+  document.querySelectorAll('.kl-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      KLASSE = parseInt(tile.dataset.klasse, 10);
+      document.getElementById('kl-badgeF').textContent = 'Klasse ' + KLASSE;
+      showMenuPage('mn-pageF');
+    });
+  });
+
+  document.querySelectorAll('#fach-tiles .mode-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      st.fach = tile.dataset.fach;
+      renderThemenMenu();
+      showMenuPage('mn-pageT');
+    });
+  });
+
+  function renderThemenMenu() {
+    const fachNamen = { mathe: 'Mathe', deutsch: 'Deutsch', su: 'Sachunterricht' };
+    document.getElementById('th-head').textContent = fachNamen[st.fach];
+    document.getElementById('kl-badge3').textContent = 'Klasse ' + KLASSE + ' · ' + fachNamen[st.fach];
+
+    const box = document.getElementById('th-tiles');
+    box.innerHTML = '';
+
+    const passende = THEMEN.filter(t => t.f === st.fach && t.klassen.includes(KLASSE));
+    passende.forEach(t => {
+      const btn = document.createElement('button');
+      btn.className = 'mode-tile';
+      btn.innerHTML = `<span class="tile-ico">${t.ico}</span><span class="tile-lbl">${t.lbl}</span><span class="tile-sub">${t.sub}</span>`;
+      btn.addEventListener('click', () => openThema(t));
+      box.appendChild(btn);
+    });
+  }
+
+  function openThema(t) {
+    const fachNamen = { mathe: 'Mathe', deutsch: 'Deutsch', su: 'Sachunterricht' };
+    document.getElementById('kl-badgeU').textContent = 'Klasse ' + KLASSE + ' · ' + fachNamen[t.f] + ' · ' + t.lbl;
+    const panel = document.getElementById('tool-container');
+    showMenuPage('mn-pageU');
+
+    if (t.type === 'zerlegung') {
+      renderZerlegung(panel);
+    } else if (t.type === 'flink-wort') {
+      renderFlinkWort(panel);
+    } else if (t.type === 'flink-satz') {
+      renderFlinkSatz(panel);
+    } else if (t.type === 'uhr') {
+      renderLernuhr(panel);
+    } else {
+      panel.innerHTML = `<h3>${t.ico} ${t.lbl}</h3><p>${t.sub}</p><p style="color:var(--muted)">Dieses Thema ist für <strong>Klasse ${KLASSE}</strong> freigeschaltet.</p>`;
+    }
+  }
+
+  // --- 1. ZAHLZERLEGUNG (Mathe Klasse 1, ZR bis 10, mit Wortspeicher) ---
+  function renderZerlegung(panel) {
+    const gesamt = Math.floor(Math.random() * 6) + 5; // 5 bis 10
+    const teilA = Math.floor(Math.random() * (gesamt - 1)) + 1;
+    const teilB = gesamt - teilA;
+
+    const rotePunkte = Array(teilA).fill('<span class="plaettchen rot"></span>').join('');
+    const blauePunkte = Array(teilB).fill('<span class="plaettchen blau"></span>').join('');
+
+    panel.innerHTML = `
+      <h3>🧩 Zahlzerlegung im Zahlenraum bis 10</h3>
+      <p>Zerlege die Zahl <strong>${gesamt}</strong> in zwei Teile.</p>
+
+      <div class="zerlegung-stage">
+        <div class="plaettchen-gruppe">${rotePunkte}</div>
+        <div class="trennung"></div>
+        <div class="plaettchen-gruppe" id="teilB-gruppe" style="filter:blur(7px);cursor:pointer" onclick="this.style.filter='none'" title="Zum Nachsehen klicken">${blauePunkte}</div>
+      </div>
+
+      <div class="sprachhilfe">
+        🗣️ <strong>Wortspeicher:</strong><br>
+        „Ich zerlege <strong>${gesamt}</strong> in <strong>${teilA}</strong> und <input type="number" id="zerl-eingabe" min="0" max="10" style="width:72px">.“
+      </div>
+
+      <button class="btn-pri" id="zerl-pruefen">Überprüfen</button>
+      <button class="btn-sec" id="zerl-vorlesen">🔊 Satz vorlesen</button>
+      <button class="btn-sec" id="zerl-neu">Neue Zerlegung</button>
+      <p id="zerl-feedback" style="font-weight:700;margin-top:12px"></p>
+    `;
+
+    document.getElementById('zerl-pruefen').addEventListener('click', () => {
+      const wert = parseInt(document.getElementById('zerl-eingabe').value, 10);
+      const fb = document.getElementById('zerl-feedback');
+      document.getElementById('teilB-gruppe').style.filter = 'none';
+      if (wert === teilB) {
+        fb.style.color = '#15803d';
+        fb.textContent = `Richtig! Ich zerlege ${gesamt} in ${teilA} und ${teilB}.`;
+      } else {
+        fb.style.color = '#b91c1c';
+        fb.textContent = `Noch nicht ganz. Zähle die blauen Plättchen auf der rechten Seite.`;
+      }
+    });
+
+    document.getElementById('zerl-vorlesen').addEventListener('click', () => {
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(`Ich zerlege ${gesamt} in ${teilA} und ${teilB}.`);
+        u.lang = 'de-DE';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      }
+    });
+
+    document.getElementById('zerl-neu').addEventListener('click', () => renderZerlegung(panel));
+  }
+
+  // --- 2. FLINK WÖRTER (Deutsch Klasse 1) ---
+  const FLINK_WOERTER = ['Schrank', 'Blume', 'Tafel', 'Stift', 'Fenster', 'Brille', 'Wolke', 'Traktor'];
+
+  function renderFlinkWort(panel) {
+    panel.innerHTML = `
+      <h3>⚡ Flink – Wörter lesen (Klasse 1)</h3>
+      <p>Lies das Wort, bevor die Buchstaben von links nach rechts verschwinden!</p>
+      <div class="flink-feld" id="flink-wort-anzeige">Bereit?</div>
+      <button class="btn-pri" id="flink-wort-start">Wort starten</button>
+    `;
+
+    document.getElementById('flink-wort-start').addEventListener('click', () => {
+      clearInterval(flinkTimer);
+      const wort = FLINK_WOERTER[Math.floor(Math.random() * FLINK_WOERTER.length)];
+      const anzeige = document.getElementById('flink-wort-anzeige');
+      let pos = 0;
+      anzeige.textContent = wort;
+
+      setTimeout(() => {
+        flinkTimer = setInterval(() => {
+          pos++;
+          if (pos <= wort.length) {
+            anzeige.textContent = '·'.repeat(pos) + wort.slice(pos);
+          } else {
+            clearInterval(flinkTimer);
+            anzeige.textContent = 'Welches Wort stand dort?';
+          }
+        }, 450);
+      }, 800);
+    });
+  }
+
+  // --- 3. FLINK SÄTZE + VERSTÄNDNISFRAGEN (Deutsch Klasse 2–4) ---
+  const FLINK_SAETZE = [
+    {
+      woerter: ['Der', 'Hund', 'bellt.'],
+      frage: 'Wer bellt?',
+      optionen: ['Der Hund', 'Die Katze', 'Der Vogel'],
+      richtig: 0
+    },
+    {
+      woerter: ['Mia', 'isst', 'einen', 'roten', 'Apfel.'],
+      frage: 'Welche Farbe hat der Apfel?',
+      optionen: ['Grün', 'Rot', 'Gelb'],
+      richtig: 1
+    },
+    {
+      woerter: ['Am', 'Morgen', 'fährt', 'Leo', 'mit', 'dem', 'Rad.'],
+      frage: 'Womit fährt Leo?',
+      optionen: ['Mit dem Bus', 'Mit dem Rad', 'Mit dem Zug'],
+      richtig: 1
+    },
+    {
+      woerter: ['Im', 'Garten', 'sitzt', 'ein', 'kleiner', 'Igel', 'unter', 'dem', 'Strauch.'],
+      frage: 'Wo sitzt der kleine Igel?',
+      optionen: ['Auf dem Dach', 'Unter dem Strauch', 'Im Teich'],
+      richtig: 1
+    }
+  ];
+
+  function renderFlinkSatz(panel) {
+    panel.innerHTML = `
+      <h3>⚡ Flink – Sätze lesen &amp; verstehen (Klasse ${KLASSE})</h3>
+      <p>Wähle aus, wie viele Wörter der Satz haben soll:</p>
+      <label for="satz-laenge">Anzahl Wörter: </label>
+      <select id="satz-laenge">
+        <option value="3">3 Wörter</option>
+        <option value="5" selected>5 Wörter</option>
+        <option value="7">7 Wörter</option>
+        <option value="9">9 Wörter</option>
+      </select>
+      <button class="btn-pri" id="flink-satz-start">Satz starten</button>
+
+      <div class="flink-feld" id="flink-satz-anzeige" style="font-size:1.55rem">Wähle eine Satzlänge und starte.</div>
+      <div id="flink-frage-bereich"></div>
+    `;
+
+    document.getElementById('flink-satz-start').addEventListener('click', () => {
+      clearInterval(flinkTimer);
+      const gewuenscht = parseInt(document.getElementById('satz-laenge').value, 10);
+      const satzObj = FLINK_SAETZE.find(s => s.woerter.length === gewuenscht) || FLINK_SAETZE[1];
+      const anzeige = document.getElementById('flink-satz-anzeige');
+      const frageBox = document.getElementById('flink-frage-bereich');
+      frageBox.innerHTML = '';
+
+      let rest = [...satzObj.woerter];
+      anzeige.textContent = rest.join(' ');
+
+      setTimeout(() => {
+        flinkTimer = setInterval(() => {
+          if (rest.length > 0) {
+            rest.shift();
+            anzeige.textContent = rest.length ? rest.join(' ') : '…';
+          } else {
+            clearInterval(flinkTimer);
+            anzeige.textContent = 'Beantworte nun die Frage zum Satz:';
+            frageBox.innerHTML = `<p><strong>${satzObj.frage}</strong></p>` + satzObj.optionen.map((opt, idx) =>
+              `<button class="btn-sec" data-ok="${idx === satzObj.richtig}">${opt}</button>`
+            ).join('');
+
+            frageBox.querySelectorAll('button').forEach(b => {
+              b.addEventListener('click', () => {
+                const ok = b.dataset.ok === 'true';
+                b.style.background = ok ? '#bbf7d0' : '#fecaca';
+                b.textContent += ok ? ' ✓' : ' ✗';
+              });
+            });
+          }
+        }, 850);
+      }, 1300);
+    });
+  }
+
+  // --- 4. LERNUHR (Mathe Klasse 2 & 3) ---
+  function renderLernuhr(panel) {
+    const std = Math.floor(Math.random() * 12) + 1;
+    const minListe = KLASSE === 2 ? [0, 30, 15, 45] : [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+    const min = minListe[Math.floor(Math.random() * minListe.length)];
+    const minText = String(min).padStart(2, '0');
+
+    panel.innerHTML = `
+      <h3>🕒 Die Lernuhr (Klasse ${KLASSE})</h3>
+      <p>Uhrzeiten üben in <strong>Klasse ${KLASSE}</strong>.</p>
+      <div class="flink-feld" id="uhr-anzeige" style="font-size:1.5rem">
+        Uhrzeit: <span id="uhr-loesung" style="filter:blur(8px);cursor:pointer;margin-left:8px" onclick="this.style.filter='none'">${std}:${minText} Uhr</span>
+      </div>
+      <button class="btn-pri" onclick="document.getElementById('uhr-loesung').style.filter='none'">Uhrzeit anzeigen</button>
+      <button class="btn-sec" id="uhr-neu">Neue Uhrzeit</button>
+    `;
+
+    document.getElementById('uhr-neu').addEventListener('click', () => renderLernuhr(panel));
+  }
+
+  // --- TEXTBREITEN-PRÜFUNG AUS DER STRUKTUR DES KOLLEGEN ---
+  (function () {
+    'use strict';
+    var SEL = 'button,.scr-title,.tile-lbl,.tile-sub,.geo-card-n,.gpop-n,.ss-w,.lvl-s,.hz-lname,.rr-nm,.geo-opt,.fach-t,.af-k,.af-gap,.af-chip';
+    var geplant = false;
+    var RG = document.createRange();
+
+    function zuBreit(el) {
+      var r = el.getBoundingClientRect();
+      var li = r.left + el.clientLeft - 0.5;
+      var re = r.left + el.clientLeft + el.clientWidth + 0.5;
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var t;
+      while ((t = w.nextNode())) {
+        if (!t.data.trim()) continue;
+        RG.selectNodeContents(t);
+        var q = RG.getClientRects();
+        for (var i = 0; i < q.length; i++) {
+          if (q[i].width && (q[i].left < li || q[i].right > re)) return true;
+        }
+      }
+      return false;
+    }
+
+    function eigenerText(el) {
+      for (var c = el.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3 && c.data.trim()) return true;
+      }
+      return false;
+    }
+
+    function anpassen() {
+      geplant = false;
+      document.querySelectorAll(SEL).forEach(function (el) {
+        if (!eigenerText(el)) return;
+        el.style.fontSize = '';
+        var fs = parseFloat(window.getComputedStyle(el).fontSize);
+        var guard = 0;
+        while (zuBreit(el) && fs > 11 && guard < 18) {
+          fs -= 1;
+          el.style.fontSize = fs + 'px';
+          guard++;
+        }
+      });
+    }
+
+    window.lternTextGrößeAnpassen = function () {
+      if (geplant) return;
+      geplant = true;
+      requestAnimationFrame(anpassen);
+    };
+
+    window.addEventListener('resize', window.lternTextGrößeAnpassen);
+  })();
+</script>
+</body>
+</html>
