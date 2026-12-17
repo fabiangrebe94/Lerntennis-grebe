@@ -12,7 +12,11 @@
       --card: #faf6ee;
       --surface: #ffffff;
       --ink: #27302a;
+      --text: #27302a;
+      --text-muted: #5c665e;
       --muted: #5c665e;
+      --sand-dark: #efeae0;
+      --sand-border: #d8cbb0;
       --green: #2e7d32;
       --green-dark: #1b5e20;
       --court: #2e7d32;
@@ -31,13 +35,13 @@
       min-height: 100vh;
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 58%, var(--bg-bot) 100%);
       color: var(--ink);
-      font-family: "Grundschrift", "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+      font-family: "Grundschrift", "Andika", "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
       padding: 18px 12px 44px;
     }
 
     .app-wrap { max-width: 980px; margin: 0 auto; }
-    .screen { display: none; }
-    .screen.active { display: block; }
+    .menu-page, .screen { display: none; }
+    .menu-page.active, .screen.active { display: block; }
 
     .main-card {
       background: var(--card);
@@ -48,7 +52,7 @@
       position: relative;
     }
 
-    .top-bar {
+    .top-bar, .kl-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -59,7 +63,7 @@
 
     .top-left { display: flex; align-items: center; gap: 8px; }
 
-    .btn-back {
+    .btn-back, .back-btn {
       background: linear-gradient(180deg, #ff7043, #e64a19);
       color: #fff;
       border: 2px solid #fff;
@@ -88,7 +92,7 @@
       box-shadow: var(--shadow-btn);
     }
 
-    .pill-badge {
+    .pill-badge, .kl-badge {
       background: var(--green);
       color: #fff;
       border-radius: var(--radius-pill);
@@ -97,35 +101,33 @@
       font-weight: 700;
     }
 
-    .btn-start-game {
+    .btn-start-game, #start-btn {
       background: linear-gradient(180deg, #43a047, #2e7d32);
       color: #fff;
       border: 2px solid #c8e6c9;
       border-radius: var(--radius-pill);
-      padding: 9px 22px;
-      font-size: 1.08rem;
+      padding: 10px 24px;
+      font-size: 1.12rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: var(--shadow-btn);
       font-family: inherit;
     }
 
-    .hero-header { text-align: center; margin-top: 4px; }
-    .hero-title {
+    .hero-header, .logo { text-align: center; margin-top: 4px; }
+    .hero-title, .logo {
       margin: 0;
       font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
       color: var(--green-dark);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
     }
-    .hero-sub { margin: 6px 0 0; font-size: 1.25rem; color: var(--ink); }
+    .hero-sub, .logo-sub { margin: 6px 0 14px; font-size: 1.2rem; color: var(--ink); text-align: center; }
 
     .kl-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      margin-top: 22px;
+      margin-top: 18px;
     }
     @media (max-width: 560px) { .kl-grid { grid-template-columns: 1fr; } }
 
@@ -147,7 +149,8 @@
     .kl-num { font-size: 2.6rem; font-weight: 800; line-height: 1.05; }
     .kl-lbl { font-size: 1.2rem; font-weight: 700; }
 
-    .page-heading { margin: 6px 0 4px; font-size: 2rem; color: var(--green-dark); }
+    .page-heading, .mode-header h2 { margin: 6px 0 4px; font-size: 2rem; color: var(--green-dark); }
+    .mode-header { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
     .page-sub { margin: 0 0 16px; font-size: 1.2rem; color: var(--ink); }
 
     .tile-grid {
@@ -156,285 +159,285 @@
       gap: 14px;
     }
 
-    .choice-tile {
+    .choice-tile, .mode-tile, .big-tile {
       background: var(--surface);
       border: 3px solid var(--tc, #42a5f5);
       border-radius: var(--radius-md);
-      padding: 18px 14px;
+      padding: 16px 14px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       text-align: center;
       box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
       font-family: inherit;
+      color: var(--ink);
     }
-    .choice-tile:hover { transform: translateY(-2px); }
-    .choice-ico { font-size: 2.2rem; line-height: 1.1; }
-    .choice-lbl { font-size: 1.2rem; font-weight: 700; color: var(--ink); }
-    .choice-sub { font-size: 0.9rem; color: var(--muted); }
+    .choice-tile:hover, .mode-tile:hover, .big-tile:hover { transform: translateY(-2px); }
+    .choice-ico, .tile-ico { font-size: 2.1rem; line-height: 1.1; }
+    .choice-lbl, .tile-lbl, .bt-title { font-size: 1.18rem; font-weight: 700; color: var(--ink); }
+    .choice-sub, .tile-sub, .bt-sub { font-size: 0.9rem; color: var(--muted); }
 
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin: 14px 0 10px;
+    .big-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 560px) { .big-tiles { grid-template-columns: 1fr; } }
+
+    /* Fachwahl & Reiter Mathe / Deutsch */
+    .fach-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .fach-tile {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 26px 12px 22px; border-radius: 26px; border: none; cursor: pointer;
+      background: var(--fc); color: #fff; box-shadow: 0 7px 0 rgba(0, 0, 0, 0.25);
+      font-family: 'Grundschrift', 'Andika', sans-serif; -webkit-tap-highlight-color: transparent;
     }
+    .fach-tile:active { transform: translateY(5px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+    .fach-ico { font-size: clamp(3rem, 10vw, 4.4rem); line-height: 1; }
+    .fach-t { font-weight: 700; font-size: clamp(1.6rem, 5vw, 2.3rem); }
+    .fach-s { font-weight: 700; font-size: 0.9rem; opacity: 0.9; text-align: center; line-height: 1.35; min-height: 2.6em; }
+    @media (max-width: 420px) { .fach-grid { grid-template-columns: 1fr; } }
+
+    .subj-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 14px; }
+    .subj-tab {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: 'Grundschrift', 'Andika', sans-serif; font-weight: 700; font-size: 1.35rem;
+      padding: 12px; border-radius: 18px; border: 3px solid var(--sand-border);
+      background: var(--sand-dark); color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .subj-tab[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #fff; box-shadow: 0 4px 12px rgba(30, 92, 30, 0.3); }
+    .subj-tab[data-subj="deutsch"][aria-selected="true"] { background: #1565c0; border-color: #1565c0; box-shadow: 0 4px 12px rgba(21, 101, 192, 0.3); }
+    .subj-ico { font-size: 1.5rem; }
+    .subj-grid[data-show="mathe"] [data-subj]:not([data-subj="mathe"]),
+    .subj-grid[data-show="deutsch"] [data-subj]:not([data-subj="deutsch"]) { display: none; }
+
+    /* Schnellwahl Leicht / Mittel / Schwer */
+    .lvl-wrap { grid-column: 1 / -1; }
+    .lvl-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .lvl-tile {
+      display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px;
+      border-radius: 20px; cursor: pointer; border: 3px solid var(--lc); background: #fff; color: var(--lc);
+      font-family: 'Grundschrift', 'Andika', sans-serif; font-weight: 700;
+      -webkit-tap-highlight-color: transparent; transition: transform 0.1s;
+    }
+    .lvl-tile:active { transform: scale(0.97); }
+    .lvl-tile.active { background: var(--lc); color: #fff; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2); }
+    .lvl-t { font-size: clamp(1.2rem, 3vw, 1.6rem); }
+    .lvl-s { font-family: 'Grundschrift', 'Andika', sans-serif; font-weight: 700; font-size: 0.85rem; opacity: 0.9; }
+
+    .section-label, .sec-label {
+      display: flex; align-items: center; gap: 8px; font-size: 1.3rem; font-weight: 700; margin: 14px 0 10px;
+    }
+    .th-sec { margin: 16px 0; }
+    .th-leer { color: var(--muted); font-style: italic; }
 
     .big-mode-btn {
-      width: 100%;
-      background: var(--surface);
-      border: 3px solid #64b5f6;
-      border-radius: var(--radius-md);
-      padding: 18px 14px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
-      font-family: inherit;
+      width: 100%; background: var(--surface); border: 3px solid #64b5f6; border-radius: var(--radius-md);
+      padding: 18px 14px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08); font-family: inherit;
     }
 
-    .dashed-divider {
-      border: 0;
-      border-top: 2px dashed #c7c3b8;
-      margin: 20px 0 12px;
+    .dashed-divider { border: 0; border-top: 2px dashed #c7c3b8; margin: 20px 0 12px; }
+
+    .player-inputs, .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 560px) { .player-inputs, .name-row { grid-template-columns: 1fr; } }
+
+    .player-input, .nm {
+      background: #efeae0; border: 1px solid #d4cec0; border-radius: 12px;
+      padding: 11px 14px; font-size: 1.1rem; color: var(--ink); font-family: inherit;
     }
 
-    .player-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+    .chip {
+      background: #fff; border: 2px solid var(--sand-border); border-radius: 14px;
+      padding: 8px 14px; font-weight: 700; cursor: pointer; font-family: inherit;
     }
-    @media (max-width: 560px) { .player-inputs { grid-template-columns: 1fr; } }
+    .chip.active { background: var(--green); color: #fff; border-color: var(--green-dark); }
+    .sel-all-row { display: flex; gap: 10px; }
+    .sel-link { color: #1565c0; font-weight: 700; cursor: pointer; text-decoration: underline; }
 
-    .player-input {
-      background: #efeae0;
-      border: 1px solid #d4cec0;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 1.1rem;
-      color: var(--ink);
-      font-family: inherit;
-    }
-
-    .setup-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 10px 0;
-      flex-wrap: wrap;
-    }
-    .setup-name { min-width: 110px; font-size: 1.15rem; font-weight: 700; }
+    .setup-row, .spd-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; flex-wrap: wrap; }
+    .setup-name, .spd-lbl { min-width: 110px; font-size: 1.15rem; font-weight: 700; }
     .range-wrap { flex: 1; min-width: 180px; display: flex; align-items: center; gap: 10px; }
-    .range-wrap input[type="range"] { flex: 1; accent-color: var(--green); cursor: pointer; }
-    .speed-val { min-width: 28px; text-align: right; font-weight: 700; font-size: 1.15rem; }
+    .range-wrap input[type="range"], input.spd { flex: 1; accent-color: var(--green); cursor: pointer; }
+    .speed-val, .spd-val { min-width: 28px; text-align: right; font-weight: 700; font-size: 1.15rem; }
 
     .goal-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
     .goal-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 2px solid #d5cfc2;
-      background: #efeae0;
-      font-size: 1.15rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
+      width: 48px; height: 48px; border-radius: 50%; border: 2px solid #d5cfc2; background: #efeae0;
+      font-size: 1.15rem; font-weight: 700; cursor: pointer; font-family: inherit;
     }
     .goal-btn.active { background: var(--green); color: #fff; border-color: var(--green-dark); }
 
     .tennis-court {
-      background: var(--court);
-      border-radius: var(--radius-lg);
-      border: 3px solid var(--court-line);
-      padding: 16px;
-      color: #fff;
-      position: relative;
-      box-shadow: var(--shadow-card);
-      min-height: 430px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: var(--court); border-radius: var(--radius-lg); border: 3px solid var(--court-line);
+      padding: 16px; color: #fff; position: relative; box-shadow: var(--shadow-card);
+      min-height: 430px; display: flex; flex-direction: column; justify-content: space-between;
     }
     .court-top { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .score-card {
-      min-width: 145px;
-      border-radius: 14px;
-      padding: 8px 14px;
-      text-align: center;
-      border: 3px solid #fff;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+      min-width: 145px; border-radius: 14px; padding: 8px 14px; text-align: center;
+      border: 3px solid #fff; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
     }
     .score-card.p1 { background: #1e88e5; }
     .score-card.p2 { background: #fb8c00; }
     .score-num { font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
     .turn-pill {
-      background: #fff;
-      color: var(--green-dark);
-      border: 3px solid #8bc34a;
-      border-radius: var(--radius-pill);
-      padding: 6px 20px;
-      font-weight: 800;
-      font-size: 1.1rem;
-      display: inline-block;
-      margin: 8px auto 0;
+      background: #fff; color: var(--green-dark); border: 3px solid #8bc34a; border-radius: var(--radius-pill);
+      padding: 6px 20px; font-weight: 800; font-size: 1.1rem; display: inline-block; margin: 8px auto 0;
     }
-    .court-middle {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 14px;
-      margin: 14px 0;
-    }
+    .court-middle { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; margin: 14px 0; }
     @media (max-width: 640px) { .court-middle { grid-template-columns: 1fr; } }
-    .net-divider {
-      width: 3px;
-      height: 210px;
-      background: var(--court-line);
-      border-left: 2px dashed rgba(255, 255, 255, 0.5);
-    }
+    .net-divider { width: 3px; height: 210px; background: var(--court-line); border-left: 2px dashed rgba(255, 255, 255, 0.5); }
     @media (max-width: 640px) { .net-divider { display: none; } }
     .answer-col { display: flex; flex-direction: column; gap: 10px; }
     .ans-btn {
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
-      font-family: inherit;
+      border: 2px solid rgba(255, 255, 255, 0.45); border-radius: 12px; padding: 12px 14px;
+      font-size: 1.25rem; font-weight: 700; color: #fff; cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22); font-family: inherit;
     }
     .ans-btn.active-side { border-color: #ffeb3b; box-shadow: 0 0 0 2px #ffeb3b; }
     .court-bottom { text-align: center; }
     .prompt-bubble {
-      background: #ffeb3b;
-      color: var(--ink);
-      border-radius: var(--radius-pill);
-      padding: 10px 24px;
-      font-size: 1.5rem;
-      font-weight: 800;
-      display: inline-block;
+      background: #ffeb3b; color: var(--ink); border-radius: var(--radius-pill);
+      padding: 10px 24px; font-size: 1.5rem; font-weight: 800; display: inline-block;
       box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
     }
     .goal-footer { margin-top: 8px; font-size: 0.95rem; letter-spacing: 1px; opacity: 0.92; }
 
-    .practice-box {
-      background: var(--surface);
-      border: 2px solid #dce4df;
-      border-radius: var(--radius-md);
-      padding: 20px;
-      margin-top: 10px;
+    .practice-box, .pr-main {
+      background: var(--surface); border: 2px solid #dce4df; border-radius: var(--radius-md);
+      padding: 20px; margin-top: 10px;
     }
 
     .flink-stage {
-      min-height: 94px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #e3f2fd;
-      border: 2px solid #90caf9;
-      border-radius: 14px;
-      padding: 16px;
-      margin: 14px 0;
-      font-size: 2rem;
-      font-weight: 700;
-      color: #0d47a1;
-      text-align: center;
-      white-space: pre-wrap;
+      min-height: 94px; display: flex; align-items: center; justify-content: center;
+      background: #e3f2fd; border: 2px solid #90caf9; border-radius: 14px;
+      padding: 16px; margin: 14px 0; font-size: 2rem; font-weight: 700;
+      color: #0d47a1; text-align: center; white-space: pre-wrap;
     }
 
     .btn-act {
-      background: var(--green);
-      color: #fff;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin: 4px;
-      font-family: inherit;
+      background: var(--green); color: #fff; border: 0; border-radius: 10px;
+      padding: 10px 18px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+      margin: 4px; font-family: inherit;
     }
     .btn-act.sec { background: #e0e0e0; color: var(--ink); }
 
-    .sw-table {
-      width: 100%;
-      max-width: 420px;
-      margin: 14px auto;
-      border-collapse: collapse;
-      text-align: center;
-      font-size: 1.4rem;
+    /* Silbenautomat (.sb-*) */
+    .sb-machine { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 34px; }
+    .sb-bulbs {
+      position: absolute; inset: 0 0 auto 0; height: 14px; border-radius: 24px 24px 0 0;
+      background: radial-gradient(circle at 8px 6px, #fff59d 0 4px, #f9a825 5px, transparent 6px) 0 0/22px 12px repeat-x;
     }
-    .sw-table th, .sw-table td {
-      border: 3px solid #213f8f;
-      padding: 10px;
-      background: #fff;
+    .sb-machine.spin .sb-bulbs { animation: sbBlink 0.25s steps(2) infinite; }
+    @keyframes sbBlink { 50% { background-position: 11px 0; filter: brightness(1.4); } }
+    .sb-marquee {
+      font-family: 'Grundschrift', 'Andika', sans-serif; font-weight: 700; letter-spacing: 0.32em;
+      color: #ffe082; font-size: clamp(1.1rem, 3.4vw, 2rem); background: #0d1440;
+      border-radius: 16px; padding: 8px 22px; border: 3px solid #ffca28;
+      text-align: center; max-width: 100%; overflow: hidden;
     }
+    .sb-window { display: flex; gap: 14px; align-items: center; background: #0d1440; border-radius: 24px; padding: 16px; width: 100%; }
+    .sb-reels { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 14px); }
+    .sb-reel {
+      background: #fff; border-radius: 18px; height: clamp(110px, 24vh, 200px); display: grid; place-items: center;
+      overflow: hidden; border: none; padding: 0; cursor: pointer;
+      box-shadow: inset 0 14px 16px -8px rgba(0, 0, 0, 0.35), inset 0 -14px 16px -8px rgba(0, 0, 0, 0.35);
+      -webkit-tap-highlight-color: transparent; min-width: 0; container-type: inline-size;
+    }
+    .sb-syl {
+      font-family: 'Grundschrift', 'Andika', sans-serif; font-weight: 700;
+      font-size: min(clamp(2.4rem, 8.5vw, 5.4rem), 36cqw); color: #222; line-height: 1; white-space: nowrap;
+    }
+    .sb-syl[data-l="4"] { font-size: min(clamp(2.4rem, 8.5vw, 5.4rem), 27cqw); }
+    .sb-syl[data-l="5"] { font-size: min(clamp(2.4rem, 8.5vw, 5.4rem), 22cqw); }
+    .sb-syl[data-l="6"] { font-size: min(clamp(2.4rem, 8.5vw, 5.4rem), 18cqw); }
+    .sb-reel.c0 .sb-syl { color: #1565c0; }
+    .sb-reel.c1 .sb-syl { color: #c62828; }
+    .sb-reel.spin .sb-syl { animation: sbRoll 0.09s linear infinite; color: #555; filter: blur(1.5px); }
+    .sb-reel.stop .sb-syl { animation: sbStop 0.35s ease-out; }
+    @keyframes sbRoll { 0% { transform: translateY(-35%); } 100% { transform: translateY(35%); } }
+    @keyframes sbStop { 0% { transform: translateY(-30%); } 60% { transform: translateY(8%); } 100% { transform: translateY(0); } }
+    .sb-lever {
+      position: relative; width: 52px; height: clamp(110px, 24vh, 200px); flex: none;
+      cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 12px;
+    }
+    .sb-stick {
+      position: absolute; left: 50%; bottom: 16px; width: 12px; height: 70%;
+      transform: translateX(-50%); border-radius: 6px;
+      background: linear-gradient(90deg, #9e9e9e, #f5f5f5, #9e9e9e);
+      transform-origin: bottom center; transition: transform 0.25s;
+    }
+    .sb-knob {
+      position: absolute; left: 50%; top: 6%; width: 40px; height: 40px;
+      transform: translateX(-50%); border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff8a80, #d32f2f 60%, #8e0000);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4); transition: top 0.25s;
+    }
+    .sb-base {
+      position: absolute; left: 50%; bottom: 0; width: 44px; height: 26px;
+      transform: translateX(-50%); border-radius: 10px;
+      background: linear-gradient(180deg, #ffd54f, #f9a825);
+    }
+    .sb-lever.pull .sb-stick { transform: translateX(-50%) scaleY(0.35); }
+    .sb-lever.pull .sb-knob { top: 62%; }
+    .sb-start {
+      font-family: 'Grundschrift', 'Andika', sans-serif; font-weight: 700;
+      font-size: clamp(1.3rem, 3vw, 1.8rem); letter-spacing: 0.08em; color: #fff;
+      border: none; border-radius: 20px; padding: 14px 54px;
+      background: linear-gradient(180deg, #ef5350, #c62828);
+      box-shadow: 0 6px 0 #7f0000; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+    .sb-start:active { transform: translateY(4px); box-shadow: 0 2px 0 #7f0000; }
+    .sb-under { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
+    .sb-joined {
+      font-family: 'Grundschrift', 'Andika', sans-serif; font-weight: 700;
+      font-size: clamp(2rem, 6vw, 3.4rem); background: #fff; border: 3px solid var(--sand-border);
+      border-radius: 22px; padding: 6px 26px; line-height: 1.25;
+    }
+    .sb-joined .c0 { color: #1565c0; }
+    .sb-joined .c1 { color: #c62828; }
+    .sb-hint { font-weight: 700; color: var(--text-muted); font-size: 1rem; line-height: 1.4; max-width: 60ch; }
+    .sb-count { font-family: 'Grundschrift', 'Andika', sans-serif; font-weight: 700; color: var(--court); font-size: 1.15rem; }
+
+    /* Verliebte Zahlen (.hz-*) */
+    .hz-main { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 0; }
+    .hz-q { font-family: 'Grundschrift', 'Andika', sans-serif; font-weight: 700; font-size: clamp(1.3rem, 3vw, 1.7rem); color: var(--court); text-align: center; margin: 0; }
+    .hz-help { display: flex; justify-content: center; }
+    .zf { display: inline-grid; grid-template-columns: repeat(5, clamp(18px, 3.8vh, 34px)); gap: 5px; padding: 8px; border: 3px solid #333; border-radius: 12px; background: #fff; }
+    .zf i { width: 100%; aspect-ratio: 1; border-radius: 50%; background: #eee; display: block; }
+    .zf i.r { background: #e53935; }
+    .zf i.b { background: #1e88e5; }
+
+    .sw-table { width: 100%; max-width: 420px; margin: 14px auto; border-collapse: collapse; text-align: center; font-size: 1.4rem; }
+    .sw-table th, .sw-table td { border: 3px solid #213f8f; padding: 10px; background: #fff; }
     .sw-table th { background: #e3f2fd; }
 
-    .h100-grid {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 4px;
-      max-width: 520px;
-      margin: 14px auto;
-    }
-    .h100-cell {
-      background: #fff;
-      border: 2px solid #90a4ae;
-      border-radius: 8px;
-      padding: 8px 2px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
+    .h100-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 520px; margin: 14px auto; }
+    .h100-cell { background: #fff; border: 2px solid #90a4ae; border-radius: 8px; padding: 8px 2px; font-weight: 700; cursor: pointer; font-family: inherit; }
     .h100-cell.marked { background: #90dd7a; border-color: #2e7d32; }
 
     .letter-btn {
-      font-size: 1.5rem;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 2px solid #90caf9;
-      background: #fff;
-      cursor: pointer;
-      margin: 4px;
-      font-family: inherit;
+      font-size: 1.5rem; font-weight: 700; padding: 10px 16px; border-radius: 12px;
+      border: 2px solid #90caf9; background: #fff; cursor: pointer; margin: 4px; font-family: inherit;
     }
     .letter-btn.picked { background: #ffeb3b; border-color: #f57c00; }
 
     input[type="number"], select {
-      padding: 8px 10px;
-      font-size: 1.05rem;
-      border-radius: 8px;
-      border: 1px solid #bdbdbd;
-      text-align: center;
-      font-family: inherit;
+      padding: 8px 10px; font-size: 1.05rem; border-radius: 8px;
+      border: 1px solid #bdbdbd; text-align: center; font-family: inherit;
     }
 
-    .credits {
-      margin-top: 22px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
+    .gs-credit { margin: 16px 0 0; font-size: 0.72rem; color: var(--text-muted); text-align: center; line-height: 1.35; }
+    .gs-credit.app-copy { font-weight: 700; font-size: 0.85rem; }
+    .gs-credit.app-version { margin-top: 6px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em; }
   </style>
 </head>
 <body>
 <div class="app-wrap">
 
-  <!-- 1. STARTSEITE / KLASSENWAHL -->
-  <section class="screen active" id="scr-klasse">
+  <!-- KLASSENWAHL -->
+  <div class="menu-page active" id="mn-pageK">
     <div class="main-card">
       <div class="top-bar">
         <div class="top-left">
@@ -442,11 +445,8 @@
         </div>
       </div>
 
-      <div class="hero-header">
-        <h1 class="hero-title">🎾 Lern-Tennis</h1>
-        <p class="hero-sub">In welche Klasse gehst du?</p>
-      </div>
-
+      <div class="logo">🎾 Lern-Tennis</div>
+      <p class="logo-sub">In welche Klasse gehst du?</p>
       <div class="kl-grid">
         <button class="kl-tile" data-klasse="1" style="--kc:#d84315"><span class="kl-num">1</span><span class="kl-lbl">Klasse 1</span></button>
         <button class="kl-tile" data-klasse="2" style="--kc:#1565c0"><span class="kl-num">2</span><span class="kl-lbl">Klasse 2</span></button>
@@ -454,132 +454,339 @@
         <button class="kl-tile" data-klasse="4" style="--kc:#6a1b9a"><span class="kl-num">4</span><span class="kl-lbl">Klasse 4</span></button>
       </div>
 
-      <div class="credits">
-        <div>Lern-Tennis © 2026 F. Grebe · Alle Rechte vorbehalten</div>
-        <div style="margin-top:4px">
-          Schrift: Grundschrift (Beta) © 2011 Grundschule am Kohlberg Meinerzhagen<br>
-          Karten: © GeoBasis-DE / BKG (2021), Datenlizenz Deutschland – Namensnennung 2.0, vereinfacht · Straßen, Wald, Gewässer und Orte: © OpenStreetMap-Mitwirkende (ODbL)
-        </div>
-        <div style="margin-top:4px">Version 2026-12-17.2</div>
-      </div>
+      <p class="gs-credit app-copy">Lern-Tennis © 2026 F. Grebe · Alle Rechte vorbehalten</p>
+      <p class="gs-credit" style="margin-top:4px">Schrift: Grundschrift (Beta) © 2011 Grundschule am Kohlberg Meinerzhagen</p>
+      <p class="gs-credit app-version" id="app-version">Version 2026-12-17.5</p>
     </div>
-  </section>
+  </div>
 
-  <!-- 2. FACHWAHL -->
-  <section class="screen" id="scr-fach">
+  <!-- FACHWAHL (nur Deutsch und Mathe, ohne Sachunterricht) -->
+  <div class="menu-page" id="mn-pageF">
     <div class="main-card">
-      <div class="top-bar">
+      <div class="kl-bar">
         <div class="top-left">
-          <button class="btn-back" data-go="scr-klasse">&lt; Zurück</button>
+          <button class="back-btn" data-back="mn-pageK" style="margin:0">← Klasse ändern</button>
           <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
         </div>
-        <span class="pill-badge" id="badge-fach">Klasse 1</span>
+        <span class="kl-badge" id="kl-badge">Klasse 1</span>
       </div>
-
-      <h2 class="page-heading">Fächer</h2>
-      <p class="page-sub">Welches Fach möchtest du wählen?</p>
-      <div class="tile-grid" id="fach-grid"></div>
+      <div class="logo">🎾 Lern-Tennis</div>
+      <p class="logo-sub">Was möchtest du lernen?</p>
+      <div class="fach-grid">
+        <button class="fach-tile" data-fach="deutsch" style="--fc:#1565c0"><span class="fach-ico">📚</span><span class="fach-t">Deutsch</span><span class="fach-s" id="fach-s-deutsch"></span></button>
+        <button class="fach-tile" data-fach="mathe" style="--fc:#2e7d32"><span class="fach-ico">🔢</span><span class="fach-t">Mathe</span><span class="fach-s" id="fach-s-mathe"></span></button>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <!-- 3. THEMENWAHL -->
-  <section class="screen" id="scr-thema">
+  <!-- THEMENWAHL (erst das Thema, dann Üben oder Battle) -->
+  <div class="menu-page" id="mn-pageT">
     <div class="main-card">
-      <div class="top-bar">
+      <div class="kl-bar">
         <div class="top-left">
-          <button class="btn-back" data-go="scr-fach">&lt; Zurück</button>
+          <button class="back-btn" id="th-zurueck" data-back="mn-pageF" style="margin:0">← Fach ändern</button>
           <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
         </div>
-        <span class="pill-badge" id="badge-thema">Klasse 1 · Deutsch</span>
+        <span class="kl-badge" id="kl-badge3">Klasse 1 · Deutsch</span>
       </div>
 
-      <h2 class="page-heading" id="thema-heading">Deutsch</h2>
-      <p class="page-sub">Welches Thema möchtest du lernen?</p>
-      <div class="tile-grid" id="thema-grid"></div>
-    </div>
-  </section>
+      <div class="subj-tabs" role="tablist">
+        <button class="subj-tab" id="tab-mathe" data-subj="mathe" role="tab" aria-selected="false">
+          <span class="subj-ico">🔢</span><span>Mathe</span>
+        </button>
+        <button class="subj-tab" id="tab-deutsch" data-subj="deutsch" role="tab" aria-selected="true">
+          <span class="subj-ico">📖</span><span>Deutsch</span>
+        </button>
+      </div>
 
-  <!-- 4. ÜBEN ALLEIN / BATTLE ZU ZWEIT -->
-  <section class="screen" id="scr-modus">
+      <div class="lvl-wrap" style="margin-bottom:14px">
+        <div class="lvl-row">
+          <button class="lvl-tile active" data-lvl="leicht" style="--lc:#2e7d32"><span class="lvl-t">⭐ Leicht</span><span class="lvl-s">Einstieg</span></button>
+          <button class="lvl-tile" data-lvl="mittel" style="--lc:#1565c0"><span class="lvl-t">⭐⭐ Mittel</span><span class="lvl-s">Sicherheit</span></button>
+          <button class="lvl-tile" data-lvl="schwer" style="--lc:#c62828"><span class="lvl-t">⭐⭐⭐ Schwer</span><span class="lvl-s">Profi</span></button>
+        </div>
+      </div>
+
+      <div class="mode-header"><h2 id="th-head">Deutsch</h2></div>
+      <p class="logo-sub" id="th-frage" style="text-align:left;margin-top:0">Welches Thema möchtest du lernen?</p>
+      <div class="tile-grid subj-grid" id="th-tiles" data-show="deutsch"></div>
+    </div>
+  </div>
+
+  <!-- THEMA: Üben und Battle auf einer Seite -->
+  <div class="menu-page" id="mn-pageX">
+    <div class="main-card">
+      <div class="kl-bar">
+        <button class="back-btn" data-back="mn-pageT">← Themen</button>
+        <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
+      </div>
+      <div class="mode-header"><h2 id="thx-head">Thema</h2></div>
+      <section class="th-sec th-ueben">
+        <div class="sec-label th-lbl"><span class="th-lico">🙋</span> Üben <span class="th-wer">allein</span></div>
+        <div class="tile-grid" id="thx-ueben"></div>
+        <p class="th-leer" id="thx-ueben-leer" hidden>Üben gibt es bei diesem Thema nicht.</p>
+      </section>
+      <section class="th-sec th-battle">
+        <div class="sec-label th-lbl"><span class="th-lico">🎾</span> Battle <span class="th-wer">zu zweit</span></div>
+        <div id="thx-namen" class="player-inputs">
+          <input type="text" class="player-input" id="input-p1" value="Spieler 1" placeholder="Spieler 1" />
+          <input type="text" class="player-input" id="input-p2" value="Spieler 2" placeholder="Spieler 2" />
+        </div>
+        <div class="tile-grid" id="thx-battle"></div>
+        <p class="th-leer" id="thx-battle-leer" hidden>Ein Battle gibt es bei diesem Thema nicht.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- STARTSEITE: Übung oder Battle (alt, wird nicht mehr angezeigt) -->
+  <div class="menu-page" id="mn-page0">
+    <div class="main-card">
+      <div class="kl-bar"><button class="back-btn" data-back="mn-pageF" style="margin:0">← Fach ändern</button><span class="kl-badge" id="kl-badge2">Klasse 3 · Mathe</span></div>
+      <div class="logo">🎾 Lern-Tennis</div>
+      <p class="logo-sub">Wie möchtest du heute lernen?</p>
+      <div class="big-tiles">
+        <button class="big-tile" id="go-practice"><span class="bt-title">Übungsmodus</span><span class="bt-sub">Allein und in Ruhe üben</span></button>
+        <button class="big-tile battle" id="go-battle"><span class="bt-title">Battle-Modus</span><span class="bt-sub">Zu zweit gegeneinander spielen</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÜBUNGSMODUS: Auswahl -->
+  <div class="menu-page" id="mn-pageP">
+    <div class="main-card">
+      <button class="back-btn" data-back="mn-page0">← Zurück</button>
+      <div class="mode-header"><h2 id="pr-head">Übungsmodus</h2></div>
+      <p class="logo-sub" style="text-align:left;margin-top:0">Was möchtest du üben?</p>
+      <div class="tile-grid subj-grid" data-show="mathe">
+        <button class="mode-tile pr-tile big-mt" data-subj="mathe" data-pmode="mathe"><span class="tile-ico">🔢</span><span class="tile-lbl">Kopfrechnen</span></button>
+        <button class="mode-tile pr-tile big-mt" data-subj="mathe" data-pmode="verliebt"><span class="tile-ico">❤️</span><span class="tile-lbl">Verliebte Zahlen</span></button>
+        <button class="mode-tile pr-tile big-mt" data-subj="mathe" data-pmode="uhr"><span class="tile-ico">🕐</span><span class="tile-lbl">Lernuhr</span></button>
+        <button class="mode-tile pr-tile big-mt" data-subj="deutsch" data-pmode="anlaute"><span class="tile-ico">🔤</span><span class="tile-lbl">Anlaute</span></button>
+        <button class="mode-tile pr-tile big-mt" data-subj="deutsch" data-pmode="silben"><span class="tile-ico">👏</span><span class="tile-lbl">Silben</span></button>
+        <button class="mode-tile pr-tile big-mt" data-subj="deutsch" data-pmode="sbauto"><span class="tile-ico">🎰</span><span class="tile-lbl">Silbenautomat</span></button>
+        <button class="mode-tile pr-tile big-mt" data-subj="deutsch" data-pmode="wortarten"><span class="tile-ico">📝</span><span class="tile-lbl">Wortarten</span></button>
+        <button class="mode-tile pr-tile big-mt" data-subj="deutsch" data-pmode="satzarten"><span class="tile-ico">💬</span><span class="tile-lbl">Satzarten</span></button>
+        <button class="mode-tile pr-tile big-mt" data-subj="deutsch" data-pmode="zeitformen"><span class="tile-ico">⏰</span><span class="tile-lbl">Zeitformen</span></button>
+        <button class="mode-tile pr-tile big-mt" data-subj="deutsch" data-pmode="rezept"><span class="tile-ico">🍳</span><span class="tile-lbl">Rezepte schreiben</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERLIEBTE ZAHLEN: Auswahl für Kinder -->
+  <div class="menu-page" id="mn-pageV">
+    <div class="main-card">
+      <button class="back-btn" data-back="mn-pageP">← Zurück</button>
+      <div class="mode-header"><h2>Verliebte Zahlen</h2></div>
+      <p class="logo-sub" style="text-align:left;margin-top:0">Welche Zahlen gehören zusammen?</p>
+      <div class="tile-grid">
+        <button class="mode-tile big-mt" data-hzmode="finden"><span class="tile-ico">💘</span><span class="tile-lbl">Herz finden</span><span class="tile-sub">Finde die passende Hälfte</span></button>
+        <button class="mode-tile big-mt" data-hzmode="memory"><span class="tile-ico">💞</span><span class="tile-lbl">Herzpaare</span><span class="tile-sub">Finde alle Paare</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REZEPTE SCHREIBEN: Auswahl für Kinder -->
+  <div class="menu-page" id="mn-pageR">
+    <div class="main-card">
+      <button class="back-btn" data-back="mn-pageP">← Zurück</button>
+      <div class="mode-header"><h2>Rezepte schreiben</h2></div>
+      <p class="logo-sub" style="text-align:left;margin-top:0">Was möchtest du üben?</p>
+      <div class="tile-grid">
+        <button class="mode-tile big-mt" data-rzart="verben"><span class="tile-ico">🔄</span><span class="tile-lbl">Verben umwandeln</span><span class="tile-sub">schneiden → schneide</span></button>
+        <button class="mode-tile big-mt" data-rzart="ordnen"><span class="tile-ico">📋</span><span class="tile-lbl">Rezept ordnen</span><span class="tile-sub">Schritte ziehen, Satzanfänge einsetzen</span></button>
+        <button class="mode-tile big-mt" data-rzart="bauplan"><span class="tile-ico">🏗️</span><span class="tile-lbl">Rezept-Bauplan</span><span class="tile-sub">Was gehört wohin?</span></button>
+        <button class="mode-tile big-mt" data-rzart="bauen"><span class="tile-ico">🧱</span><span class="tile-lbl">Sätze bauen</span><span class="tile-sub">Aufforderungssätze legen</span></button>
+        <button class="mode-tile big-mt" data-rzart="fehler"><span class="tile-ico">🔍</span><span class="tile-lbl">Fehler finden</span><span class="tile-sub">Stimmt die Aufforderung?</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SILBENAUTOMAT: Auswahl für Kinder -->
+  <div class="menu-page" id="mn-pageS">
+    <div class="main-card">
+      <button class="back-btn" data-back="mn-pageP">← Zurück</button>
+      <div class="mode-header"><h2>Silbenautomat</h2></div>
+      <p class="logo-sub" style="text-align:left;margin-top:0">Was möchtest du machen?</p>
+      <div class="tile-grid">
+        <button class="mode-tile big-mt" data-sbmode="frei"><span class="tile-ico">📖</span><span class="tile-lbl">Silben lesen</span><span class="tile-sub">Drehen und laut lesen</span></button>
+        <button class="mode-tile big-mt" data-sbmode="quiz"><span class="tile-ico">🤔</span><span class="tile-lbl">Wort oder Quatsch?</span><span class="tile-sub">Lesen und entscheiden</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LERNUHR: Auswahl für Kinder -->
+  <div class="menu-page" id="mn-pageU">
+    <div class="main-card">
+      <button class="back-btn" data-back="mn-pageP">← Zurück</button>
+      <div class="mode-header"><h2>Lernuhr</h2></div>
+      <p class="logo-sub" style="text-align:left;margin-top:0">Was möchtest du machen?</p>
+      <div class="tile-grid">
+        <button class="mode-tile big-mt" data-utab="entdecken"><span class="tile-ico">🔍</span><span class="tile-lbl">Uhr entdecken</span><span class="tile-sub">Zeiger frei bewegen</span></button>
+        <button class="mode-tile big-mt" data-utab="lesen"><span class="tile-ico">👀</span><span class="tile-lbl">Uhr lesen</span><span class="tile-sub">Wie spät ist es?</span></button>
+        <button class="mode-tile big-mt" data-utab="stellen"><span class="tile-ico">✋</span><span class="tile-lbl">Uhr stellen</span><span class="tile-sub">Zeiger richtig hinstellen</span></button>
+        <button class="mode-tile big-mt" data-utab="gemischt"><span class="tile-ico">🔀</span><span class="tile-lbl">Gemischt</span><span class="tile-sub">Lesen und stellen</span></button>
+        <button class="mode-tile big-mt" data-utab="spannen"><span class="tile-ico">⏳</span><span class="tile-lbl">Zeitspannen</span><span class="tile-sub">Mit der Zeit rechnen</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BATTLE: Namen + Modus -->
+  <div class="menu-page" id="mn-page1">
+    <div class="main-card">
+      <button class="back-btn" data-back="mn-page0">← Zurück</button>
+      <div class="mode-header"><h2 id="bt-head">Battle-Modus</h2></div>
+      <p class="logo-sub" style="text-align:left;margin-top:0">Klicke die richtige Antwort, bevor das Wort landet!</p>
+
+      <div class="sec-label">Spielernamen</div>
+      <div class="name-row">
+        <input class="nm" id="name1" type="text" placeholder="Spieler 1" maxlength="14">
+        <input class="nm" id="name2" type="text" placeholder="Spieler 2" maxlength="14">
+      </div>
+
+      <div class="sec-label">Spielmodus wählen</div>
+      <div class="chip-row subj-grid" id="mode-tiles" data-show="mathe" style="flex-wrap:wrap">
+        <button class="mode-tile" data-subj="mathe" data-mode="mathe"><span class="tile-ico">🔢</span><span class="tile-lbl">Kopfrechnen</span></button>
+        <button class="mode-tile" data-subj="mathe" data-mode="verliebt"><span class="tile-ico">❤️</span><span class="tile-lbl">Verliebte Zahlen</span></button>
+        <button class="mode-tile" data-subj="mathe" data-mode="uhrzeit"><span class="tile-ico">🕐</span><span class="tile-lbl">Uhrzeiten</span></button>
+        <button class="mode-tile" data-subj="deutsch" data-mode="anlaute"><span class="tile-ico">🔤</span><span class="tile-lbl">Anlaute</span></button>
+        <button class="mode-tile" data-subj="deutsch" data-mode="silben"><span class="tile-ico">👏</span><span class="tile-lbl">Silben</span></button>
+        <button class="mode-tile" data-subj="deutsch" data-mode="sbauto"><span class="tile-ico">🎰</span><span class="tile-lbl">Silben-Duell</span></button>
+        <button class="mode-tile" data-subj="deutsch" data-mode="wortarten"><span class="tile-ico">📝</span><span class="tile-lbl">Wortarten</span></button>
+        <button class="mode-tile" data-subj="deutsch" data-mode="satzarten"><span class="tile-ico">💬</span><span class="tile-lbl">Satzarten</span></button>
+        <button class="mode-tile" data-subj="deutsch" data-mode="zeitformen"><span class="tile-ico">⏰</span><span class="tile-lbl">Zeitformen</span></button>
+        <button class="mode-tile" data-subj="deutsch" data-mode="rezept"><span class="tile-ico">🍳</span><span class="tile-lbl">Rezepte</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEITE 2 (Battle-Setup) -->
+  <div class="menu-page" id="mn-page2">
     <div class="main-card">
       <div class="top-bar">
-        <div class="top-left">
-          <button class="btn-back" data-go="scr-thema">&lt; Zurück</button>
-          <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
+        <button class="back-btn" id="mn-back-btn">← Zurück</button>
+        <button id="start-btn">Spiel starten 🎾</button>
+      </div>
+      <div class="mode-header">
+        <span class="tile-ico" id="mn-mode-ico">📝</span>
+        <h2 id="mn-mode-title">Wortarten</h2>
+      </div>
+
+      <div class="cat-opts" id="mn-rz-opts"></div>
+
+      <div class="cat-opts" id="mn-wortarten-opts">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+          <div class="sec-label" style="margin:0">Welche Wortarten?</div>
+          <div class="sel-all-row" style="margin:0">
+            <span class="sel-link" data-target="mn-wa" data-action="all">Alle</span>
+            <span class="sel-link" data-target="mn-wa" data-action="none">Keine</span>
+          </div>
         </div>
-        <span class="pill-badge" id="badge-modus">Klasse 1 · Deutsch</span>
+        <div class="chip-row" id="mn-wa-chips"></div>
       </div>
 
-      <h2 class="page-heading" id="modus-thema-title">Thema</h2>
-
-      <div class="section-label">🏋️ <strong>Üben</strong> <span style="font-weight:400;font-size:1.1rem">allein</span></div>
-      <button class="big-mode-btn" id="btn-go-ueben" style="--tc:#42a5f5">
-        <span class="choice-ico" id="ueben-ico">🔤</span>
-        <span class="choice-lbl" id="ueben-lbl">Üben</span>
-      </button>
-
-      <hr class="dashed-divider" />
-
-      <div class="section-label">🎾 <strong>Battle</strong> <span style="font-weight:400;font-size:1.1rem">zu zweit</span></div>
-      <div class="player-inputs">
-        <input type="text" class="player-input" id="input-p1" value="Spieler 1" placeholder="Spieler 1" />
-        <input type="text" class="player-input" id="input-p2" value="Spieler 2" placeholder="Spieler 2" />
-      </div>
-      <button class="big-mode-btn" id="btn-go-battle-setup" style="--tc:#42a5f5">
-        <span class="choice-ico" id="battle-ico">🔤</span>
-        <span class="choice-lbl" id="battle-lbl">Battle</span>
-      </button>
-    </div>
-  </section>
-
-  <!-- 5. BATTLE-SETUP -->
-  <section class="screen" id="scr-setup">
-    <div class="main-card">
-      <div class="top-bar">
-        <div class="top-left">
-          <button class="btn-back" data-go="scr-modus">&lt; Zurück</button>
-          <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
+      <div class="cat-opts" id="mn-zeitformen-opts">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+          <div class="sec-label" style="margin:0">Welche Zeitformen?</div>
+          <div class="sel-all-row" style="margin:0">
+            <span class="sel-link" data-target="mn-zf" data-action="all">Alle</span>
+            <span class="sel-link" data-target="mn-zf" data-action="none">Keine</span>
+          </div>
         </div>
-        <button class="btn-start-game" id="btn-start-match">Spiel starten 🎾</button>
+        <div class="chip-row" id="mn-zf-chips"></div>
       </div>
 
-      <h2 class="page-heading"><span id="setup-ico">🔤</span> <span id="setup-title">Battle</span></h2>
-
-      <div class="section-label" style="font-size:1.25rem">Geschwindigkeit</div>
-      <div class="setup-row">
-        <span class="setup-name" id="lbl-speed-p1">Spieler 1</span>
-        <span>🐢</span>
-        <div class="range-wrap"><input type="range" id="slider-p1" min="1" max="10" value="3" /></div>
-        <span>🐇</span>
-        <span class="speed-val" id="val-speed-p1">3</span>
+      <div class="cat-opts" id="mn-satzarten-opts">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+          <div class="sec-label" style="margin:0">Welche Satzarten?</div>
+          <div class="sel-all-row" style="margin:0">
+            <span class="sel-link" data-target="mn-sa" data-action="all">Alle</span>
+            <span class="sel-link" data-target="mn-sa" data-action="none">Keine</span>
+          </div>
+        </div>
+        <div class="chip-row" id="mn-sa-chips"></div>
       </div>
 
-      <div class="setup-row">
-        <span class="setup-name" id="lbl-speed-p2">Spieler 2</span>
-        <span>🐢</span>
-        <div class="range-wrap"><input type="range" id="slider-p2" min="1" max="10" value="3" /></div>
-        <span>🐇</span>
-        <span class="speed-val" id="val-speed-p2">3</span>
+      <div class="math-opts" id="math-opts">
+        <div><div class="sec-label">Rechenarten</div>
+          <div class="chip-row">
+            <button class="chip chip-sq active" data-op="plus">+</button>
+            <button class="chip chip-sq" data-op="minus">−</button>
+            <button class="chip chip-sq" data-op="mal">·</button>
+            <button class="chip chip-sq" data-op="geteilt">:</button>
+          </div>
+        </div>
+        <div><div class="sec-label">Zahlenraum</div>
+          <div class="chip-row">
+            <button class="chip chip-sm active" data-range="10">bis 10</button>
+            <button class="chip chip-sm" data-range="20">bis 20</button>
+            <button class="chip chip-sm" data-range="100">bis 100</button>
+            <button class="chip chip-sm" data-range="1000">bis 1000</button>
+            <button class="chip chip-sm" data-range="1000000">bis 1.000.000</button>
+          </div>
+        </div>
+        <div><div class="sec-label">Zehnerübergang</div>
+          <div class="chip-row">
+            <button class="chip chip-sm active" data-carry="beide">mit + ohne</button>
+            <button class="chip chip-sm" data-carry="mit">mit Übergang</button>
+            <button class="chip chip-sm" data-carry="ohne">ohne Übergang</button>
+            <button class="chip chip-sm" data-carry="zehner">nur Zehnerzahlen</button>
+            <button class="chip chip-sm" data-carry="verliebt">Verliebte Zahlen</button>
+          </div>
+        </div>
       </div>
 
-      <div class="section-label" style="font-size:1.25rem">Spielziel</div>
-      <div class="goal-row" id="goal-buttons">
-        <button class="goal-btn active" data-goal="3">3</button>
-        <button class="goal-btn" data-goal="5">5</button>
-        <button class="goal-btn" data-goal="7">7</button>
-        <button class="goal-btn" data-goal="10">10</button>
-        <button class="goal-btn" data-goal="15">15</button>
-        <button class="goal-btn" data-goal="20">20</button>
+      <div class="math-opts" id="uhrzeit-opts"></div>
+
+      <div id="mn-spd-wrap">
+        <div class="sec-label">Geschwindigkeit</div>
+        <div class="spd-block">
+          <div class="spd-row">
+            <span class="spd-lbl" id="mn-lbl1">Spieler 1</span>
+            <span class="spd-ico">🐢</span>
+            <input class="spd" type="range" id="mn-spd1" min="1" max="10" value="3">
+            <span class="spd-ico">🐇</span>
+            <span class="spd-val" id="mn-val1">3</span>
+          </div>
+          <div class="spd-row">
+            <span class="spd-lbl" id="mn-lbl2">Spieler 2</span>
+            <span class="spd-ico">🐢</span>
+            <input class="spd" type="range" id="mn-spd2" min="1" max="10" value="3">
+            <span class="spd-ico">🐇</span>
+            <span class="spd-val" id="mn-val2">3</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="mn-ziel-wrap">
+        <div class="sec-label">Spielziel</div>
+        <div class="goal-row" id="goal-buttons">
+          <button class="goal-btn active" data-pts="3">3</button>
+          <button class="goal-btn" data-pts="5">5</button>
+          <button class="goal-btn" data-pts="7">7</button>
+          <button class="goal-btn" data-pts="10">10</button>
+          <button class="goal-btn" data-pts="15">15</button>
+          <button class="goal-btn" data-pts="20">20</button>
+        </div>
+      </div>
+
+      <div id="mn-runde-wrap" hidden>
+        <div class="sec-label">Aufgaben pro Runde</div>
+        <div class="chip-row">
+          <button class="chip chip-sq" data-runde="5">5</button>
+          <button class="chip chip-sq active" data-runde="10">10</button>
+          <button class="chip chip-sq" data-runde="15">15</button>
+          <button class="chip chip-sq" data-runde="20">20</button>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- 6. TENNIS-BATTLE-FELD -->
+  <!-- TENNIS-BATTLE-FELD -->
   <section class="screen" id="scr-battle">
     <div class="main-card" style="padding:14px">
       <div class="top-bar" style="margin-bottom:10px">
         <div class="top-left">
-          <button class="btn-back" data-go="scr-setup">&lt; Zurück</button>
+          <button class="btn-back" data-go="mn-page2">&lt; Zurück</button>
           <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
         </div>
         <div class="top-left">
@@ -621,12 +828,12 @@
     </div>
   </section>
 
-  <!-- 7. ÜBUNGSANSICHT -->
+  <!-- ÜBUNGSANSICHT -->
   <section class="screen" id="scr-ueben">
     <div class="main-card">
       <div class="top-bar">
         <div class="top-left">
-          <button class="btn-back" data-go="scr-modus">&lt; Zurück</button>
+          <button class="btn-back" data-go="mn-pageT">&lt; Zurück</button>
           <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
         </div>
         <span class="pill-badge" id="badge-ueben">Üben</span>
@@ -659,12 +866,8 @@
     currentQ: null
   };
 
-  // Themenliste exakt nach Vorgaben:
-  // - Silben & Silbenautomat nur in Klasse 1
-  // - Verliebte Zahlen nur in Klasse 1
-  // - Klasse 1 Mathe: Stellenwerttafel (bis 20), Zahlenstrahl (bis 20) u. a.
-  // - Klasse 1 Deutsch: Leuchter finden (Selbstlaute als Leuchter)
-  // - Klasse 2 Mathe: Zahlen & Rechnen bis 100, Einmaleins (Mal & Geteilt), Stellenwerttafel (bis 100), Zahlenstrahl (bis 100), Hunderterfeld, Geld, Lernuhr
+  // Komplett ohne Sachunterricht und ohne Riesenrad;
+  // Silben & Silbenautomat nur in Klasse 1; Verliebte Zahlen nur in Klasse 1
   const THEMEN = [
     // Mathe Klasse 1
     { f: 'mathe', pr: 'zerlegung', ico: '🧩', lbl: 'Zahlzerlegung', sub: 'Zerlegen bis 10', color: '#42a5f5', klassen: [1], type: 'zerlegung' },
@@ -693,19 +896,12 @@
     { f: 'deutsch', pr: 'sbauto', ico: '🎰', lbl: 'Silbenautomat', sub: 'Silben drehen & lesen', color: '#66bb6a', klassen: [1], type: 'sbauto' },
     { f: 'deutsch', pr: 'flink-wort', ico: '⚡', lbl: 'Flink: Wörter', sub: 'Wörter blitzschnell lesen', color: '#26a69a', klassen: [1], type: 'flink-wort' },
 
-    // Deutsch Klasse 2–4 (ohne Silben & Silbenautomat, ohne Rezepte, ohne Riesenrad)
+    // Deutsch Klasse 2–4 (ohne Silben & Silbenautomat)
     { f: 'deutsch', pr: 'flink-satz', ico: '⚡', lbl: 'Flink: Sätze & Fragen', sub: 'Satzlänge wählen & Fragen lösen', color: '#26a69a', klassen: [2, 3, 4], type: 'flink-satz' },
     { f: 'deutsch', pr: 'wortarten', ico: '🏷️', lbl: 'Wortarten', sub: 'Nomen, Verben, Adjektive', color: '#ffa726', klassen: [2, 3, 4], type: 'standard' },
     { f: 'deutsch', pr: 'satzarten', ico: '✏️', lbl: 'Satzarten', sub: 'Satzzeichen & Satzarten', color: '#ab47bc', klassen: [2, 3, 4], type: 'standard' },
     { f: 'deutsch', pr: 'zeitformen', ico: '⏳', lbl: 'Zeitformen', sub: 'Vergangenheit & Gegenwart', color: '#5c6bc0', klassen: [3, 4], type: 'standard' },
-
-    // Sachunterricht Klasse 2–4 (ohne Lüdenscheid, nicht in Klasse 1)
-    { f: 'su', pr: 'geo-de', ico: '🗺️', lbl: 'Deutschland', sub: 'Bundesländer & Hauptstädte', color: '#42a5f5', klassen: [3, 4], type: 'standard' },
-    { f: 'su', pr: 'geo-nb', ico: '🧭', lbl: 'Nachbarländer', sub: 'Nachbarn in Europa', color: '#66bb6a', klassen: [4], type: 'standard' },
-    { f: 'su', pr: 'geo-wi', ico: '🌿', lbl: 'Natur & Wissen', sub: 'Tiere, Pflanzen & Lebensräume', color: '#ffa726', klassen: [2, 3, 4], type: 'standard' },
-    { f: 'su', pr: 'geo-pl', ico: '🪐', lbl: 'Planeten', sub: 'Unser Sonnensystem', color: '#ab47bc', klassen: [3, 4], type: 'standard' },
-    { f: 'su', pr: 'suchsel', ico: '🔎', lbl: 'Suchsel', sub: 'Wörter suchen', color: '#ef5350', klassen: [2, 3, 4], type: 'standard' },
-    { f: 'su', pr: 'geo-mk', ico: '🏛️', lbl: 'Heimat & Kreis', sub: 'Orte in der Umgebung', color: '#26a69a', klassen: [3, 4], type: 'standard' }
+    { f: 'deutsch', pr: 'rezept', ico: '🍳', lbl: 'Rezepte schreiben', sub: 'Aufforderungen & Schritte', color: '#e65100', klassen: [2, 3, 4], type: 'rezept' }
   ];
 
   const rnd = n => Math.floor(Math.random() * n);
@@ -719,15 +915,21 @@
     return copy;
   };
 
-  function goScreen(id) {
+  function goView(id) {
     clearInterval(flinkTimer);
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    const el = document.getElementById(id);
-    if (el) el.classList.add('active');
+    document.querySelectorAll('.menu-page, .screen').forEach(el => {
+      el.classList.remove('active');
+      if (el.classList.contains('screen')) el.hidden = true;
+    });
+    const target = document.getElementById(id);
+    if (target) {
+      target.classList.add('active');
+      if (target.classList.contains('screen')) target.hidden = false;
+    }
   }
 
-  document.querySelectorAll('[data-go]').forEach(btn => {
-    btn.addEventListener('click', () => goScreen(btn.dataset.go));
+  document.querySelectorAll('[data-back], [data-go]').forEach(btn => {
+    btn.addEventListener('click', () => goView(btn.dataset.back || btn.dataset.go));
   });
 
   document.querySelectorAll('.btn-full, #btn-full-1').forEach(btn => {
@@ -743,100 +945,123 @@
   document.querySelectorAll('.kl-tile').forEach(tile => {
     tile.addEventListener('click', () => {
       KLASSE = parseInt(tile.dataset.klasse, 10);
-      document.getElementById('badge-fach').textContent = 'Klasse ' + KLASSE;
-      renderFaecher();
-      goScreen('scr-fach');
+      document.getElementById('kl-badge').textContent = 'Klasse ' + KLASSE;
+      document.getElementById('kl-badge3').textContent = `Klasse ${KLASSE} · ${FACH === 'mathe' ? 'Mathe' : 'Deutsch'}`;
+      goView('mn-pageF');
     });
   });
 
-  function renderFaecher() {
-    const grid = document.getElementById('fach-grid');
-    grid.innerHTML = '';
-    const faecher = [
-      { id: 'mathe', ico: '🔢', lbl: 'Mathe', sub: 'Rechnen, Tafeln, Strahl & Geld', color: '#42a5f5', klassen: [1, 2, 3, 4] },
-      { id: 'deutsch', ico: '📖', lbl: 'Deutsch', sub: 'Leuchter, Laute, Flink & Sätze', color: '#ef5350', klassen: [1, 2, 3, 4] },
-      { id: 'su', ico: '🌍', lbl: 'Sachunterricht', sub: 'Natur, Heimat & Wissen', color: '#66bb6a', klassen: [2, 3, 4] }
-    ];
-    faecher.filter(f => f.klassen.includes(KLASSE)).forEach(f => {
-      const btn = document.createElement('button');
-      btn.className = 'choice-tile';
-      btn.style.setProperty('--tc', f.color);
-      btn.innerHTML = `<span class="choice-ico">${f.ico}</span><span class="choice-lbl">${f.lbl}</span><span class="choice-sub">${f.sub}</span>`;
-      btn.addEventListener('click', () => {
-        FACH = f.id;
-        renderThemen();
-        goScreen('scr-thema');
-      });
-      grid.appendChild(btn);
+  document.querySelectorAll('.fach-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      FACH = tile.dataset.fach;
+      syncTabs();
+      renderThemen();
+      goView('mn-pageT');
     });
+  });
+
+  function syncTabs() {
+    document.querySelectorAll('.subj-tab').forEach(tab => {
+      tab.setAttribute('aria-selected', tab.dataset.subj === FACH ? 'true' : 'false');
+    });
+    const grid = document.getElementById('th-tiles');
+    if (grid) grid.setAttribute('data-show', FACH);
   }
 
+  document.querySelectorAll('.subj-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      FACH = tab.dataset.subj;
+      syncTabs();
+      renderThemen();
+    });
+  });
+
+  document.querySelectorAll('.lvl-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      document.querySelectorAll('.lvl-tile').forEach(t => t.classList.remove('active'));
+      tile.classList.add('active');
+    });
+  });
+
   function renderThemen() {
-    const namen = { mathe: 'Mathe', deutsch: 'Deutsch', su: 'Sachunterricht' };
-    document.getElementById('thema-heading').textContent = namen[FACH];
-    document.getElementById('badge-thema').textContent = `Klasse ${KLASSE} · ${namen[FACH]}`;
-    const grid = document.getElementById('thema-grid');
+    const namen = { mathe: 'Mathe', deutsch: 'Deutsch' };
+    document.getElementById('th-head').textContent = namen[FACH];
+    document.getElementById('kl-badge3').textContent = `Klasse ${KLASSE} · ${namen[FACH]}`;
+    const grid = document.getElementById('th-tiles');
+    grid.setAttribute('data-show', FACH);
     grid.innerHTML = '';
+
     THEMEN.filter(t => t.f === FACH && t.klassen.includes(KLASSE)).forEach(t => {
       const btn = document.createElement('button');
       btn.className = 'choice-tile';
+      btn.dataset.subj = t.f;
       btn.style.setProperty('--tc', t.color);
       btn.innerHTML = `<span class="choice-ico">${t.ico}</span><span class="choice-lbl">${t.lbl}</span><span class="choice-sub">${t.sub}</span>`;
-      btn.addEventListener('click', () => openModusScreen(t));
+      btn.addEventListener('click', () => openThemaPage(t));
       grid.appendChild(btn);
     });
   }
 
-  function openModusScreen(t) {
+  function openThemaPage(t) {
     THEMA = t;
-    const namen = { mathe: 'Mathe', deutsch: 'Deutsch', su: 'Sachunterricht' };
-    document.getElementById('badge-modus').textContent = `Klasse ${KLASSE} · ${namen[t.f]}`;
-    document.getElementById('modus-thema-title').textContent = t.lbl;
-    document.getElementById('ueben-ico').textContent = t.ico;
-    document.getElementById('ueben-lbl').textContent = t.lbl;
-    document.getElementById('battle-ico').textContent = t.ico;
-    document.getElementById('battle-lbl').textContent = t.lbl;
-    goScreen('scr-modus');
+    document.getElementById('thx-head').textContent = `${t.ico} ${t.lbl}`;
+
+    const uebenBox = document.getElementById('thx-ueben');
+    const battleBox = document.getElementById('thx-battle');
+    uebenBox.innerHTML = '';
+    battleBox.innerHTML = '';
+
+    const uBtn = document.createElement('button');
+    uBtn.className = 'choice-tile';
+    uBtn.style.setProperty('--tc', t.color);
+    uBtn.innerHTML = `<span class="choice-ico">${t.ico}</span><span class="choice-lbl">${t.lbl} üben</span><span class="choice-sub">${t.sub}</span>`;
+    uBtn.addEventListener('click', () => {
+      document.getElementById('badge-ueben').textContent = `Klasse ${KLASSE} · ${t.lbl}`;
+      document.getElementById('ueben-heading').textContent = `${t.ico} ${t.lbl} – Üben`;
+      renderUebenPanel(document.getElementById('ueben-panel'), t);
+      goView('scr-ueben');
+    });
+    uebenBox.appendChild(uBtn);
+
+    const bBtn = document.createElement('button');
+    bBtn.className = 'choice-tile';
+    bBtn.style.setProperty('--tc', t.color);
+    bBtn.innerHTML = `<span class="choice-ico">🎾</span><span class="choice-lbl">${t.lbl} – Battle</span><span class="choice-sub">Zu zweit gegeneinander</span>`;
+    bBtn.addEventListener('click', () => {
+      battle.p1Name = (document.getElementById('input-p1').value || 'Spieler 1').trim();
+      battle.p2Name = (document.getElementById('input-p2').value || 'Spieler 2').trim();
+      document.getElementById('mn-mode-ico').textContent = t.ico;
+      document.getElementById('mn-mode-title').textContent = t.lbl;
+      document.getElementById('mn-lbl1').textContent = battle.p1Name;
+      document.getElementById('mn-lbl2').textContent = battle.p2Name;
+      goView('mn-page2');
+    });
+    battleBox.appendChild(bBtn);
+
+    goView('mn-pageX');
   }
 
-  document.getElementById('btn-go-ueben').addEventListener('click', () => {
-    document.getElementById('badge-ueben').textContent = `Klasse ${KLASSE} · ${THEMA.lbl}`;
-    document.getElementById('ueben-heading').textContent = `${THEMA.ico} ${THEMA.lbl} – Üben`;
-    renderUebenPanel(document.getElementById('ueben-panel'), THEMA);
-    goScreen('scr-ueben');
-  });
-
-  document.getElementById('btn-go-battle-setup').addEventListener('click', () => {
-    battle.p1Name = (document.getElementById('input-p1').value || 'Spieler 1').trim();
-    battle.p2Name = (document.getElementById('input-p2').value || 'Spieler 2').trim();
-    document.getElementById('setup-ico').textContent = THEMA.ico;
-    document.getElementById('setup-title').textContent = THEMA.lbl;
-    document.getElementById('lbl-speed-p1').textContent = battle.p1Name;
-    document.getElementById('lbl-speed-p2').textContent = battle.p2Name;
-    goScreen('scr-setup');
-  });
-
-  document.getElementById('slider-p1').addEventListener('input', e => {
+  document.getElementById('mn-spd1').addEventListener('input', e => {
     battle.speed1 = parseInt(e.target.value, 10);
-    document.getElementById('val-speed-p1').textContent = battle.speed1;
+    document.getElementById('mn-val1').textContent = battle.speed1;
   });
 
-  document.getElementById('slider-p2').addEventListener('input', e => {
+  document.getElementById('mn-spd2').addEventListener('input', e => {
     battle.speed2 = parseInt(e.target.value, 10);
-    document.getElementById('val-speed-p2').textContent = battle.speed2;
+    document.getElementById('mn-val2').textContent = battle.speed2;
   });
 
-  document.querySelectorAll('.goal-btn').forEach(btn => {
+  document.querySelectorAll('#goal-buttons .goal-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.goal-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#goal-buttons .goal-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      battle.goal = parseInt(btn.dataset.goal, 10);
+      battle.goal = parseInt(btn.dataset.pts, 10);
     });
   });
 
-  document.getElementById('btn-start-match').addEventListener('click', () => {
+  document.getElementById('start-btn').addEventListener('click', () => {
     startNewMatch();
-    goScreen('scr-battle');
+    goView('scr-battle');
   });
 
   document.getElementById('btn-reset-match').addEventListener('click', startNewMatch);
@@ -855,6 +1080,7 @@
   }
 
   function makeBattleQuestion() {
+    if (!THEMA) return { prompt: 'Aufgabe', answer: 'Richtig', options: ['Richtig', 'Falsch', 'Weiß nicht', 'Noch mal'] };
     if (THEMA.type === 'einmaleins') {
       const a = rnd(9) + 2;
       const b = rnd(9) + 2;
@@ -998,7 +1224,10 @@
     const a = rnd(11);
     const b = 10 - a;
     panel.innerHTML = `
-      <div class="flink-stage">💛 ${a} und ? = 10</div>
+      <div class="hz-main">
+        <div class="hz-q">💛 ${a} und ? = 10</div>
+        <div class="hz-help"><div class="zf">${Array.from({ length: 10 }, (_, i) => `<i class="${i < a ? 'r' : ''}"></i>`).join('')}</div></div>
+      </div>
       <input type="number" id="v-in" min="0" max="10" style="width:80px" />
       <button class="btn-act" id="v-chk">Prüfen</button>
       <button class="btn-act sec" id="v-nxt">Neu</button>
@@ -1226,15 +1455,62 @@
 
   function renderSilbenautomat(panel) {
     const silben = ['ma', 'la', 'ro', 'so', 'ti', 'be', 'lu', 'na'];
-    let s1 = pick(silben);
-    let s2 = pick(silben);
+    let teile = [pick(silben), pick(silben), pick(silben)];
+    let gedreht = 0;
+
     const draw = () => {
       panel.innerHTML = `
-        <p>Silbenautomat (Klasse 1):</p>
-        <div class="flink-stage">${s1} · ${s2}</div>
-        <button class="btn-act" id="sb-spin">Drehen</button>
+        <div class="sb-machine" id="sb-mach">
+          <div class="sb-bulbs"></div>
+          <div class="sb-marquee">SILBENAUTOMAT</div>
+          <div class="sb-window">
+            <div class="sb-reels" style="--n:${teile.length}">
+              ${teile.map((s, idx) => `
+                <button class="sb-reel c${idx % 2}" data-idx="${idx}" title="Walze ${idx + 1} drehen">
+                  <span class="sb-syl" data-l="${s.length}">${s}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="sb-lever" id="sb-lever" title="Hebel ziehen">
+              <div class="sb-stick"></div>
+              <div class="sb-knob"></div>
+              <div class="sb-base"></div>
+            </div>
+          </div>
+          <button class="sb-start" id="sb-start">START</button>
+        </div>
+        <div class="sb-under">
+          <div class="sb-joined">${teile.map((s, idx) => `<span class="c${idx % 2}">${s}</span>`).join('')}</div>
+          <div class="sb-count" id="sb-cnt">Gedreht: ${gedreht}</div>
+          <div class="sb-hint">Tippe auf eine Walze, ziehe den Hebel oder drücke START.</div>
+        </div>
       `;
-      document.getElementById('sb-spin').onclick = () => { s1 = pick(silben); s2 = pick(silben); draw(); };
+
+      const mach = document.getElementById('sb-mach');
+      const lever = document.getElementById('sb-lever');
+      const spinAll = () => {
+        lever.classList.add('pull');
+        mach.classList.add('spin');
+        panel.querySelectorAll('.sb-reel').forEach(r => r.classList.add('spin'));
+        setTimeout(() => {
+          teile = [pick(silben), pick(silben), pick(silben)];
+          gedreht++;
+          lever.classList.remove('pull');
+          mach.classList.remove('spin');
+          draw();
+        }, 280);
+      };
+
+      document.getElementById('sb-start').onclick = spinAll;
+      lever.onclick = spinAll;
+      panel.querySelectorAll('.sb-reel').forEach(r => {
+        r.onclick = () => {
+          const i = parseInt(r.dataset.idx, 10);
+          teile[i] = pick(silben);
+          gedreht++;
+          draw();
+        };
+      });
     };
     draw();
   }
