@@ -1781,9 +1781,7 @@
     document.getElementById('rz-ord-nxt').onclick = () => renderRezepte(panel, rzArt);
   }
 </script>
-  <script src="silben-ueben.js"></script>
-  /* Lern-Tennis: Silben üben (Klasse 1) mit Auswahlseite, Bildkarten und Rundenanzeige.
-   Einbinden in index.html direkt vor </body>, NACH dem großen Script:  <script src="silben-ueben.js"></script> */
+<script>
 (function () {
 'use strict';
 const $ = s => document.querySelector(s);
@@ -1874,5 +1872,6 @@ window.startUebung = function (t) {
   return alt.apply(this, arguments);
 };
 })();
+</script>
 </body>
 </html>
