@@ -1781,5 +1781,98 @@
     document.getElementById('rz-ord-nxt').onclick = () => renderRezepte(panel, rzArt);
   }
 </script>
+  <script src="silben-ueben.js"></script>
+  /* Lern-Tennis: Silben üben (Klasse 1) mit Auswahlseite, Bildkarten und Rundenanzeige.
+   Einbinden in index.html direkt vor </body>, NACH dem großen Script:  <script src="silben-ueben.js"></script> */
+(function () {
+'use strict';
+const $ = s => document.querySelector(s);
+const rnd = n => Math.floor(Math.random() * n);
+const mix = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+
+/* Wörter nach Silbenzahl. Zum Ergänzen einfach "Wort Emoji" hinten anfügen (Komma als Trenner). */
+const WORTER = {
+  1: 'Haus 🏠,Ball ⚽,Baum 🌳,Hand ✋,Mond 🌙,Fisch 🐟,Hund 🐶,Buch 📖,Stern ⭐,Schuh 👟,Brot 🍞,Eis 🍦,Kuh 🐮,Maus 🐭,Zug 🚂,Bus 🚌,Herz ❤️,Schwein 🐷,Pferd 🐴,Bär 🐻,Uhr 🕐,Zahn 🦷,Blatt 🍃,Wal 🐳,Hemd 👕,Schiff 🚢,Wurst 🌭,Keks 🍪,Gans 🪿,Rad 🛞,Fuß 🦶,Ohr 👂,Auge 👁️,Tor 🥅,Schloss 🏰',
+  2: 'Sonne ☀️,Katze 🐱,Hase 🐰,Tiger 🐯,Affe 🐵,Nase 👃,Blume 🌸,Apfel 🍎,Birne 🍐,Auto 🚗,Eule 🦉,Igel 🦔,Kerze 🕯️,Wolke ☁️,Fahrrad 🚲,Zebra 🦓,Löwe 🦁,Vogel 🐦,Tasche 👜,Brille 👓,Schere ✂️,Kirche ⛪,Rose 🌹,Ente 🦆,Schnecke 🐌,Gabel 🍴,Pizza 🍕,Traktor 🚜,Schneemann ⛄,Nashorn 🦏,Käse 🧀,Mütze 🧢,Lampe 💡,Kuchen 🍰,Tomate 🍅,Hammer 🔨,Spinne 🕷️,Biene 🐝,Hose 👖,Socke 🧦,Flasche 🍼,Pilz 🍄',
+  3: 'Banane 🍌,Giraffe 🦒,Elefant 🐘,Kamera 📷,Gitarre 🎸,Erdbeere 🍓,Kartoffel 🥔,Schmetterling 🦋,Telefon 📞,Krokodil 🐊,Schildkröte 🐢,Hubschrauber 🚁,Zitrone 🍋,Ananas 🍍,Feuerwehr 🚒,Kaninchen 🐇,Luftballon 🎈,Computer 💻,Papagei 🦜,Eichhörnchen 🐿️,Fernseher 📺,Regenschirm ☂️,Spaghetti 🍝,Mikroskop 🔬,Feuerwerk 🎆,Fliegenpilz 🍄,Zahnbürste 🪥,Weihnachtsbaum 🎄,Dinosaurier 🦖',
+  4: 'Regenbogen 🌈,Krankenwagen 🚑,Schokolade 🍫'
+};
+const ALLE = [];
+Object.entries(WORTER).forEach(([n, s]) => s.split(',').forEach(x => { const [w, e] = x.split(' '); ALLE.push({ w, e, n: +n }); }));
+
+let runde = 10;
+const karte = () => $('#mn-pageSil .main-card');
+
+document.head.insertAdjacentHTML('beforeend', `<style>
+#mn-pageSil .sl-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:4px solid #bbe3fb;padding-bottom:12px;margin-bottom:14px}
+#mn-pageSil .sl-top h2{margin:0;color:var(--green-dark);font-size:1.7rem;flex:1}
+.sl-dots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.sl-dots i{width:24px;height:24px;border-radius:50%;background:#eee5d2;border:3px solid #d8cbb0}
+.sl-dots i.an{border-color:#1e5c1e}.sl-dots i.ok{background:#1e5c1e;border-color:#1e5c1e}
+.sl-q{color:var(--green-dark);font-size:1.35rem;text-align:center;margin:8px 0 14px}
+.sl-karte{background:#fff;border:3px solid #d8cbb0;border-radius:30px;text-align:center;padding:18px 10px 22px;margin-bottom:18px}
+.sl-bild{font-size:clamp(4rem,16vw,7rem);line-height:1.1}.sl-wort{font-size:clamp(2.4rem,9vw,4.2rem);font-weight:700}
+.sl-zahlen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sl-zahlen button{font:inherit;font-size:2.6rem;color:#fff;border:0;border-radius:24px;padding:26px 0;cursor:pointer;box-shadow:0 5px 0 #0003}
+.sl-zahlen button:nth-child(1){background:#b34332}.sl-zahlen button:nth-child(2){background:#2a5276}.sl-zahlen button:nth-child(3){background:#773f94}.sl-zahlen button:nth-child(4){background:#357a66}
+</style>`);
+document.querySelector('.app-wrap').insertAdjacentHTML('beforeend', '<div class="menu-page" id="mn-pageSil"><div class="main-card"></div></div>');
+
+const vollbild = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+
+/* Seite 1: Anzahl der Aufgaben wählen */
+function auswahl() {
+  goView('mn-pageSil');
+  karte().innerHTML = `<div class="kl-bar"><div class="top-left"><button class="back-btn" id="sl-back">‹ Zurück</button><button class="btn-icon-circle" id="sl-full" title="Vollbild">⛶</button></div><button class="btn-start-game" id="sl-go">Üben starten</button></div>
+    <h2 class="page-heading">👏 Silben üben</h2><div class="sec-label">Aufgaben pro Runde</div>
+    <div class="goal-row">${[5, 10, 15, 20].map(n => `<button class="goal-btn ${n === runde ? 'active' : ''}" data-n="${n}">${n}</button>`).join('')}</div>`;
+  $('#sl-back').onclick = () => goView('mn-pageX');
+  $('#sl-full').onclick = vollbild;
+  $('#sl-go').onclick = () => start();
+  karte().querySelectorAll('[data-n]').forEach(b => b.onclick = () => { runde = +b.dataset.n; auswahl(); });
+}
+
+/* Wörter nach Stufe (Leicht / Mittel / Schwer) ziehen, ohne Wiederholung in einer Runde */
+function ziehen() {
+  const max = { leicht: 2, mittel: 3, schwer: 4 }[typeof LEVEL === 'string' ? LEVEL : 'leicht'] || 2;
+  const pool = ALLE.filter(x => x.n <= max);
+  let liste = [];
+  while (liste.length < runde) liste = liste.concat(mix(pool));
+  return liste.slice(0, runde);
+}
+
+/* Seite 2: Aufgaben */
+function start(liste = ziehen(), i = 0, punkte = 0) {
+  goView('mn-pageSil');
+  const k = karte();
+  const kopf = `<div class="sl-top"><button class="back-btn" id="sl-back">‹ Zurück</button><button class="btn-icon-circle" id="sl-full" title="Vollbild">⛶</button><h2>Silben</h2></div>`;
+  const binde = () => { $('#sl-back').onclick = auswahl; $('#sl-full').onclick = vollbild; };
+  if (i >= liste.length) {
+    k.innerHTML = kopf + `<div style="text-align:center"><h2>🏆 ${punkte} von ${liste.length} beim ersten Versuch!</h2><button class="btn-act" id="sl-nochmal">Noch einmal</button></div>`;
+    binde(); $('#sl-nochmal').onclick = () => start();
+    return;
+  }
+  const a = liste[i];
+  let erst = true, fertig = false;
+  k.innerHTML = kopf + `<div>Aufgabe ${i + 1} von ${liste.length}</div><div class="sl-dots">${liste.map((_, j) => `<i class="${j < i ? 'ok' : j === i ? 'an' : ''}"></i>`).join('')}</div>
+    <div class="sl-q">Wie viele Silben hat das Wort? Klatsche mit!</div>
+    <div class="sl-karte"><div class="sl-bild">${a.e}</div><div class="sl-wort">${a.w}</div></div>
+    <div class="sl-zahlen">${[1, 2, 3, 4].map(n => `<button data-n="${n}">${n}</button>`).join('')}</div><h3 id="sl-fb" style="text-align:center"></h3>`;
+  binde();
+  k.querySelectorAll('.sl-zahlen button').forEach(b => b.onclick = () => {
+    if (fertig) return;
+    if (+b.dataset.n !== a.n) { erst = false; b.style.opacity = .35; $('#sl-fb').textContent = 'Noch nicht. Klatsche noch einmal mit!'; return; }
+    fertig = true;
+    $('#sl-fb').textContent = `Richtig! ${'👏'.repeat(a.n)} ${a.w} hat ${a.n} ${a.n === 1 ? 'Silbe' : 'Silben'}.`;
+    setTimeout(() => { if ($('#sl-fb') && $('#sl-fb').isConnected) start(liste, i + 1, punkte + erst); }, 1500);
+  });
+}
+
+/* Einhängen: "Silben üben" öffnet jetzt die Auswahlseite */
+const alt = window.startUebung;
+window.startUebung = function (t) {
+  if (t && t.type === 'silben') { THEMA = t; return auswahl(); }
+  return alt.apply(this, arguments);
+};
+})();
 </body>
 </html>
