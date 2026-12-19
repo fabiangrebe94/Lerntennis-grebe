@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lern-Tennis – F. Grebe</title>
+  <title>Lerninseln – F. Grebe</title>
   <style>
     :root {
       --bg-top: #9fd3f5;
@@ -180,9 +180,6 @@
     .choice-lbl, .tile-lbl, .bt-title { font-size: 1.18rem; font-weight: 700; color: var(--ink); }
     .choice-sub, .tile-sub, .bt-sub { font-size: 0.9rem; color: var(--muted); }
 
-    .big-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    @media (max-width: 560px) { .big-tiles { grid-template-columns: 1fr; } }
-
     /* Fachwahl & Reiter Mathe / Deutsch */
     .fach-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .fach-tile {
@@ -225,7 +222,7 @@
     .lvl-s { font-family: 'Grundschrift', 'Andika', sans-serif; font-weight: 700; font-size: 0.85rem; opacity: 0.9; }
 
     .section-label, .sec-label {
-      display: flex; align-items: center; gap: 8px; font-size: 1.3rem; font-weight: 700; margin: 14px 0 10px;
+      display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; margin: 16px 0 8px;
     }
     .th-sec { margin: 16px 0; }
     .th-leer { color: var(--muted); font-style: italic; }
@@ -238,14 +235,23 @@
       padding: 11px 14px; font-size: 1.1rem; color: var(--ink); font-family: inherit;
     }
 
-    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+    /* Detaillierte Einstellungen (Chips & Schnellauswahl) */
+    .setup-box {
+      background: #fff;
+      border: 2px solid var(--sand-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 8px; }
     .chip {
-      background: #fff; border: 2px solid var(--sand-border); border-radius: 14px;
-      padding: 8px 14px; font-weight: 700; cursor: pointer; font-family: inherit;
+      background: var(--sand-dark); border: 2px solid var(--sand-border); border-radius: 14px;
+      padding: 8px 14px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.98rem;
+      color: var(--ink);
     }
     .chip.active { background: var(--green); color: #fff; border-color: var(--green-dark); }
-    .sel-all-row { display: flex; gap: 10px; }
-    .sel-link { color: #1565c0; font-weight: 700; cursor: pointer; text-decoration: underline; }
+    .sel-all-row { display: flex; gap: 12px; font-size: 0.92rem; margin-bottom: 6px; }
+    .sel-link { color: #1565c0; font-weight: 700; cursor: pointer; text-decoration: underline; background: none; border: 0; padding: 0; font-family: inherit; }
 
     .spd-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; flex-wrap: wrap; }
     .spd-lbl { min-width: 110px; font-size: 1.15rem; font-weight: 700; }
@@ -430,7 +436,7 @@
         </div>
       </div>
 
-      <div class="logo">🎾 Lern-Tennis</div>
+      <div class="logo">🏝️ Lerninseln</div>
       <p class="logo-sub">In welche Klasse gehst du?</p>
       <div class="kl-grid">
         <button class="kl-tile" data-klasse="1" style="--kc:#d84315"><span class="kl-num">1</span><span class="kl-lbl">Klasse 1</span></button>
@@ -439,13 +445,13 @@
         <button class="kl-tile" data-klasse="4" style="--kc:#6a1b9a"><span class="kl-num">4</span><span class="kl-lbl">Klasse 4</span></button>
       </div>
 
-      <p class="gs-credit app-copy">Lern-Tennis © 2026 F. Grebe · Alle Rechte vorbehalten</p>
+      <p class="gs-credit app-copy">Lerninseln © 2026 F. Grebe · Alle Rechte vorbehalten</p>
       <p class="gs-credit" style="margin-top:4px">Schrift: Grundschrift (Beta) © 2011 Grundschule am Kohlberg Meinerzhagen</p>
-      <p class="gs-credit app-version" id="app-version">Version 2026-12-17.6</p>
+      <p class="gs-credit app-version" id="app-version">Version 2026-12-19.3</p>
     </div>
   </div>
 
-  <!-- FACHWAHL (nur Deutsch und Mathe, ohne Sachunterricht) -->
+  <!-- FACHWAHL (nur Deutsch und Mathe) -->
   <div class="menu-page" id="mn-pageF">
     <div class="main-card">
       <div class="kl-bar">
@@ -455,7 +461,7 @@
         </div>
         <span class="kl-badge" id="kl-badge">Klasse 1</span>
       </div>
-      <div class="logo">🎾 Lern-Tennis</div>
+      <div class="logo">🏝️ Lerninseln</div>
       <p class="logo-sub">Was möchtest du lernen?</p>
       <div class="fach-grid">
         <button class="fach-tile" data-fach="deutsch" style="--fc:#1565c0"><span class="fach-ico">📚</span><span class="fach-t">Deutsch</span><span class="fach-s" id="fach-s-deutsch"></span></button>
@@ -523,7 +529,7 @@
     </div>
   </div>
 
-  <!-- ÜBUNGSMODUS: Direkt-Auswahl -->
+  <!-- ÜBUNGSMODUS: Direkt-Auswahl (ohne Rezepte) -->
   <div class="menu-page" id="mn-pageP">
     <div class="main-card">
       <button class="back-btn" data-back="mn-pageT">← Zurück</button>
@@ -539,12 +545,11 @@
         <button class="mode-tile pr-tile big-mt" data-subj="deutsch" data-pmode="wortarten"><span class="tile-ico">📝</span><span class="tile-lbl">Wortarten</span></button>
         <button class="mode-tile pr-tile big-mt" data-subj="deutsch" data-pmode="satzarten"><span class="tile-ico">💬</span><span class="tile-lbl">Satzarten</span></button>
         <button class="mode-tile pr-tile big-mt" data-subj="deutsch" data-pmode="zeitformen"><span class="tile-ico">⏰</span><span class="tile-lbl">Zeitformen</span></button>
-        <button class="mode-tile pr-tile big-mt" data-subj="deutsch" data-pmode="rezept"><span class="tile-ico">🍳</span><span class="tile-lbl">Rezepte schreiben</span></button>
       </div>
     </div>
   </div>
 
-  <!-- VERLIEBTE ZAHLEN: Auswahl für Kinder -->
+  <!-- VERLIEBTE ZAHLEN: Auswahl -->
   <div class="menu-page" id="mn-pageV">
     <div class="main-card">
       <button class="back-btn" data-back="mn-pageX">← Zurück</button>
@@ -557,23 +562,7 @@
     </div>
   </div>
 
-  <!-- REZEPTE SCHREIBEN: Auswahl für Kinder -->
-  <div class="menu-page" id="mn-pageR">
-    <div class="main-card">
-      <button class="back-btn" data-back="mn-pageX">← Zurück</button>
-      <div class="mode-header"><h2>Rezepte schreiben</h2></div>
-      <p class="logo-sub" style="text-align:left;margin-top:0">Was möchtest du üben?</p>
-      <div class="tile-grid">
-        <button class="mode-tile big-mt" data-rzart="verben"><span class="tile-ico">🔄</span><span class="tile-lbl">Verben umwandeln</span><span class="tile-sub">schneiden → schneide</span></button>
-        <button class="mode-tile big-mt" data-rzart="ordnen"><span class="tile-ico">📋</span><span class="tile-lbl">Rezept ordnen</span><span class="tile-sub">Schritte ziehen, Satzanfänge einsetzen</span></button>
-        <button class="mode-tile big-mt" data-rzart="bauplan"><span class="tile-ico">🏗️</span><span class="tile-lbl">Rezept-Bauplan</span><span class="tile-sub">Was gehört wohin?</span></button>
-        <button class="mode-tile big-mt" data-rzart="bauen"><span class="tile-ico">🧱</span><span class="tile-lbl">Sätze bauen</span><span class="tile-sub">Aufforderungssätze legen</span></button>
-        <button class="mode-tile big-mt" data-rzart="fehler"><span class="tile-ico">🔍</span><span class="tile-lbl">Fehler finden</span><span class="tile-sub">Stimmt die Aufforderung?</span></button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SILBENAUTOMAT: Auswahl für Kinder -->
+  <!-- SILBENAUTOMAT: Auswahl -->
   <div class="menu-page" id="mn-pageS">
     <div class="main-card">
       <button class="back-btn" data-back="mn-pageX">← Zurück</button>
@@ -586,7 +575,7 @@
     </div>
   </div>
 
-  <!-- LERNUHR: Auswahl für Kinder -->
+  <!-- LERNUHR: Auswahl -->
   <div class="menu-page" id="mn-pageU">
     <div class="main-card">
       <button class="back-btn" data-back="mn-pageX">← Zurück</button>
@@ -602,7 +591,7 @@
     </div>
   </div>
 
-  <!-- SEITE 2 (Battle-Setup) -->
+  <!-- SEITE 2: DETAILLIERTE EINSTELLUNGEN (Battle-Setup) -->
   <div class="menu-page" id="mn-page2">
     <div class="main-card">
       <div class="top-bar">
@@ -614,8 +603,11 @@
         <h2 id="mn-mode-title">Wortarten</h2>
       </div>
 
-      <div id="mn-spd-wrap">
-        <div class="sec-label">Geschwindigkeit</div>
+      <!-- Themenspezifische Detail-Einstellungen (Chips, Zahlenraum, Rechenarten, etc.) -->
+      <div id="mn-detail-wrap" class="setup-box" hidden></div>
+
+      <div id="mn-spd-wrap" class="setup-box">
+        <div class="sec-label" style="margin-top:0">Geschwindigkeit</div>
         <div class="spd-block">
           <div class="spd-row">
             <span class="spd-lbl" id="mn-lbl1">Spieler 1</span>
@@ -634,8 +626,8 @@
         </div>
       </div>
 
-      <div id="mn-ziel-wrap">
-        <div class="sec-label">Spielziel</div>
+      <div id="mn-ziel-wrap" class="setup-box">
+        <div class="sec-label" style="margin-top:0">Spielziel</div>
         <div class="goal-row" id="goal-buttons">
           <button class="goal-btn active" data-pts="3">3</button>
           <button class="goal-btn" data-pts="5">5</button>
@@ -722,6 +714,17 @@
   var THEMA = null;
   var flinkTimer = null;
 
+  // Detaillierte Einstellungen nach Vorbild des Kollegen
+  var SETUP = {
+    matheOps: ['plus', 'minus'],
+    zr: 20,
+    einmaleinsReihen: [2, 3, 4, 5, 10],
+    wortarten: ['Nomen', 'Verb', 'Adjektiv'],
+    satzarten: ['Aussagesatz', 'Fragesatz', 'Aufforderungssatz'],
+    zeitformen: ['Gegenwart', 'Vergangenheit', 'Zukunft'],
+    uhrStufen: ['ganze', 'halbe']
+  };
+
   var battle = {
     p1Name: 'Spieler 1',
     p2Name: 'Spieler 2',
@@ -734,8 +737,7 @@
     currentQ: null
   };
 
-  // Komplett ohne Sachunterricht und ohne Riesenrad;
-  // Silben & Silbenautomat nur in Klasse 1; Verliebte Zahlen nur in Klasse 1
+  // Komplett ohne Sachunterricht, ohne Riesenrad und ohne Rezepte schreiben
   const THEMEN = [
     // Mathe Klasse 1
     { f: 'mathe', pr: 'zerlegung', ico: '🧩', lbl: 'Zahlzerlegung', sub: 'Zerlegen bis 10', color: '#42a5f5', klassen: [1], type: 'zerlegung' },
@@ -757,19 +759,18 @@
     // Mathe Klasse 3 & 4
     { f: 'mathe', pr: 'mathe', ico: '🔢', lbl: 'Zahlen & Rechnen', sub: 'Aufgaben im Zahlenraum', color: '#66bb6a', klassen: [3, 4], type: 'mathe' },
 
-    // Deutsch Klasse 1 (inkl. Leuchter finden, Silben & Silbenautomat nur in Klasse 1)
+    // Deutsch Klasse 1
     { f: 'deutsch', pr: 'leuchter', ico: '💡', lbl: 'Leuchter finden', sub: 'Selbstlaute (Leuchter) entdecken', color: '#ffca28', klassen: [1], type: 'leuchter' },
     { f: 'deutsch', pr: 'anlaute', ico: '🔤', lbl: 'Anlaute', sub: 'Anfangslaute hören', color: '#42a5f5', klassen: [1, 2], type: 'anlaute' },
     { f: 'deutsch', pr: 'silben', ico: '👏', lbl: 'Silben', sub: 'Silben schwingen', color: '#ef5350', klassen: [1], type: 'silben' },
     { f: 'deutsch', pr: 'sbauto', ico: '🎰', lbl: 'Silbenautomat', sub: 'Silben drehen & lesen', color: '#66bb6a', klassen: [1], type: 'sbauto' },
     { f: 'deutsch', pr: 'flink-wort', ico: '⚡', lbl: 'Flink: Wörter', sub: 'Wörter blitzschnell lesen', color: '#26a69a', klassen: [1], type: 'flink-wort' },
 
-    // Deutsch Klasse 2–4 (ohne Silben & Silbenautomat)
+    // Deutsch Klasse 2–4
     { f: 'deutsch', pr: 'flink-satz', ico: '⚡', lbl: 'Flink: Sätze & Fragen', sub: 'Satzlänge wählen & Fragen lösen', color: '#26a69a', klassen: [2, 3, 4], type: 'flink-satz' },
     { f: 'deutsch', pr: 'wortarten', ico: '🏷️', lbl: 'Wortarten', sub: 'Nomen, Verben, Adjektive', color: '#ffa726', klassen: [2, 3, 4], type: 'wortarten' },
     { f: 'deutsch', pr: 'satzarten', ico: '✏️', lbl: 'Satzarten', sub: 'Satzzeichen & Satzarten', color: '#ab47bc', klassen: [2, 3, 4], type: 'satzarten' },
-    { f: 'deutsch', pr: 'zeitformen', ico: '⏳', lbl: 'Zeitformen', sub: 'Vergangenheit & Gegenwart', color: '#5c6bc0', klassen: [3, 4], type: 'zeitformen' },
-    { f: 'deutsch', pr: 'rezept', ico: '🍳', lbl: 'Rezepte schreiben', sub: 'Aufforderungen & Schritte', color: '#e65100', klassen: [2, 3, 4], type: 'rezept' }
+    { f: 'deutsch', pr: 'zeitformen', ico: '⏳', lbl: 'Zeitformen', sub: 'Vergangenheit & Gegenwart', color: '#5c6bc0', klassen: [3, 4], type: 'zeitformen' }
   ];
 
   const rnd = n => Math.floor(Math.random() * n);
@@ -813,6 +814,7 @@
   document.querySelectorAll('.kl-tile').forEach(tile => {
     tile.addEventListener('click', () => {
       KLASSE = parseInt(tile.dataset.klasse, 10);
+      SETUP.zr = KLASSE === 1 ? 20 : (KLASSE === 2 ? 100 : 1000);
       document.getElementById('kl-badge').textContent = 'Klasse ' + KLASSE;
       document.getElementById('kl-badge3').textContent = `Klasse ${KLASSE} · ${FACH === 'mathe' ? 'Mathe' : 'Deutsch'}`;
       goView('mn-pageF');
@@ -882,6 +884,126 @@
     goView('scr-ueben');
   }
 
+  // Detaillierte Einstellungen in mn-page2 dynamisch aufbauen
+  function renderDetailSetup(t) {
+    const box = document.getElementById('mn-detail-wrap');
+    box.innerHTML = '';
+    box.hidden = false;
+
+    const addChipGroup = (title, items, selectedArr, onChange, withAll = false) => {
+      const sec = document.createElement('div');
+      sec.innerHTML = `<div class="sec-label" style="margin-top:4px">${title}</div>`;
+      if (withAll) {
+        const links = document.createElement('div');
+        links.className = 'sel-all-row';
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button'; allBtn.className = 'sel-link'; allBtn.textContent = 'Alle wählen';
+        allBtn.onclick = () => { onChange(items.map(i => i.val)); renderDetailSetup(t); };
+        const noneBtn = document.createElement('button');
+        noneBtn.type = 'button'; noneBtn.className = 'sel-link'; noneBtn.textContent = 'Nur erste';
+        noneBtn.onclick = () => { onChange([items[0].val]); renderDetailSetup(t); };
+        links.append(allBtn, noneBtn);
+        sec.appendChild(links);
+      }
+      const row = document.createElement('div');
+      row.className = 'chip-row';
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (selectedArr.includes(item.val) ? ' active' : '');
+        btn.textContent = item.lbl;
+        btn.onclick = () => {
+          let next = [...selectedArr];
+          if (next.includes(item.val)) {
+            if (next.length > 1) next = next.filter(x => x !== item.val);
+          } else {
+            next.push(item.val);
+          }
+          onChange(next);
+          renderDetailSetup(t);
+        };
+        row.appendChild(btn);
+      });
+      sec.appendChild(row);
+      box.appendChild(sec);
+    };
+
+    if (t.type === 'mathe' || t.type === 'rechnen20' || t.type === 'rechnen100') {
+      addChipGroup('Rechenarten', [
+        { val: 'plus', lbl: '➕ Plus' },
+        { val: 'minus', lbl: '➖ Minus' },
+        { val: 'mal', lbl: '✖️ Mal' },
+        { val: 'geteilt', lbl: '➗ Geteilt' }
+      ], SETUP.matheOps, v => { SETUP.matheOps = v; }, true);
+
+      const zrSec = document.createElement('div');
+      zrSec.innerHTML = `<div class="sec-label">Zahlenraum</div>`;
+      const zrRow = document.createElement('div');
+      zrRow.className = 'chip-row';
+      [10, 20, 100, 1000].forEach(val => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (SETUP.zr === val ? ' active' : '');
+        b.textContent = `bis ${val}`;
+        b.onclick = () => { SETUP.zr = val; renderDetailSetup(t); };
+        zrRow.appendChild(b);
+      });
+      zrSec.appendChild(zrRow);
+      box.appendChild(zrSec);
+      return;
+    }
+
+    if (t.type === 'einmaleins') {
+      addChipGroup(
+        'Einmaleins-Reihen',
+        [2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => ({ val: n, lbl: `${n}er` })),
+        SETUP.einmaleinsReihen,
+        v => { SETUP.einmaleinsReihen = v; },
+        true
+      );
+      return;
+    }
+
+    if (t.type === 'wortarten') {
+      addChipGroup('Wortarten auswählen', [
+        { val: 'Nomen', lbl: 'Nomen' },
+        { val: 'Verb', lbl: 'Verb' },
+        { val: 'Adjektiv', lbl: 'Adjektiv' }
+      ], SETUP.wortarten, v => { SETUP.wortarten = v; }, true);
+      return;
+    }
+
+    if (t.type === 'satzarten') {
+      addChipGroup('Satzarten auswählen', [
+        { val: 'Aussagesatz', lbl: 'Aussagesatz (.)' },
+        { val: 'Fragesatz', lbl: 'Fragesatz (?)' },
+        { val: 'Aufforderungssatz', lbl: 'Aufforderungssatz (!/.)' }
+      ], SETUP.satzarten, v => { SETUP.satzarten = v; }, true);
+      return;
+    }
+
+    if (t.type === 'zeitformen') {
+      addChipGroup('Zeitformen auswählen', [
+        { val: 'Gegenwart', lbl: 'Gegenwart' },
+        { val: 'Vergangenheit', lbl: 'Vergangenheit' },
+        { val: 'Zukunft', lbl: 'Zukunft' }
+      ], SETUP.zeitformen, v => { SETUP.zeitformen = v; }, true);
+      return;
+    }
+
+    if (t.type === 'uhr') {
+      addChipGroup('Uhrzeiten-Genauigkeit', [
+        { val: 'ganze', lbl: 'ganze Stunden' },
+        { val: 'halbe', lbl: 'halbe Stunden' },
+        { val: 'viertel', lbl: 'Viertelstunden' },
+        { val: '5min', lbl: '5-Minuten-Schritte' }
+      ], SETUP.uhrStufen, v => { SETUP.uhrStufen = v; }, true);
+      return;
+    }
+
+    box.hidden = true;
+  }
+
   function openThemaPage(t) {
     THEMA = t;
     document.getElementById('thx-head').textContent = `${t.ico} ${t.lbl}`;
@@ -897,7 +1019,6 @@
     uBtn.innerHTML = `<span class="choice-ico">${t.ico}</span><span class="choice-lbl">${t.lbl} üben</span><span class="choice-sub">${t.sub}</span>`;
     uBtn.addEventListener('click', () => {
       if (t.type === 'verliebt') return goView('mn-pageV');
-      if (t.type === 'rezept') return goView('mn-pageR');
       if (t.type === 'sbauto') return goView('mn-pageS');
       if (t.type === 'uhr') return goView('mn-pageU');
       startUebung(t, null, 'mn-pageX');
@@ -915,6 +1036,7 @@
       document.getElementById('mn-mode-title').textContent = t.lbl;
       document.getElementById('mn-lbl1').textContent = battle.p1Name;
       document.getElementById('mn-lbl2').textContent = battle.p2Name;
+      renderDetailSetup(t);
       goView('mn-page2');
     });
     battleBox.appendChild(bBtn);
@@ -922,18 +1044,11 @@
     goView('mn-pageX');
   }
 
-  // Untermenüs für Verliebte Zahlen, Rezepte, Silbenautomat und Lernuhr
+  // Untermenüs für Verliebte Zahlen, Silbenautomat und Lernuhr
   document.querySelectorAll('[data-hzmode]').forEach(btn => {
     btn.addEventListener('click', () => {
       const t = THEMEN.find(x => x.type === 'verliebt') || { f: 'mathe', ico: '💛', lbl: 'Verliebte Zahlen', sub: 'Partnerzahlen bis 10', type: 'verliebt' };
       startUebung(t, btn.dataset.hzmode, 'mn-pageV');
-    });
-  });
-
-  document.querySelectorAll('[data-rzart]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const t = THEMEN.find(x => x.type === 'rezept') || { f: 'deutsch', ico: '🍳', lbl: 'Rezepte schreiben', sub: 'Aufforderungen & Schritte', type: 'rezept' };
-      startUebung(t, btn.dataset.rzart, 'mn-pageR');
     });
   });
 
@@ -1003,44 +1118,74 @@
 
   function makeBattleQuestion() {
     if (!THEMA) return { prompt: 'Aufgabe', answer: 'Richtig', options: ['Richtig', 'Falsch', 'Weiß nicht', 'Noch mal'] };
-    if (THEMA.type === 'einmaleins' || THEMA.type === 'mathe') {
-      const a = rnd(9) + 2;
+
+    if (THEMA.type === 'einmaleins') {
+      const a = pick(SETUP.einmaleinsReihen.length ? SETUP.einmaleinsReihen : [2, 3, 4, 5, 10]);
       const b = rnd(9) + 2;
       const prod = a * b;
       return { prompt: `${a} · ${b} = ?`, answer: String(prod), options: shuffle([String(prod), String(prod + a), String(Math.max(1, prod - b)), String(prod + 2)]) };
     }
-    if (THEMA.type === 'rechnen100' || THEMA.type === 'rechnen20') {
-      const max = THEMA.type === 'rechnen20' ? 15 : 75;
-      const a = rnd(max) + 2;
-      const b = rnd(8) + 1;
+
+    if (THEMA.type === 'mathe' || THEMA.type === 'rechnen100' || THEMA.type === 'rechnen20') {
+      const op = pick(SETUP.matheOps.length ? SETUP.matheOps : ['plus']);
+      const max = SETUP.zr || (THEMA.type === 'rechnen20' ? 20 : 100);
+      if (op === 'mal') {
+        const a = rnd(9) + 2, b = rnd(9) + 2, prod = a * b;
+        return { prompt: `${a} · ${b} = ?`, answer: String(prod), options: shuffle([String(prod), String(prod + a), String(Math.max(1, prod - b)), String(prod + 2)]) };
+      }
+      if (op === 'geteilt') {
+        const a = rnd(8) + 2, b = rnd(8) + 2, prod = a * b;
+        return { prompt: `${prod} : ${a} = ?`, answer: String(b), options: shuffle([String(b), String(b + 1), String(Math.max(1, b - 1)), String(b + 2)]) };
+      }
+      if (op === 'minus') {
+        const a = rnd(Math.max(5, Math.floor(max * 0.7))) + 5;
+        const b = rnd(Math.min(a - 1, Math.max(2, Math.floor(max * 0.3)))) + 1;
+        const res = a - b;
+        return { prompt: `${a} - ${b} = ?`, answer: String(res), options: shuffle([String(res), String(res + 1), String(Math.max(0, res - 1)), String(res + 2)]) };
+      }
+      const a = rnd(Math.max(4, Math.floor(max * 0.6))) + 1;
+      const b = rnd(Math.max(2, Math.floor(max * 0.3))) + 1;
       const res = a + b;
       return { prompt: `${a} + ${b} = ?`, answer: String(res), options: shuffle([String(res), String(res + 1), String(Math.max(1, res - 1)), String(res + 2)]) };
     }
+
     if (THEMA.type === 'geld') {
       const cents = [50, 100, 150, 200, 250, 500];
       const val = pick(cents);
       const fmt = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
       return { prompt: `💶 ${fmt(val)}`, answer: fmt(val), options: shuffle(cents.slice(0, 4).map(fmt)) };
     }
+
     if (THEMA.type === 'wortarten') {
-      const items = [
-        { w: 'Hund', art: 'Nomen' },
-        { w: 'springen', art: 'Verb' },
-        { w: 'bunt', art: 'Adjektiv' },
-        { w: 'Blume', art: 'Nomen' }
-      ];
-      const cur = pick(items);
+      const pool = [
+        { w: 'Hund', art: 'Nomen' }, { w: 'Blume', art: 'Nomen' },
+        { w: 'springen', art: 'Verb' }, { w: 'lesen', art: 'Verb' },
+        { w: 'bunt', art: 'Adjektiv' }, { w: 'schnell', art: 'Adjektiv' }
+      ].filter(x => SETUP.wortarten.includes(x.art));
+      const cur = pick(pool.length ? pool : [{ w: 'Hund', art: 'Nomen' }]);
       return { prompt: `Welche Wortart ist „${cur.w}“?`, answer: cur.art, options: ['Nomen', 'Verb', 'Adjektiv', 'Artikel'] };
     }
+
     if (THEMA.type === 'satzarten') {
-      const items = [
+      const pool = [
         { s: 'Kommst du mit?', art: 'Fragesatz' },
         { s: 'Räum bitte auf!', art: 'Aufforderungssatz' },
         { s: 'Die Sonne scheint.', art: 'Aussagesatz' }
-      ];
-      const cur = pick(items);
+      ].filter(x => SETUP.satzarten.includes(x.art));
+      const cur = pick(pool.length ? pool : [{ s: 'Die Sonne scheint.', art: 'Aussagesatz' }]);
       return { prompt: `„${cur.s}“`, answer: cur.art, options: ['Aussagesatz', 'Fragesatz', 'Aufforderungssatz', 'Ausrufesatz'] };
     }
+
+    if (THEMA.type === 'zeitformen') {
+      const pool = [
+        { s: 'Er lief gestern schnell.', zf: 'Vergangenheit' },
+        { s: 'Wir lernen zusammen.', zf: 'Gegenwart' },
+        { s: 'Morgen fahren wir los.', zf: 'Zukunft' }
+      ].filter(x => SETUP.zeitformen.includes(x.zf));
+      const cur = pick(pool.length ? pool : [{ s: 'Wir lernen zusammen.', zf: 'Gegenwart' }]);
+      return { prompt: `„${cur.s}“`, answer: cur.zf, options: ['Gegenwart', 'Vergangenheit', 'Zukunft', 'Unbekannt'] };
+    }
+
     return { prompt: `Aufgabe (${THEMA.lbl})`, answer: 'Richtig', options: ['Richtig', 'Falsch', 'Weiß nicht', 'Noch mal'] };
   }
 
@@ -1127,7 +1272,6 @@
       case 'wortarten': return renderWortarten(panel);
       case 'satzarten': return renderSatzarten(panel);
       case 'zeitformen': return renderZeitformen(panel);
-      case 'rezept': return renderRezepte(panel, subMode);
       default:
         panel.innerHTML = `<p><strong>${t.lbl}</strong> (Klasse ${KLASSE})</p><div class="flink-stage" style="font-size:1.4rem">${t.ico} ${t.sub}</div>`;
     }
@@ -1727,151 +1871,6 @@
     });
     document.getElementById('zf-nxt').onclick = () => renderZeitformen(panel);
   }
-
-  function renderRezepte(panel, rzArt) {
-    if (rzArt === 'verben') {
-      const pairs = [
-        { grund: 'schneiden', form: 'schneide' },
-        { grund: 'rühren', form: 'rühre' },
-        { grund: 'schälen', form: 'schäle' },
-        { grund: 'gießen', form: 'gieße' }
-      ];
-      const cur = pick(pairs);
-      panel.innerHTML = `
-        <p><strong>Verben umwandeln (Aufforderung):</strong> Wie lautet die Aufforderungsform von <strong>${cur.grund}</strong>?</p>
-        <input type="text" id="rz-in" placeholder="z. B. schneide" style="width:180px" />
-        <button class="btn-act" id="rz-chk">Prüfen</button>
-        <button class="btn-act sec" id="rz-nxt">Neues Verb</button>
-        <p id="rz-fb" style="font-weight:700"></p>
-      `;
-      document.getElementById('rz-chk').onclick = () => {
-        const val = (document.getElementById('rz-in').value || '').trim().toLowerCase();
-        document.getElementById('rz-fb').textContent = val === cur.form ? `Super! „${cur.form}“ passt.` : `Noch nicht ganz – richtig ist „${cur.form}“.`;
-      };
-      document.getElementById('rz-nxt').onclick = () => renderRezepte(panel, 'verben');
-      return;
-    }
-
-    const schritte = shuffle([
-      '1. Wasche das Obst gründlich ab.',
-      '2. Schneide alles in kleine Stücke.',
-      '3. Fülle die Stücke in eine Schüssel.',
-      '4. Rühre alles gut um und probiere.'
-    ]);
-    panel.innerHTML = `
-      <p><strong>Rezepte schreiben (${rzArt || 'Schritte ordnen'}):</strong> Bringe die Rezeptsätze in die richtige Reihenfolge (1 bis 4):</p>
-      <div style="display:flex;flex-direction:column;gap:8px;margin:14px 0">
-        ${schritte.map((txt, idx) => `<button class="letter-btn rz-step" style="text-align:left;font-size:1.1rem" data-txt="${txt}">${txt}</button>`).join('')}
-      </div>
-      <p id="rz-ord-fb" style="font-weight:700"></p>
-      <button class="btn-act sec" id="rz-ord-nxt">Neu mischen</button>
-    `;
-    let reihe = [];
-    panel.querySelectorAll('.rz-step').forEach(btn => {
-      btn.onclick = () => {
-        if (btn.classList.contains('picked')) return;
-        btn.classList.add('picked');
-        reihe.push(btn.dataset.txt);
-        if (reihe.length === 4) {
-          const ok = reihe.every((t, i) => t.startsWith(String(i + 1) + '.'));
-          document.getElementById('rz-ord-fb').textContent = ok ? 'Perfekt! Die Reihenfolge stimmt.' : 'Schau noch einmal auf die Nummern 1 bis 4.';
-        }
-      };
-    });
-    document.getElementById('rz-ord-nxt').onclick = () => renderRezepte(panel, rzArt);
-  }
-</script>
-<script>
-(function () {
-'use strict';
-const $ = s => document.querySelector(s);
-const rnd = n => Math.floor(Math.random() * n);
-const mix = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
-
-/* Wörter nach Silbenzahl. Zum Ergänzen einfach "Wort Emoji" hinten anfügen (Komma als Trenner). */
-const WORTER = {
-  1: 'Haus 🏠,Ball ⚽,Baum 🌳,Hand ✋,Mond 🌙,Fisch 🐟,Hund 🐶,Buch 📖,Stern ⭐,Schuh 👟,Brot 🍞,Eis 🍦,Kuh 🐮,Maus 🐭,Zug 🚂,Bus 🚌,Herz ❤️,Schwein 🐷,Pferd 🐴,Bär 🐻,Uhr 🕐,Zahn 🦷,Blatt 🍃,Wal 🐳,Hemd 👕,Schiff 🚢,Wurst 🌭,Keks 🍪,Gans 🪿,Rad 🛞,Fuß 🦶,Ohr 👂,Auge 👁️,Tor 🥅,Schloss 🏰',
-  2: 'Sonne ☀️,Katze 🐱,Hase 🐰,Tiger 🐯,Affe 🐵,Nase 👃,Blume 🌸,Apfel 🍎,Birne 🍐,Auto 🚗,Eule 🦉,Igel 🦔,Kerze 🕯️,Wolke ☁️,Fahrrad 🚲,Zebra 🦓,Löwe 🦁,Vogel 🐦,Tasche 👜,Brille 👓,Schere ✂️,Kirche ⛪,Rose 🌹,Ente 🦆,Schnecke 🐌,Gabel 🍴,Pizza 🍕,Traktor 🚜,Schneemann ⛄,Nashorn 🦏,Käse 🧀,Mütze 🧢,Lampe 💡,Kuchen 🍰,Tomate 🍅,Hammer 🔨,Spinne 🕷️,Biene 🐝,Hose 👖,Socke 🧦,Flasche 🍼,Pilz 🍄',
-  3: 'Banane 🍌,Giraffe 🦒,Elefant 🐘,Kamera 📷,Gitarre 🎸,Erdbeere 🍓,Kartoffel 🥔,Schmetterling 🦋,Telefon 📞,Krokodil 🐊,Schildkröte 🐢,Hubschrauber 🚁,Zitrone 🍋,Ananas 🍍,Feuerwehr 🚒,Kaninchen 🐇,Luftballon 🎈,Computer 💻,Papagei 🦜,Eichhörnchen 🐿️,Fernseher 📺,Regenschirm ☂️,Spaghetti 🍝,Mikroskop 🔬,Feuerwerk 🎆,Fliegenpilz 🍄,Zahnbürste 🪥,Weihnachtsbaum 🎄,Dinosaurier 🦖',
-  4: 'Regenbogen 🌈,Krankenwagen 🚑,Schokolade 🍫'
-};
-const ALLE = [];
-Object.entries(WORTER).forEach(([n, s]) => s.split(',').forEach(x => { const [w, e] = x.split(' '); ALLE.push({ w, e, n: +n }); }));
-
-let runde = 10;
-const karte = () => $('#mn-pageSil .main-card');
-
-document.head.insertAdjacentHTML('beforeend', `<style>
-#mn-pageSil .sl-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:4px solid #bbe3fb;padding-bottom:12px;margin-bottom:14px}
-#mn-pageSil .sl-top h2{margin:0;color:var(--green-dark);font-size:1.7rem;flex:1}
-.sl-dots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.sl-dots i{width:24px;height:24px;border-radius:50%;background:#eee5d2;border:3px solid #d8cbb0}
-.sl-dots i.an{border-color:#1e5c1e}.sl-dots i.ok{background:#1e5c1e;border-color:#1e5c1e}
-.sl-q{color:var(--green-dark);font-size:1.35rem;text-align:center;margin:8px 0 14px}
-.sl-karte{background:#fff;border:3px solid #d8cbb0;border-radius:30px;text-align:center;padding:18px 10px 22px;margin-bottom:18px}
-.sl-bild{font-size:clamp(4rem,16vw,7rem);line-height:1.1}.sl-wort{font-size:clamp(2.4rem,9vw,4.2rem);font-weight:700}
-.sl-zahlen{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.sl-zahlen button{font:inherit;font-size:2.6rem;color:#fff;border:0;border-radius:24px;padding:26px 0;cursor:pointer;box-shadow:0 5px 0 #0003}
-.sl-zahlen button:nth-child(1){background:#b34332}.sl-zahlen button:nth-child(2){background:#2a5276}.sl-zahlen button:nth-child(3){background:#773f94}.sl-zahlen button:nth-child(4){background:#357a66}
-</style>`);
-document.querySelector('.app-wrap').insertAdjacentHTML('beforeend', '<div class="menu-page" id="mn-pageSil"><div class="main-card"></div></div>');
-
-const vollbild = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
-
-/* Seite 1: Anzahl der Aufgaben wählen */
-function auswahl() {
-  goView('mn-pageSil');
-  karte().innerHTML = `<div class="kl-bar"><div class="top-left"><button class="back-btn" id="sl-back">‹ Zurück</button><button class="btn-icon-circle" id="sl-full" title="Vollbild">⛶</button></div><button class="btn-start-game" id="sl-go">Üben starten</button></div>
-    <h2 class="page-heading">👏 Silben üben</h2><div class="sec-label">Aufgaben pro Runde</div>
-    <div class="goal-row">${[5, 10, 15, 20].map(n => `<button class="goal-btn ${n === runde ? 'active' : ''}" data-n="${n}">${n}</button>`).join('')}</div>`;
-  $('#sl-back').onclick = () => goView('mn-pageX');
-  $('#sl-full').onclick = vollbild;
-  $('#sl-go').onclick = () => start();
-  karte().querySelectorAll('[data-n]').forEach(b => b.onclick = () => { runde = +b.dataset.n; auswahl(); });
-}
-
-/* Wörter nach Stufe (Leicht / Mittel / Schwer) ziehen, ohne Wiederholung in einer Runde */
-function ziehen() {
-  const max = { leicht: 2, mittel: 3, schwer: 4 }[typeof LEVEL === 'string' ? LEVEL : 'leicht'] || 2;
-  const pool = ALLE.filter(x => x.n <= max);
-  let liste = [];
-  while (liste.length < runde) liste = liste.concat(mix(pool));
-  return liste.slice(0, runde);
-}
-
-/* Seite 2: Aufgaben */
-function start(liste = ziehen(), i = 0, punkte = 0) {
-  goView('mn-pageSil');
-  const k = karte();
-  const kopf = `<div class="sl-top"><button class="back-btn" id="sl-back">‹ Zurück</button><button class="btn-icon-circle" id="sl-full" title="Vollbild">⛶</button><h2>Silben</h2></div>`;
-  const binde = () => { $('#sl-back').onclick = auswahl; $('#sl-full').onclick = vollbild; };
-  if (i >= liste.length) {
-    k.innerHTML = kopf + `<div style="text-align:center"><h2>🏆 ${punkte} von ${liste.length} beim ersten Versuch!</h2><button class="btn-act" id="sl-nochmal">Noch einmal</button></div>`;
-    binde(); $('#sl-nochmal').onclick = () => start();
-    return;
-  }
-  const a = liste[i];
-  let erst = true, fertig = false;
-  k.innerHTML = kopf + `<div>Aufgabe ${i + 1} von ${liste.length}</div><div class="sl-dots">${liste.map((_, j) => `<i class="${j < i ? 'ok' : j === i ? 'an' : ''}"></i>`).join('')}</div>
-    <div class="sl-q">Wie viele Silben hat das Wort? Klatsche mit!</div>
-    <div class="sl-karte"><div class="sl-bild">${a.e}</div><div class="sl-wort">${a.w}</div></div>
-    <div class="sl-zahlen">${[1, 2, 3, 4].map(n => `<button data-n="${n}">${n}</button>`).join('')}</div><h3 id="sl-fb" style="text-align:center"></h3>`;
-  binde();
-  k.querySelectorAll('.sl-zahlen button').forEach(b => b.onclick = () => {
-    if (fertig) return;
-    if (+b.dataset.n !== a.n) { erst = false; b.style.opacity = .35; $('#sl-fb').textContent = 'Noch nicht. Klatsche noch einmal mit!'; return; }
-    fertig = true;
-    $('#sl-fb').textContent = `Richtig! ${'👏'.repeat(a.n)} ${a.w} hat ${a.n} ${a.n === 1 ? 'Silbe' : 'Silben'}.`;
-    setTimeout(() => { if ($('#sl-fb') && $('#sl-fb').isConnected) start(liste, i + 1, punkte + erst); }, 1500);
-  });
-}
-
-/* Einhängen: "Silben üben" öffnet jetzt die Auswahlseite */
-const alt = window.startUebung;
-window.startUebung = function (t) {
-  if (t && t.type === 'silben') { THEMA = t; return auswahl(); }
-  return alt.apply(this, arguments);
-};
-})();
 </script>
 </body>
 </html>
