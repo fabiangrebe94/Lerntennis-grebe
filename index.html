@@ -447,7 +447,7 @@
 
       <p class="gs-credit app-copy">Lerninseln © 2026 F. Grebe · Alle Rechte vorbehalten</p>
       <p class="gs-credit" style="margin-top:4px">Schrift: Grundschrift (Beta) © 2011 Grundschule am Kohlberg Meinerzhagen</p>
-      <p class="gs-credit app-version" id="app-version">Version 2026-12-19.3</p>
+      <p class="gs-credit app-version" id="app-version">Version 2026-12-19.4</p>
     </div>
   </div>
 
@@ -591,7 +591,7 @@
     </div>
   </div>
 
-  <!-- SEITE 2: DETAILLIERTE EINSTELLUNGEN (Battle-Setup) -->
+  <!-- SEITE 2: DETAILLIERTE EINSTELLUNGEN (Battle & Üben) -->
   <div class="menu-page" id="mn-page2">
     <div class="main-card">
       <div class="top-bar">
@@ -603,8 +603,8 @@
         <h2 id="mn-mode-title">Wortarten</h2>
       </div>
 
-      <!-- Themenspezifische Detail-Einstellungen (Chips, Zahlenraum, Rechenarten, etc.) -->
-      <div id="mn-detail-wrap" class="setup-box" hidden></div>
+      <!-- Themenspezifische Detail-Einstellungen (für alle Themen verfügbar) -->
+      <div id="mn-detail-wrap" class="setup-box"></div>
 
       <div id="mn-spd-wrap" class="setup-box">
         <div class="sec-label" style="margin-top:0">Geschwindigkeit</div>
@@ -695,7 +695,10 @@
           <button class="btn-back" id="ueben-back-btn" data-go="mn-pageX">&lt; Zurück</button>
           <button class="btn-icon-circle btn-full" title="Vollbild">⛶</button>
         </div>
-        <span class="pill-badge" id="badge-ueben">Üben</span>
+        <div class="top-left">
+          <button class="btn-act sec" id="btn-ueben-setup" style="margin:0">⚙️ Einstellungen</button>
+          <span class="pill-badge" id="badge-ueben">Üben</span>
+        </div>
       </div>
 
       <h2 class="page-heading" id="ueben-heading">Üben</h2>
@@ -713,16 +716,30 @@
   var LEVEL = 'leicht';
   var THEMA = null;
   var flinkTimer = null;
+  var setupReturnTo = 'battle';
 
-  // Detaillierte Einstellungen nach Vorbild des Kollegen
+  // Detaillierte Einstellungen für alle Themen
   var SETUP = {
     matheOps: ['plus', 'minus'],
     zr: 20,
     einmaleinsReihen: [2, 3, 4, 5, 10],
+    einmaleinsOps: ['mal', 'geteilt'],
+    zerlegungMax: 10,
+    fingerMax: 10,
+    verliebtZiel: 10,
+    stellenwertMax: 20,
+    zahlenstrahlSchritt: 2,
+    geldStufen: ['bis2', 'bis5'],
+    uhrStufen: ['ganze', 'halbe'],
+    leuchterUmlaute: ['a,e,i,o,u', 'ä,ö,ü'],
+    anlauteSet: ['A', 'B', 'F', 'M', 'S', 'T'],
+    silbenAnzahl: [1, 2, 3],
+    sbAnzahl: 3,
     wortarten: ['Nomen', 'Verb', 'Adjektiv'],
     satzarten: ['Aussagesatz', 'Fragesatz', 'Aufforderungssatz'],
     zeitformen: ['Gegenwart', 'Vergangenheit', 'Zukunft'],
-    uhrStufen: ['ganze', 'halbe']
+    flinkSpeed: 4,
+    hilfen: true
   };
 
   var battle = {
@@ -737,7 +754,6 @@
     currentQ: null
   };
 
-  // Komplett ohne Sachunterricht, ohne Riesenrad und ohne Rezepte schreiben
   const THEMEN = [
     // Mathe Klasse 1
     { f: 'mathe', pr: 'zerlegung', ico: '🧩', lbl: 'Zahlzerlegung', sub: 'Zerlegen bis 10', color: '#42a5f5', klassen: [1], type: 'zerlegung' },
@@ -815,6 +831,7 @@
     tile.addEventListener('click', () => {
       KLASSE = parseInt(tile.dataset.klasse, 10);
       SETUP.zr = KLASSE === 1 ? 20 : (KLASSE === 2 ? 100 : 1000);
+      SETUP.stellenwertMax = KLASSE === 1 ? 20 : 100;
       document.getElementById('kl-badge').textContent = 'Klasse ' + KLASSE;
       document.getElementById('kl-badge3').textContent = `Klasse ${KLASSE} · ${FACH === 'mathe' ? 'Mathe' : 'Deutsch'}`;
       goView('mn-pageF');
@@ -884,7 +901,20 @@
     goView('scr-ueben');
   }
 
-  // Detaillierte Einstellungen in mn-page2 dynamisch aufbauen
+  // Direkt-Zugriff auf Einstellungen aus dem Übungsmodus heraus
+  document.getElementById('btn-ueben-setup').addEventListener('click', () => {
+    if (!THEMA) return;
+    setupReturnTo = 'ueben';
+    document.getElementById('mn-mode-ico').textContent = THEMA.ico;
+    document.getElementById('mn-mode-title').textContent = THEMA.lbl + ' – Einstellungen';
+    document.getElementById('mn-spd-wrap').hidden = true;
+    document.getElementById('mn-ziel-wrap').hidden = true;
+    document.getElementById('start-btn').textContent = 'Übernehmen & weiter ✓';
+    renderDetailSetup(THEMA);
+    goView('mn-page2');
+  });
+
+  // Detaillierte Einstellungen in mn-page2 für ALLE Themen
   function renderDetailSetup(t) {
     const box = document.getElementById('mn-detail-wrap');
     box.innerHTML = '';
@@ -892,7 +922,7 @@
 
     const addChipGroup = (title, items, selectedArr, onChange, withAll = false) => {
       const sec = document.createElement('div');
-      sec.innerHTML = `<div class="sec-label" style="margin-top:4px">${title}</div>`;
+      sec.innerHTML = `<div class="sec-label" style="margin-top:8px">${title}</div>`;
       if (withAll) {
         const links = document.createElement('div');
         links.className = 'sel-all-row';
@@ -928,6 +958,23 @@
       box.appendChild(sec);
     };
 
+    const addSingleGroup = (title, items, currentVal, onChange) => {
+      const sec = document.createElement('div');
+      sec.innerHTML = `<div class="sec-label" style="margin-top:8px">${title}</div>`;
+      const row = document.createElement('div');
+      row.className = 'chip-row';
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip' + (currentVal === item.val ? ' active' : '');
+        btn.textContent = item.lbl;
+        btn.onclick = () => { onChange(item.val); renderDetailSetup(t); };
+        row.appendChild(btn);
+      });
+      sec.appendChild(row);
+      box.appendChild(sec);
+    };
+
     if (t.type === 'mathe' || t.type === 'rechnen20' || t.type === 'rechnen100') {
       addChipGroup('Rechenarten', [
         { val: 'plus', lbl: '➕ Plus' },
@@ -936,72 +983,109 @@
         { val: 'geteilt', lbl: '➗ Geteilt' }
       ], SETUP.matheOps, v => { SETUP.matheOps = v; }, true);
 
-      const zrSec = document.createElement('div');
-      zrSec.innerHTML = `<div class="sec-label">Zahlenraum</div>`;
-      const zrRow = document.createElement('div');
-      zrRow.className = 'chip-row';
-      [10, 20, 100, 1000].forEach(val => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'chip' + (SETUP.zr === val ? ' active' : '');
-        b.textContent = `bis ${val}`;
-        b.onclick = () => { SETUP.zr = val; renderDetailSetup(t); };
-        zrRow.appendChild(b);
-      });
-      zrSec.appendChild(zrRow);
-      box.appendChild(zrSec);
-      return;
-    }
-
-    if (t.type === 'einmaleins') {
-      addChipGroup(
-        'Einmaleins-Reihen',
-        [2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => ({ val: n, lbl: `${n}er` })),
-        SETUP.einmaleinsReihen,
-        v => { SETUP.einmaleinsReihen = v; },
-        true
-      );
-      return;
-    }
-
-    if (t.type === 'wortarten') {
-      addChipGroup('Wortarten auswählen', [
-        { val: 'Nomen', lbl: 'Nomen' },
-        { val: 'Verb', lbl: 'Verb' },
-        { val: 'Adjektiv', lbl: 'Adjektiv' }
-      ], SETUP.wortarten, v => { SETUP.wortarten = v; }, true);
-      return;
-    }
-
-    if (t.type === 'satzarten') {
-      addChipGroup('Satzarten auswählen', [
-        { val: 'Aussagesatz', lbl: 'Aussagesatz (.)' },
-        { val: 'Fragesatz', lbl: 'Fragesatz (?)' },
-        { val: 'Aufforderungssatz', lbl: 'Aufforderungssatz (!/.)' }
-      ], SETUP.satzarten, v => { SETUP.satzarten = v; }, true);
-      return;
-    }
-
-    if (t.type === 'zeitformen') {
-      addChipGroup('Zeitformen auswählen', [
-        { val: 'Gegenwart', lbl: 'Gegenwart' },
-        { val: 'Vergangenheit', lbl: 'Vergangenheit' },
-        { val: 'Zukunft', lbl: 'Zukunft' }
-      ], SETUP.zeitformen, v => { SETUP.zeitformen = v; }, true);
-      return;
-    }
-
-    if (t.type === 'uhr') {
+      addSingleGroup('Zahlenraum', [
+        { val: 10, lbl: 'bis 10' },
+        { val: 20, lbl: 'bis 20' },
+        { val: 100, lbl: 'bis 100' },
+        { val: 1000, lbl: 'bis 1000' }
+      ], SETUP.zr, v => { SETUP.zr = v; });
+    } else if (t.type === 'einmaleins') {
+      addChipGroup('Rechenarten', [
+        { val: 'mal', lbl: '✖️ Mal' },
+        { val: 'geteilt', lbl: '➗ Geteilt' }
+      ], SETUP.einmaleinsOps, v => { SETUP.einmaleinsOps = v; }, true);
+      addChipGroup('Einmaleins-Reihen', [2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => ({ val: n, lbl: `${n}er` })), SETUP.einmaleinsReihen, v => { SETUP.einmaleinsReihen = v; }, true);
+    } else if (t.type === 'zerlegung') {
+      addSingleGroup('Zerlegen bis', [
+        { val: 6, lbl: 'bis 6' },
+        { val: 10, lbl: 'bis 10' },
+        { val: 20, lbl: 'bis 20' }
+      ], SETUP.zerlegungMax, v => { SETUP.zerlegungMax = v; });
+    } else if (t.type === 'finger') {
+      addSingleGroup('Finger-Zahlenraum', [
+        { val: 5, lbl: 'bis 5 (eine Hand)' },
+        { val: 10, lbl: 'bis 10 (beide Hände)' }
+      ], SETUP.fingerMax, v => { SETUP.fingerMax = v; });
+    } else if (t.type === 'verliebt') {
+      addSingleGroup('Zielzahl', [
+        { val: 10, lbl: 'Partner zur 10' },
+        { val: 20, lbl: 'Partner zur 20' },
+        { val: 100, lbl: 'Partner zur 100' }
+      ], SETUP.verliebtZiel, v => { SETUP.verliebtZiel = v; });
+    } else if (t.type === 'stellenwert20' || t.type === 'stellenwert100') {
+      addSingleGroup('Zahlenraum', [
+        { val: 20, lbl: 'bis 20' },
+        { val: 100, lbl: 'bis 100' }
+      ], SETUP.stellenwertMax, v => { SETUP.stellenwertMax = v; });
+    } else if (t.type === 'zahlenstrahl20' || t.type === 'zahlenstrahl100') {
+      addSingleGroup('Schrittweite', [
+        { val: 1, lbl: '1er-Schritte' },
+        { val: 2, lbl: '2er-Schritte' },
+        { val: 5, lbl: '5er-Schritte' },
+        { val: 10, lbl: '10er-Schritte' }
+      ], SETUP.zahlenstrahlSchritt, v => { SETUP.zahlenstrahlSchritt = v; });
+    } else if (t.type === 'geld') {
+      addChipGroup('Betragsbereich', [
+        { val: 'bis2', lbl: 'bis 2 €' },
+        { val: 'bis5', lbl: 'bis 5 €' },
+        { val: 'bis10', lbl: 'bis 10 €' }
+      ], SETUP.geldStufen, v => { SETUP.geldStufen = v; }, true);
+    } else if (t.type === 'uhr') {
       addChipGroup('Uhrzeiten-Genauigkeit', [
         { val: 'ganze', lbl: 'ganze Stunden' },
         { val: 'halbe', lbl: 'halbe Stunden' },
         { val: 'viertel', lbl: 'Viertelstunden' },
         { val: '5min', lbl: '5-Minuten-Schritte' }
       ], SETUP.uhrStufen, v => { SETUP.uhrStufen = v; }, true);
-      return;
+    } else if (t.type === 'leuchter') {
+      addChipGroup('Leuchter-Auswahl', [
+        { val: 'a,e,i,o,u', lbl: 'a, e, i, o, u' },
+        { val: 'ä,ö,ü', lbl: 'ä, ö, ü (Umlaute)' }
+      ], SETUP.leuchterUmlaute, v => { SETUP.leuchterUmlaute = v; }, true);
+    } else if (t.type === 'anlaute') {
+      addChipGroup('Buchstaben-Auswahl', ['A', 'B', 'F', 'M', 'S', 'T'].map(c => ({ val: c, lbl: c })), SETUP.anlauteSet, v => { SETUP.anlauteSet = v; }, true);
+    } else if (t.type === 'silben') {
+      addChipGroup('Silbenanzahl', [
+        { val: 1, lbl: '1 Silbe' },
+        { val: 2, lbl: '2 Silben' },
+        { val: 3, lbl: '3 Silben' }
+      ], SETUP.silbenAnzahl, v => { SETUP.silbenAnzahl = v; }, true);
+    } else if (t.type === 'sbauto') {
+      addSingleGroup('Anzahl der Walzen', [
+        { val: 2, lbl: '2 Walzen' },
+        { val: 3, lbl: '3 Walzen' }
+      ], SETUP.sbAnzahl, v => { SETUP.sbAnzahl = v; });
+    } else if (t.type === 'wortarten') {
+      addChipGroup('Wortarten auswählen', [
+        { val: 'Nomen', lbl: 'Nomen' },
+        { val: 'Verb', lbl: 'Verb' },
+        { val: 'Adjektiv', lbl: 'Adjektiv' }
+      ], SETUP.wortarten, v => { SETUP.wortarten = v; }, true);
+    } else if (t.type === 'satzarten') {
+      addChipGroup('Satzarten auswählen', [
+        { val: 'Aussagesatz', lbl: 'Aussagesatz (.)' },
+        { val: 'Fragesatz', lbl: 'Fragesatz (?)' },
+        { val: 'Aufforderungssatz', lbl: 'Aufforderungssatz (!/.)' }
+      ], SETUP.satzarten, v => { SETUP.satzarten = v; }, true);
+    } else if (t.type === 'zeitformen') {
+      addChipGroup('Zeitformen auswählen', [
+        { val: 'Gegenwart', lbl: 'Gegenwart' },
+        { val: 'Vergangenheit', lbl: 'Vergangenheit' },
+        { val: 'Zukunft', lbl: 'Zukunft' }
+      ], SETUP.zeitformen, v => { SETUP.zeitformen = v; }, true);
+    } else if (t.type === 'flink-wort' || t.type === 'flink-satz') {
+      addSingleGroup('Start-Tempo', [
+        { val: 2, lbl: '🐢 Langsam' },
+        { val: 4, lbl: '🚶 Mittel' },
+        { val: 7, lbl: '🐇 Schnell' }
+      ], SETUP.flinkSpeed, v => { SETUP.flinkSpeed = v; });
     }
 
-    box.hidden = true;
+    // Allgemeine Hilfe-Option für jedes Thema
+    addSingleGroup('Lernhilfen anzeigen', [
+      { val: true, lbl: '✅ Mit Hilfen' },
+      { val: false, lbl: '❌ Ohne Hilfen' }
+    ], SETUP.hilfen, v => { SETUP.hilfen = v; });
   }
 
   function openThemaPage(t) {
@@ -1030,12 +1114,16 @@
     bBtn.style.setProperty('--tc', t.color);
     bBtn.innerHTML = `<span class="choice-ico">🎾</span><span class="choice-lbl">${t.lbl} – Battle</span><span class="choice-sub">Zu zweit gegeneinander</span>`;
     bBtn.addEventListener('click', () => {
+      setupReturnTo = 'battle';
       battle.p1Name = (document.getElementById('input-p1').value || 'Spieler 1').trim();
       battle.p2Name = (document.getElementById('input-p2').value || 'Spieler 2').trim();
       document.getElementById('mn-mode-ico').textContent = t.ico;
       document.getElementById('mn-mode-title').textContent = t.lbl;
       document.getElementById('mn-lbl1').textContent = battle.p1Name;
       document.getElementById('mn-lbl2').textContent = battle.p2Name;
+      document.getElementById('mn-spd-wrap').hidden = false;
+      document.getElementById('mn-ziel-wrap').hidden = false;
+      document.getElementById('start-btn').textContent = 'Spiel starten 🎾';
       renderDetailSetup(t);
       goView('mn-page2');
     });
@@ -1044,7 +1132,6 @@
     goView('mn-pageX');
   }
 
-  // Untermenüs für Verliebte Zahlen, Silbenautomat und Lernuhr
   document.querySelectorAll('[data-hzmode]').forEach(btn => {
     btn.addEventListener('click', () => {
       const t = THEMEN.find(x => x.type === 'verliebt') || { f: 'mathe', ico: '💛', lbl: 'Verliebte Zahlen', sub: 'Partnerzahlen bis 10', type: 'verliebt' };
@@ -1097,6 +1184,10 @@
   });
 
   document.getElementById('start-btn').addEventListener('click', () => {
+    if (setupReturnTo === 'ueben' && THEMA) {
+      startUebung(THEMA, null, 'mn-pageX');
+      return;
+    }
     startNewMatch();
     goView('scr-battle');
   });
@@ -1123,6 +1214,10 @@
       const a = pick(SETUP.einmaleinsReihen.length ? SETUP.einmaleinsReihen : [2, 3, 4, 5, 10]);
       const b = rnd(9) + 2;
       const prod = a * b;
+      const op = pick(SETUP.einmaleinsOps.length ? SETUP.einmaleinsOps : ['mal']);
+      if (op === 'geteilt') {
+        return { prompt: `${prod} : ${a} = ?`, answer: String(b), options: shuffle([String(b), String(b + 1), String(Math.max(1, b - 1)), String(b + 2)]) };
+      }
       return { prompt: `${a} · ${b} = ?`, answer: String(prod), options: shuffle([String(prod), String(prod + a), String(Math.max(1, prod - b)), String(prod + 2)]) };
     }
 
@@ -1147,6 +1242,13 @@
       const b = rnd(Math.max(2, Math.floor(max * 0.3))) + 1;
       const res = a + b;
       return { prompt: `${a} + ${b} = ?`, answer: String(res), options: shuffle([String(res), String(res + 1), String(Math.max(1, res - 1)), String(res + 2)]) };
+    }
+
+    if (THEMA.type === 'verliebt') {
+      const z = SETUP.verliebtZiel || 10;
+      const a = rnd(z - 1) + 1;
+      const b = z - a;
+      return { prompt: `${a} + ? = ${z}`, answer: String(b), options: shuffle([String(b), String(b + 1), String(Math.max(0, b - 1)), String(b + 2)]) };
     }
 
     if (THEMA.type === 'geld') {
@@ -1245,19 +1347,18 @@
     nextBattleRound();
   }
 
-  // Übungen hinter den Kacheln
   function renderUebenPanel(panel, t, subMode = null) {
     clearInterval(flinkTimer);
     switch (t.type) {
       case 'zerlegung': return renderZerlegung(panel);
       case 'finger': return renderFinger(panel);
       case 'verliebt': return renderVerliebt(panel, subMode);
-      case 'stellenwert20': return renderStellenwert(panel, 20);
-      case 'stellenwert100': return renderStellenwert(panel, 100);
+      case 'stellenwert20': return renderStellenwert(panel, SETUP.stellenwertMax || 20);
+      case 'stellenwert100': return renderStellenwert(panel, SETUP.stellenwertMax || 100);
       case 'zahlenstrahl20': return renderZahlenstrahl(panel, 20);
       case 'zahlenstrahl100': return renderZahlenstrahl(panel, 100);
-      case 'rechnen20': return renderRechnenBis(panel, 20);
-      case 'rechnen100': return renderRechnenBis(panel, 100);
+      case 'rechnen20': return renderRechnenBis(panel, SETUP.zr || 20);
+      case 'rechnen100': return renderRechnenBis(panel, SETUP.zr || 100);
       case 'mathe': return renderKopfrechnenFrei(panel);
       case 'einmaleins': return renderEinmaleins(panel);
       case 'hunderterfeld': return renderHunderterfeld(panel);
@@ -1278,11 +1379,11 @@
   }
 
   function renderZerlegung(panel) {
-    const gesamt = LEVEL === 'leicht' ? rnd(4) + 5 : rnd(6) + 5;
+    const gesamt = rnd(Math.max(3, SETUP.zerlegungMax - 2)) + 3;
     const a = rnd(gesamt - 1) + 1;
     const b = gesamt - a;
     panel.innerHTML = `
-      <p>🗣️ <strong>Wortspeicher:</strong> „Ich zerlege <strong>${gesamt}</strong> in <strong>${a}</strong> und <input type="number" id="z-in" min="0" max="10" style="width:70px">.“</p>
+      <p>🗣️ <strong>Wortspeicher:</strong> „Ich zerlege <strong>${gesamt}</strong> in <strong>${a}</strong> und <input type="number" id="z-in" min="0" max="${SETUP.zerlegungMax}" style="width:70px">.“</p>
       <button class="btn-act" id="z-chk">Prüfen</button>
       <button class="btn-act sec" id="z-nxt">Neue Zerlegung</button>
       <p id="z-fb" style="font-weight:700"></p>
@@ -1295,11 +1396,11 @@
   }
 
   function renderFinger(panel) {
-    const n = rnd(11);
+    const n = rnd(SETUP.fingerMax + 1);
     panel.innerHTML = `
       <div class="flink-stage">🖐️ Gezeigte Finger: ${n}</div>
       <p>Wie viele Finger sind es?</p>
-      <input type="number" id="f-in" min="0" max="10" style="width:80px" />
+      <input type="number" id="f-in" min="0" max="${SETUP.fingerMax}" style="width:80px" />
       <button class="btn-act" id="f-chk">Prüfen</button>
       <button class="btn-act sec" id="f-nxt">Neu</button>
       <p id="f-fb" style="font-weight:700"></p>
@@ -1311,7 +1412,8 @@
   }
 
   function renderVerliebt(panel, hzMode) {
-    if (hzMode === 'memory') {
+    const ziel = SETUP.verliebtZiel || 10;
+    if (hzMode === 'memory' && ziel === 10) {
       const paare = shuffle([[1, 9], [2, 8], [3, 7], [4, 6], [5, 5]]);
       const karten = shuffle(paare.flatMap(([a, b], idx) => [
         { id: idx, text: String(a) },
@@ -1358,22 +1460,22 @@
       return;
     }
 
-    const a = rnd(11);
-    const b = 10 - a;
+    const a = rnd(ziel - 1) + 1;
+    const b = ziel - a;
     panel.innerHTML = `
       <div class="hz-main">
-        <div class="hz-q">💘 Herz finden: ${a} und ? = 10</div>
-        <div class="hz-help"><div class="zf">${Array.from({ length: 10 }, (_, i) => `<i class="${i < a ? 'r' : ''}"></i>`).join('')}</div></div>
+        <div class="hz-q">💘 Herz finden: ${a} und ? = ${ziel}</div>
+        ${(SETUP.hilfen && ziel === 10) ? `<div class="hz-help"><div class="zf">${Array.from({ length: 10 }, (_, i) => `<i class="${i < a ? 'r' : ''}"></i>`).join('')}</div></div>` : ''}
       </div>
       <div style="text-align:center">
-        <input type="number" id="v-in" min="0" max="10" style="width:80px" />
+        <input type="number" id="v-in" min="0" max="${ziel}" style="width:80px" />
         <button class="btn-act" id="v-chk">Prüfen</button>
         <button class="btn-act sec" id="v-nxt">Neu</button>
         <p id="v-fb" style="font-weight:700"></p>
       </div>
     `;
     document.getElementById('v-chk').onclick = () => {
-      document.getElementById('v-fb').textContent = parseInt(document.getElementById('v-in').value, 10) === b ? `Richtig! ${a} + ${b} = 10.` : `Nicht ganz – ${b} passt zu ${a}.`;
+      document.getElementById('v-fb').textContent = parseInt(document.getElementById('v-in').value, 10) === b ? `Richtig! ${a} + ${b} = ${ziel}.` : `Nicht ganz – ${b} passt zu ${a}.`;
     };
     document.getElementById('v-nxt').onclick = () => renderVerliebt(panel, 'finden');
   }
@@ -1408,12 +1510,12 @@
   }
 
   function renderZahlenstrahl(panel, maxZahl) {
-    const schritt = maxZahl === 20 ? 2 : 10;
-    const ziel = (rnd(maxZahl / schritt) + 1) * schritt;
+    const schritt = SETUP.zahlenstrahlSchritt || (maxZahl === 20 ? 2 : 10);
     const marken = [];
     for (let i = 0; i <= maxZahl; i += schritt) marken.push(i);
+    const ziel = pick(marken.slice(1));
     panel.innerHTML = `
-      <p>Klicke auf dem Zahlenstrahl (0 bis ${maxZahl}) die Zahl <strong>${ziel}</strong> an:</p>
+      <p>Klicke auf dem Zahlenstrahl (0 bis ${maxZahl}, ${schritt}er-Schritte) die Zahl <strong>${ziel}</strong> an:</p>
       <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0">
         ${marken.map(m => `<button class="letter-btn zs-btn" data-v="${m}">${m}</button>`).join('')}
       </div>
@@ -1433,7 +1535,8 @@
   function renderRechnenBis(panel, maxZahl) {
     const a = rnd(Math.floor(maxZahl * 0.6)) + 1;
     const b = rnd(Math.floor(maxZahl * 0.3)) + 1;
-    const plus = rnd(2) === 0 || a <= b;
+    const op = pick(SETUP.matheOps.length ? SETUP.matheOps : ['plus']);
+    const plus = op === 'plus' || a <= b;
     const aufg = plus ? `${a} + ${b}` : `${a} - ${b}`;
     const erg = plus ? a + b : a - b;
     panel.innerHTML = `
@@ -1453,11 +1556,12 @@
   function renderKopfrechnenFrei(panel) {
     const a = rnd(80) + 20;
     const b = rnd(50) + 10;
-    const plus = rnd(2) === 0;
+    const op = pick(SETUP.matheOps.length ? SETUP.matheOps : ['plus']);
+    const plus = op === 'plus';
     const aufg = plus ? `${a} + ${b}` : `${a + b} - ${b}`;
     const erg = plus ? a + b : a;
     panel.innerHTML = `
-      <p>Kopfrechnen in <strong>Klasse ${KLASSE}</strong>:</p>
+      <p>Kopfrechnen in <strong>Klasse ${KLASSE}</strong> (ZR bis ${SETUP.zr}):</p>
       <div class="flink-stage">${aufg} = ?</div>
       <input type="number" id="kr-in" style="width:100px" />
       <button class="btn-act" id="kr-chk">Prüfen</button>
@@ -1471,9 +1575,9 @@
   }
 
   function renderEinmaleins(panel) {
-    const a = rnd(9) + 2;
+    const a = pick(SETUP.einmaleinsReihen.length ? SETUP.einmaleinsReihen : [2, 3, 4, 5, 10]);
     const b = rnd(9) + 2;
-    const mal = rnd(2) === 0;
+    const mal = pick(SETUP.einmaleinsOps.length ? SETUP.einmaleinsOps : ['mal']) === 'mal';
     const prod = a * b;
     const text = mal ? `${a} · ${b} = ?` : `${prod} : ${a} = ?`;
     const erg = mal ? prod : b;
@@ -1560,7 +1664,7 @@
 
   function renderLernuhr(panel, uTab) {
     const h = rnd(12) + 1;
-    const mins = KLASSE === 2 ? ['00', '30'] : ['00', '15', '30', '45'];
+    const mins = SETUP.uhrStufen.includes('5min') ? ['00', '05', '15', '25', '30', '45', '55'] : (SETUP.uhrStufen.includes('viertel') ? ['00', '15', '30', '45'] : ['00', '30']);
     const m = pick(mins);
     const label = uTab ? ` (${uTab})` : '';
     panel.innerHTML = `
@@ -1621,8 +1725,8 @@
       { ico: '🌙', wort: 'Mond', anlaut: 'M' },
       { ico: '☀️', wort: 'Sonne', anlaut: 'S' },
       { ico: '🐯', wort: 'Tiger', anlaut: 'T' }
-    ];
-    const cur = pick(items);
+    ].filter(x => SETUP.anlauteSet.includes(x.anlaut));
+    const cur = pick(items.length ? items : [{ ico: '🍎', wort: 'Apfel', anlaut: 'A' }]);
     const opts = shuffle(['A', 'B', 'F', 'M', 'S', 'T']).slice(0, 4);
     if (!opts.includes(cur.anlaut)) opts[0] = cur.anlaut;
 
@@ -1651,8 +1755,8 @@
       { wort: 'Banane', silben: 'Ba - na - ne', anzahl: 3 },
       { wort: 'Ball', silben: 'Ball', anzahl: 1 },
       { ico: '🐘', wort: 'Elefant', silben: 'E - le - fant', anzahl: 3 }
-    ];
-    const cur = pick(items);
+    ].filter(x => SETUP.silbenAnzahl.includes(x.anzahl));
+    const cur = pick(items.length ? items : [{ wort: 'Mama', silben: 'Ma - ma', anzahl: 2 }]);
     panel.innerHTML = `
       <p>Schwinge die Silben von <strong>${cur.wort}</strong>: Wie viele Silben hörst du?</p>
       <div class="flink-stage">${cur.ico || '👏'} ${cur.wort}</div>
@@ -1676,7 +1780,8 @@
 
   function renderSilbenautomat(panel, sbMode) {
     const silben = ['ma', 'la', 'ro', 'so', 'ti', 'be', 'lu', 'na'];
-    let teile = [pick(silben), pick(silben), pick(silben)];
+    const nWalzen = SETUP.sbAnzahl || 3;
+    let teile = Array.from({ length: nWalzen }, () => pick(silben));
     let gedreht = 0;
 
     const draw = () => {
@@ -1722,7 +1827,7 @@
         mach.classList.add('spin');
         panel.querySelectorAll('.sb-reel').forEach(r => r.classList.add('spin'));
         setTimeout(() => {
-          teile = [pick(silben), pick(silben), pick(silben)];
+          teile = Array.from({ length: nWalzen }, () => pick(silben));
           gedreht++;
           lever.classList.remove('pull');
           mach.classList.remove('spin');
@@ -1751,7 +1856,7 @@
       { w: ['Mia', 'isst', 'einen', 'roten', 'Apfel.'], q: 'Was ist rot?', a: 'Der Apfel', opts: ['Der Apfel', 'Der Ball'] }
     ];
     panel.innerHTML = `
-      <label>Tempo (🐢 1 bis 🐇 10): <input type="range" id="fl-spd" min="1" max="10" value="4" /></label>
+      <label>Tempo (🐢 1 bis 🐇 10): <input type="range" id="fl-spd" min="1" max="10" value="${SETUP.flinkSpeed || 4}" /></label>
       <div class="flink-stage" id="fl-box">Bereit?</div>
       <div id="fl-q"></div>
       <button class="btn-act" id="fl-go">Start</button>
@@ -1799,8 +1904,8 @@
       { w: 'Garten', art: 'Nomen' },
       { w: 'malen', art: 'Verb' },
       { w: 'freundlich', art: 'Adjektiv' }
-    ];
-    const cur = pick(items);
+    ].filter(x => SETUP.wortarten.includes(x.art));
+    const cur = pick(items.length ? items : [{ w: 'Schule', art: 'Nomen' }]);
     panel.innerHTML = `
       <p>Welche Wortart ist das Wort?</p>
       <div class="flink-stage">${cur.w}</div>
@@ -1825,8 +1930,8 @@
       { s: 'Wie spät ist es?', art: 'Fragesatz', zeichen: '?' },
       { s: 'Deck bitte den Tisch.', art: 'Aufforderungssatz', zeichen: '.' },
       { s: 'Heute regnet es.', art: 'Aussagesatz', zeichen: '.' }
-    ];
-    const cur = pick(items);
+    ].filter(x => SETUP.satzarten.includes(x.art));
+    const cur = pick(items.length ? items : [{ s: 'Heute regnet es.', art: 'Aussagesatz', zeichen: '.' }]);
     panel.innerHTML = `
       <p>Um welche Satzart handelt es sich?</p>
       <div class="flink-stage">${cur.s}</div>
@@ -1851,8 +1956,8 @@
       { s: 'Er lief gestern schnell nach Hause.', zf: 'Vergangenheit' },
       { s: 'Wir lernen heute zusammen.', zf: 'Gegenwart' },
       { s: 'Morgen fahren wir ins Schwimmbad.', zf: 'Zukunft' }
-    ];
-    const cur = pick(items);
+    ].filter(x => SETUP.zeitformen.includes(x.zf));
+    const cur = pick(items.length ? items : [{ s: 'Wir lernen heute zusammen.', zf: 'Gegenwart' }]);
     panel.innerHTML = `
       <p>Welche Zeitform steht in diesem Satz?</p>
       <div class="flink-stage" style="font-size:1.45rem">${cur.s}</div>
