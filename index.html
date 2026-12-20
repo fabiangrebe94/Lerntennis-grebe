@@ -8018,6 +8018,16 @@ function stopConfetti(){
     knopf.hidden = !z;
     vb.hidden = !vbGeht;
     ecke.hidden = fensterOffen() || (knopf.hidden && vb.hidden);
+    if (!ecke.hidden) {
+      ecke.removeAttribute('hidden');
+      ecke.style.display = 'flex';
+    } else {
+      ecke.style.display = 'none';
+    }
+    if (!knopf.hidden) {
+      knopf.removeAttribute('hidden');
+      knopf.style.display = 'flex';
+    }
     vbZeigen();
     platzieren(imMenue);
     document.body.classList.toggle('kt-start', aufStart);
