@@ -8003,26 +8003,23 @@ function stopConfetti(){
   }
 
   let geplant = false;
-  function aktualisieren(){
+function aktualisieren(){
     geplant = false;
     const md = document.getElementById('modal');
     const imMenue = sichtbar(md) && !sichtbarerBildschirm() && !sichtbar(document.getElementById('game'));
     const aufStart = imMenue && offeneSeite() === 'mn-pageK';
 
     const z = ziel();
+    const verstecken = fensterOffen() || (!z && !vbGeht);
+
     knopf.hidden = !z;
     vb.hidden = !vbGeht;
-    ecke.hidden = fensterOffen() || (knopf.hidden && vb.hidden);
-    if (!ecke.hidden) {
-      ecke.removeAttribute('hidden');
-      ecke.style.display = 'flex';
-    } else {
-      ecke.style.display = 'none';
-    }
-    if (!knopf.hidden) {
-      knopf.removeAttribute('hidden');
-      knopf.style.display = 'flex';
-    }
+    ecke.hidden = verstecken;
+
+    ecke.style.display = verstecken ? 'none' : 'flex';
+    knopf.style.display = z ? 'flex' : 'none';
+    vb.style.display = vbGeht ? 'flex' : 'none';
+
     vbZeigen();
     platzieren(imMenue);
     document.body.classList.toggle('kt-start', aufStart);
