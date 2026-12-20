@@ -7968,15 +7968,10 @@ function stopConfetti(){
     const md = document.getElementById('modal');
     if(sichtbar(md)){
       const id = offeneSeite();
-      if(!id || id === 'mn-pageK') return null; // Startseite: kein Zurück-Knopf
-      if(id === 'mn-page2'){
-        const b2 = document.getElementById('mn-back-btn');
-        return b2 ? () => b2.click() : () => showMenuPage('mn-pageK');
-      }
-      const b = document.querySelector('#' + id + ' [data-back], #' + id + ' .back-btn');
+      if(id === 'mn-pageK') return null; // nur auf der Startseite ausblenden
+      const b = id ? document.querySelector('#' + id + ' [data-back], #' + id + ' .back-btn') : null;
       return b ? () => b.click() : () => showMenuPage('mn-pageK');
     }
-
     const scr = sichtbarerBildschirm();
     if(scr){
       const h = scr.querySelector('.scr-top [id$="-home"]');
