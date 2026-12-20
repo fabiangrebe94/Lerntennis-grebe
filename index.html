@@ -422,6 +422,60 @@
     .gs-credit { margin: 16px 0 0; font-size: 0.72rem; color: var(--text-muted); text-align: center; line-height: 1.35; }
     .gs-credit.app-copy { font-weight: 700; font-size: 0.85rem; }
     .gs-credit.app-version { margin-top: 6px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em; }
+
+    /* ══ ERGÄNZUNGEN KOLLEGE (Konfetti, Ecke, Rezepte, Riesenrad, Suchsel, AF) ══ */
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; display: none; }
+    #kt-ecke { position: fixed; top: 10px; left: 10px; z-index: 900; display: flex; gap: 8px; }
+    #kt-ecke.im-kasten { position: static; margin-bottom: 10px; }
+    #kt-zurueck, #kt-vollbild {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+      border: 2px solid #fff; background: linear-gradient(180deg, #ff7043, #e64a19); color: #fff;
+      font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.16);
+    }
+    #kt-vollbild { background: #283593; padding: 8px; }
+    #kt-zurueck svg, #kt-vollbild svg { width: 20px; height: 20px; }
+    body:not(.kt-vollbild) #kt-vollbild .zu, body.kt-vollbild #kt-vollbild .auf { display: none; }
+
+    .scr { position: fixed; inset: 0; background: linear-gradient(180deg, var(--bg-top), var(--bg-bot)); z-index: 500; overflow-y: auto; padding: 14px; }
+    .scr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 980px; margin: 0 auto 12px; }
+    .scr-title { margin: 0; font-size: 1.5rem; color: var(--green-dark); }
+    .rz-main, .af-main, .ss-main { max-width: 980px; margin: 0 auto; background: var(--card); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-card); }
+
+    .rz-liste { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .rz-schritt, .af-k { background: #fff; border: 2px solid var(--sand-border); border-radius: 14px; padding: 12px 14px; font-weight: 700; cursor: grab; display: flex; align-items: center; gap: 10px; }
+    .rz-schritt.falsch, .af-k.falsch { border-color: #e53935; background: #ffebee; }
+    .rz-schritt.ok, .af-k.ok { border-color: #2e7d32; background: #e8f5e9; }
+    .rz-chips, .af-bank, .af-stapel { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .rz-chip, .af-chip { background: #e3f2fd; border: 2px solid #1565c0; border-radius: 12px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+    .rz-slot, .af-gap { min-width: 90px; display: inline-flex; justify-content: center; border: 2px dashed #1565c0; border-radius: 10px; padding: 4px 10px; background: #f5f9ff; cursor: pointer; }
+    .rz-slot.voll, .af-gap.ok { border-style: solid; border-color: #2e7d32; background: #e8f5e9; }
+    .af-vb { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .af-linien { position: absolute; inset: 0; pointer-events: none; }
+    .af-linie { fill: none; stroke: #2e7d32; stroke-width: 4; }
+    .af-linie.zieh { stroke: #1565c0; stroke-dasharray: 6 4; }
+    .af-boxen { display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); gap: 12px; margin-top: 12px; }
+    .af-box { background: #fff; border: 3px solid var(--sand-border); border-radius: 16px; padding: 12px; min-height: 120px; }
+    .af-ueber { outline: 3px solid #1565c0; }
+    .af-geist, .rz-geist { position: fixed; pointer-events: none; z-index: 950; opacity: .9; }
+
+    .rr-radbox { position: relative; height: min(62vh, 500px); display: grid; place-items: center; }
+    .rr-rad { position: relative; }
+    .rr-gondel { position: absolute; transform: translate(-50%, -10%); width: var(--gb, 44px); display: flex; flex-direction: column; align-items: center; }
+    .rr-haken { width: 2px; height: 10px; background: #5d4037; }
+    .rr-kabine { width: 100%; aspect-ratio: 1.1; border-radius: 10px; background: var(--gf); color: #fff; font-weight: 800; display: grid; place-items: center; border: 2px solid #fff; }
+    .rr-gondel.treffer .rr-kabine { outline: 4px solid #2e7d32; }
+    .rr-gondel.daneben .rr-kabine { outline: 4px solid #c62828; }
+
+    .ss-gitter { position: relative; display: grid; grid-template-columns: repeat(var(--n, 11), 1fr); gap: 2px; background: #fff; border: 3px solid var(--sand-border); border-radius: 12px; max-width: 560px; margin: 12px auto; user-select: none; touch-action: none; }
+    .ss-z { aspect-ratio: 1; display: grid; place-items: center; font-weight: 800; }
+    .ss-linien { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .ss-l { stroke-width: .72; stroke-linecap: round; opacity: .38; }
+    .ss-sel { stroke: #1565c0; }
+    .ss-sel-p { fill: #1565c0; opacity: .35; }
+    .ss-tipp-k { fill: #ff9800; opacity: .45; }
+    .ss-liste { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; justify-content: center; }
+    .ss-w { background: #fff; border: 2px solid var(--f, #999); border-radius: 999px; padding: 4px 12px; font-weight: 700; }
+    .ss-w.ok { text-decoration: line-through; opacity: .55; }
   </style>
 </head>
 <body>
@@ -447,11 +501,11 @@
 
       <p class="gs-credit app-copy">Lerninseln © 2026 F. Grebe · Alle Rechte vorbehalten</p>
       <p class="gs-credit" style="margin-top:4px">Schrift: Grundschrift (Beta) © 2011 Grundschule am Kohlberg Meinerzhagen</p>
-      <p class="gs-credit app-version" id="app-version">Version 2026-12-19.4</p>
+      <p class="gs-credit app-version" id="app-version">Version 2026-12-20.1</p>
     </div>
   </div>
 
-  <!-- FACHWAHL (nur Deutsch und Mathe) -->
+  <!-- FACHWAHL (Deutsch und Mathe) -->
   <div class="menu-page" id="mn-pageF">
     <div class="main-card">
       <div class="kl-bar">
@@ -529,7 +583,7 @@
     </div>
   </div>
 
-  <!-- ÜBUNGSMODUS: Direkt-Auswahl (ohne Rezepte) -->
+  <!-- ÜBUNGSMODUS: Direkt-Auswahl -->
   <div class="menu-page" id="mn-pageP">
     <div class="main-card">
       <button class="back-btn" data-back="mn-pageT">← Zurück</button>
@@ -603,7 +657,6 @@
         <h2 id="mn-mode-title">Wortarten</h2>
       </div>
 
-      <!-- Themenspezifische Detail-Einstellungen (für alle Themen verfügbar) -->
       <div id="mn-detail-wrap" class="setup-box"></div>
 
       <div id="mn-spd-wrap" class="setup-box">
@@ -708,6 +761,76 @@
 
 </div>
 
+<!-- ══ KONFETTI ══ -->
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<!-- ══ SCREEN: REZEPTE SCHREIBEN ══ -->
+<section class="scr" id="rz-screen" hidden>
+  <div class="scr-top">
+    <button class="btn-back" id="rz-home">← Zurück</button>
+    <h2 class="scr-title" id="rz-title">Rezepte schreiben</h2>
+    <button class="btn-act sec" id="rz-set-btn">⚙️ Einstellungen</button>
+  </div>
+  <div class="rz-main" id="rz-main"></div>
+</section>
+
+<!-- ══ SCREEN: RIESENRAD ══ -->
+<section class="scr" id="rr-screen" hidden>
+  <div class="scr-top">
+    <button class="btn-back" id="rr-home">← Zurück</button>
+    <h2 class="scr-title" id="rr-title">Riesenrad</h2>
+    <label>Tempo <input type="range" id="rr-tempo" min="1" max="10" value="3"> <span id="rr-tempo-v">3</span></label>
+  </div>
+  <div class="rz-main" id="rr-main">
+    <div style="display:grid;grid-template-columns:1fr minmax(240px,1.4fr) 1fr;gap:12px;align-items:center">
+      <div id="rr-sp0" class="setup-box" style="text-align:center">
+        <div class="rr-nm" style="font-weight:800">Spieler 1</div>
+        <div class="rr-pt" style="font-size:2rem;font-weight:800">0</div>
+        <div class="rr-frage" style="margin:8px 0;font-weight:700"></div>
+        <button class="btn-act rr-jetzt" data-p="0">Jetzt! <small>(A)</small></button>
+        <div class="rr-meldung"></div>
+      </div>
+      <div class="rr-radbox" id="rr-radbox"><div class="rr-rad" id="rr-rad"></div></div>
+      <div id="rr-sp1" class="setup-box" style="text-align:center">
+        <div class="rr-nm" style="font-weight:800">Spieler 2</div>
+        <div class="rr-pt" style="font-size:2rem;font-weight:800">0</div>
+        <div class="rr-frage" style="margin:8px 0;font-weight:700"></div>
+        <button class="btn-act rr-jetzt" data-p="1">Jetzt! <small>(L)</small></button>
+        <div class="rr-meldung"></div>
+      </div>
+    </div>
+    <div id="rr-ende" style="text-align:center;margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- ══ SCREEN: SUCHSEL ══ -->
+<section class="scr" id="ss-screen" hidden>
+  <div class="scr-top">
+    <button class="btn-back" id="ss-home">← Zurück</button>
+    <h2 class="scr-title" id="ss-title">Suchsel</h2>
+    <div>
+      <button class="btn-act sec" id="ss-tipp">💡 Tipp</button>
+      <button class="btn-act" id="ss-neu">Neu</button>
+    </div>
+  </div>
+  <div class="ss-main">
+    <div id="ss-stand" style="text-align:center;font-weight:700"></div>
+    <div class="ss-gitter" id="ss-gitter"></div>
+    <p class="fb" id="ss-fb" style="text-align:center;font-weight:700"></p>
+    <ul class="ss-liste" id="ss-liste"></ul>
+  </div>
+</section>
+
+<!-- ══ SCREEN: AUFGABEN-FORMATE ══ -->
+<section class="scr" id="af-screen" hidden>
+  <div class="scr-top">
+    <button class="btn-back" id="af-home">← Zurück</button>
+    <h2 class="scr-title" id="af-title">Aufgaben</h2>
+    <span></span>
+  </div>
+  <div class="af-main" id="af-main"></div>
+</section>
+
 <script>
   'use strict';
 
@@ -775,6 +898,9 @@
     // Mathe Klasse 3 & 4
     { f: 'mathe', pr: 'mathe', ico: '🔢', lbl: 'Zahlen & Rechnen', sub: 'Aufgaben im Zahlenraum', color: '#66bb6a', klassen: [3, 4], type: 'mathe' },
 
+    // Mathe alle Klassen (Kollegen-Modul)
+    { f: 'mathe', pr: 'rr-mathe', ico: '🎡', lbl: 'Riesenrad (Mathe)', sub: 'Richtig stoppen beim Pfeil', color: '#ab47bc', klassen: [1, 2, 3, 4], type: 'rr-mathe' },
+
     // Deutsch Klasse 1
     { f: 'deutsch', pr: 'leuchter', ico: '💡', lbl: 'Leuchter finden', sub: 'Selbstlaute (Leuchter) entdecken', color: '#ffca28', klassen: [1], type: 'leuchter' },
     { f: 'deutsch', pr: 'anlaute', ico: '🔤', lbl: 'Anlaute', sub: 'Anfangslaute hören', color: '#42a5f5', klassen: [1, 2], type: 'anlaute' },
@@ -786,7 +912,12 @@
     { f: 'deutsch', pr: 'flink-satz', ico: '⚡', lbl: 'Flink: Sätze & Fragen', sub: 'Satzlänge wählen & Fragen lösen', color: '#26a69a', klassen: [2, 3, 4], type: 'flink-satz' },
     { f: 'deutsch', pr: 'wortarten', ico: '🏷️', lbl: 'Wortarten', sub: 'Nomen, Verben, Adjektive', color: '#ffa726', klassen: [2, 3, 4], type: 'wortarten' },
     { f: 'deutsch', pr: 'satzarten', ico: '✏️', lbl: 'Satzarten', sub: 'Satzzeichen & Satzarten', color: '#ab47bc', klassen: [2, 3, 4], type: 'satzarten' },
-    { f: 'deutsch', pr: 'zeitformen', ico: '⏳', lbl: 'Zeitformen', sub: 'Vergangenheit & Gegenwart', color: '#5c6bc0', klassen: [3, 4], type: 'zeitformen' }
+    { f: 'deutsch', pr: 'zeitformen', ico: '⏳', lbl: 'Zeitformen', sub: 'Vergangenheit & Gegenwart', color: '#5c6bc0', klassen: [3, 4], type: 'zeitformen' },
+
+    // Deutsch (Kollegen-Module)
+    { f: 'deutsch', pr: 'rezepte', ico: '🍳', lbl: 'Rezepte schreiben', sub: 'Verben, Reihenfolge & Bauplan', color: '#ff7043', klassen: [3, 4], type: 'rezepte' },
+    { f: 'deutsch', pr: 'rr-deutsch', ico: '🎡', lbl: 'Riesenrad (Deutsch)', sub: 'Anlaute & Verben im Rad', color: '#5c6bc0', klassen: [1, 2, 3, 4], type: 'rr-deutsch' },
+    { f: 'deutsch', pr: 'suchsel', ico: '🔎', lbl: 'Suchsel', sub: 'Wörter im Buchstabengitter finden', color: '#00897b', klassen: [3, 4], type: 'suchsel' }
   ];
 
   const rnd = n => Math.floor(Math.random() * n);
@@ -799,6 +930,27 @@
     }
     return copy;
   };
+
+  // ══ KOMPATIBILITÄTS-BRÜCKE ZWISCHEN DEINEM CODE & DEM KOLLEGEN ══
+  const confettiCanvas = document.getElementById('confetti-canvas');
+  const confCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+  let confettiRaf = null;
+
+  window.st = { mode: 'mathe', names: ['Spieler 1', 'Spieler 2'], targetPts: 5, flow: 'practice' };
+  window.PR = { n: 8 };
+  window.ANS_COLORS = ['#1e88e5', '#e53935', '#43a047', '#fb8c00', '#8e24aa', '#00897b'];
+  window.STAR_MSG = ['Weiter üben – du schaffst das!', 'Gut gemacht!', 'Klasse gemacht!', 'Perfekt – alle Sterne!'];
+  window.uhrEsc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+  window.uhrShuffle = shuffle;
+  window.geoShuffle = shuffle;
+  window.hzRand = rnd;
+  window.sbBeep = () => {};
+  window.sbJingle = () => {};
+  window.starCount = (r, n) => r === n ? 3 : r >= n * 0.7 ? 2 : r >= n * 0.4 ? 1 : 0;
+  window.starsHTML = k => `<div style="font-size:2rem">${'⭐'.repeat(k)}${'☆'.repeat(3 - k)}</div>`;
+  window.progHTML = (i, n, res) => `<div style="display:flex;gap:6px;justify-content:center;margin-bottom:10px">${Array.from({ length: n }, (_, k) => `<span style="width:14px;height:14px;border-radius:50%;display:inline-block;background:${k < res.length ? (res[k] ? '#2e7d32' : '#e53935') : k === i ? '#1565c0' : '#cfd8dc'}"></span>`).join('')}</div>`;
+  window.modal = { style: { display: 'flex' } };
+  window.showMenuPage = id => goView(id);
 
   function goView(id) {
     clearInterval(flinkTimer);
@@ -901,7 +1053,6 @@
     goView('scr-ueben');
   }
 
-  // Direkt-Zugriff auf Einstellungen aus dem Übungsmodus heraus
   document.getElementById('btn-ueben-setup').addEventListener('click', () => {
     if (!THEMA) return;
     setupReturnTo = 'ueben';
@@ -914,7 +1065,6 @@
     goView('mn-page2');
   });
 
-  // Detaillierte Einstellungen in mn-page2 für ALLE Themen
   function renderDetailSetup(t) {
     const box = document.getElementById('mn-detail-wrap');
     box.innerHTML = '';
@@ -1081,7 +1231,6 @@
       ], SETUP.flinkSpeed, v => { SETUP.flinkSpeed = v; });
     }
 
-    // Allgemeine Hilfe-Option für jedes Thema
     addSingleGroup('Lernhilfen anzeigen', [
       { val: true, lbl: '✅ Mit Hilfen' },
       { val: false, lbl: '❌ Ohne Hilfen' }
@@ -1102,6 +1251,10 @@
     uBtn.style.setProperty('--tc', t.color);
     uBtn.innerHTML = `<span class="choice-ico">${t.ico}</span><span class="choice-lbl">${t.lbl} üben</span><span class="choice-sub">${t.sub}</span>`;
     uBtn.addEventListener('click', () => {
+      if (t.type === 'rezepte' && typeof rzOpen === 'function') return rzOpen('verben');
+      if (t.type === 'rr-mathe' && typeof rrStart === 'function') { st.mode = 'rr-mathe'; return rrStart(true); }
+      if (t.type === 'rr-deutsch' && typeof rrStart === 'function') { st.mode = 'rr-deutsch'; return rrStart(true); }
+      if (t.type === 'suchsel' && typeof ssStart === 'function') return ssStart();
       if (t.type === 'verliebt') return goView('mn-pageV');
       if (t.type === 'sbauto') return goView('mn-pageS');
       if (t.type === 'uhr') return goView('mn-pageU');
@@ -1204,6 +1357,7 @@
     battle.score = [0, 0];
     battle.turn = 0;
     battle.paused = false;
+    stopConfetti();
     nextBattleRound();
   }
 
@@ -1340,6 +1494,7 @@
         const winner = playerIdx === 0 ? battle.p1Name : battle.p2Name;
         document.getElementById('court-turn').textContent = `🏆 ${winner} hat gewonnen!`;
         renderBattleCourt();
+        startConfetti();
         return;
       }
     }
@@ -1976,6 +2131,162 @@
     });
     document.getElementById('zf-nxt').onclick = () => renderZeitformen(panel);
   }
+
+  // ══ HIER DIE 3 GROSSEN MODULE DEINES KOLLEGEN EINFÜGEN: ══
+  // 1. Rezepte schreiben (const RZ_VERBEN = [...] bis rzSetOv.addEventListener(...))
+  // 2. Riesenrad (const RR_N = 10; ... bis rrMenuOpts)
+  // 3. Suchsel (const SS_LISTEN = {...} bis ssTipp())
+
+  // ══ KONFETTI ══
+  const CONFETTI_COLORS = ['#f5e042','#e74c3c','#3498db','#2ecc71','#e91e63','#ff9800','#9c27b0','#00bcd4'];
+  let confettiParts = [];
+  function startConfetti() {
+    if (!confettiCanvas || !confCtx) return;
+    confettiCanvas.style.display = 'block';
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+    confettiParts = [];
+    for (let i = 0; i < 160; i++) {
+      confettiParts.push({
+        x: Math.random() * confettiCanvas.width,
+        y: -20 - Math.random() * confettiCanvas.height * 0.5,
+        w: 8 + Math.random() * 10, h: 5 + Math.random() * 7,
+        color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+        vx: (Math.random() - 0.5) * 4, vy: 2 + Math.random() * 5,
+        rot: Math.random() * 360, rotV: (Math.random() - 0.5) * 8,
+        opacity: 1, shape: Math.random() < 0.4 ? 'circle' : 'rect'
+      });
+    }
+    if (confettiRaf) cancelAnimationFrame(confettiRaf);
+    confettiLoop();
+  }
+  function confettiLoop() {
+    if (!confettiCanvas || !confCtx) return;
+    confCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    let alive = false;
+    confettiParts.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.rotV; p.vy += 0.06;
+      if (p.y > confettiCanvas.height + 20) p.opacity = 0;
+      else alive = true;
+      if (p.opacity <= 0) return;
+      confCtx.save();
+      confCtx.globalAlpha = p.opacity;
+      confCtx.translate(p.x, p.y); confCtx.rotate(p.rot * Math.PI / 180);
+      confCtx.fillStyle = p.color;
+      if (p.shape === 'circle') { confCtx.beginPath(); confCtx.arc(0, 0, p.w / 2, 0, Math.PI * 2); confCtx.fill(); }
+      else { confCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+      confCtx.restore();
+    });
+    if (alive) confettiRaf = requestAnimationFrame(confettiLoop);
+    else confettiCanvas.style.display = 'none';
+  }
+  function stopConfetti() {
+    if (confettiRaf) { cancelAnimationFrame(confettiRaf); confettiRaf = null; }
+    if (confettiCanvas) confettiCanvas.style.display = 'none';
+    if (confCtx && confettiCanvas) confCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  }
+</script>
+
+<!-- ══ ZURÜCK-KNOPF & SCHRIFTANPASSUNG (Kollege) ══ -->
+<div id="kt-ecke" hidden>
+  <button id="kt-zurueck" type="button" aria-label="Zurück" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Zurück</span>
+  </button>
+  <button id="kt-vollbild" type="button" aria-label="Vollbild" title="Vollbild" hidden>
+    <svg class="auf" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="zu" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+<script>
+(function(){
+  'use strict';
+  var SEL='button,.scr-title,.tile-lbl,.tile-sub,.geo-card-n,.gpop-n,.ss-w,.lvl-s,.hz-lname,.rr-nm,.geo-opt,.fach-t,.af-k,.af-gap,.af-chip';
+  var geplant=false;
+  var RG=document.createRange();
+  function zuBreit(el){
+    var r=el.getBoundingClientRect(), li=r.left+el.clientLeft-0.5, re=r.left+el.clientLeft+el.clientWidth+0.5;
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), t;
+    while((t=w.nextNode())){ if(!t.data.trim()) continue; RG.selectNodeContents(t); var q=RG.getClientRects();
+      for(var i=0;i<q.length;i++){ if(q[i].width&&(q[i].left<li||q[i].right>re)) return true; } }
+    return false;
+  }
+  function eigenerText(el){ for(var c=el.firstChild;c;c=c.nextSibling) if(c.nodeType===3&&c.data.trim()) return true; return false; }
+  function passen(el){
+    if(!el.offsetParent&&getComputedStyle(el).position!=='fixed') return;
+    if(el.dataset.ktFs){ el.style.fontSize=''; delete el.dataset.ktFs; }
+    if(!eigenerText(el)||!zuBreit(el)) return;
+    var fs0=parseFloat(getComputedStyle(el).fontSize), fs=fs0, n=0;
+    while(zuBreit(el)&&fs>fs0*.45&&n<25){ fs*=.94; el.style.fontSize=fs.toFixed(2)+'px'; n++; }
+    el.dataset.ktFs='1';
+  }
+  function alle(){ geplant=false; var l=document.querySelectorAll(SEL); for(var i=0;i<l.length;i++){ try{passen(l[i]);}catch(e){} } }
+  function planen(){ if(!geplant){ geplant=true; setTimeout(function(){ requestAnimationFrame(alle); },60); } }
+  window.ktWortePassen=alle;
+  new MutationObserver(planen).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','class']});
+  window.addEventListener('resize',planen);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(planen);
+  planen();
+})();
+
+(function(){
+  'use strict';
+  var knopf=document.getElementById('kt-zurueck');
+  var ecke=document.getElementById('kt-ecke');
+  var vb=document.getElementById('kt-vollbild');
+  var de=document.documentElement;
+  var vbGeht=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+  function imVollbild(){ return !!(document.fullscreenElement||document.webkitFullscreenElement); }
+  function vbZeigen(){
+    var an=imVollbild();
+    document.body.classList.toggle('kt-vollbild',an);
+    vb.setAttribute('aria-label',an?'Vollbild beenden':'Vollbild');
+    vb.title=an?'Vollbild beenden':'Vollbild';
+  }
+  vb.addEventListener('click',function(){
+    try{
+      var p;
+      if(imVollbild()) p=(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+      else p=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);
+      if(p&&p.catch) p.catch(function(){});
+    }catch(e){}
+  });
+  document.addEventListener('fullscreenchange',vbZeigen);
+  document.addEventListener('webkitfullscreenchange',vbZeigen);
+  function sichtbar(el){
+    if(!el||el.hidden) return false;
+    var cs=getComputedStyle(el);
+    return cs.display!=='none'&&cs.visibility!=='hidden';
+  }
+  function sichtbarerBildschirm(){
+    var s=document.querySelectorAll('.scr');
+    for(var i=0;i<s.length;i++) if(sichtbar(s[i])) return s[i];
+    return null;
+  }
+  function ziel(){
+    var scr=sichtbarerBildschirm();
+    if(scr){
+      var h=scr.querySelector('.scr-top [id$="-home"]');
+      return h?function(){ h.click(); }:null;
+    }
+    return null;
+  }
+  function aktualisieren(){
+    var z=ziel();
+    knopf.hidden=!z;
+    vb.hidden=!vbGeht;
+    ecke.hidden=(knopf.hidden&&vb.hidden)||!sichtbarerBildschirm();
+    vbZeigen();
+  }
+  knopf.addEventListener('click',function(){
+    var z=ziel();
+    if(z) z();
+    setTimeout(aktualisieren,0);
+  });
+  document.addEventListener('click',function(){ setTimeout(aktualisieren,0); },true);
+  setInterval(aktualisieren,400);
+  aktualisieren();
+})();
 </script>
 </body>
 </html>
