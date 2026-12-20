@@ -7953,15 +7953,12 @@ function stopConfetti(){
     if(sp && sp.classList.contains('open')) return true;
     const pa = document.getElementById('pause-overlay');
     if(pa && pa.classList.contains('visible')) return true;
-    const gp = document.getElementById('geo-pop');
-    if(gp && !gp.hidden && sichtbar(document.getElementById('geo-screen'))) return true;
     return false;
   }
 
   // Ermittelt die passende Rücksprung-Aktion für die aktuelle Ansicht
   function ziel(){
     if(fensterOffen()) return null;
-
     const ws = document.getElementById('win-screen');
     if(sichtbar(ws) && typeof goToMenu === 'function') return () => goToMenu();
 
