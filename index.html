@@ -7894,7 +7894,17 @@ function stopConfetti(){
   confCtx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
 }
 </script>
-
+<!-- ══ ZURÜCK-KNOPF (kindgerecht) ══ -->
+<div id="kt-ecke" hidden>
+  <button id="kt-zurueck" type="button" aria-label="Zurück" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Zurück</span>
+  </button>
+  <button id="kt-vollbild" type="button" aria-label="Vollbild" title="Vollbild" hidden>
+    <svg class="auf" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="zu" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
 <script>
 // Ein zentraler Zurück- und Vollbild-Knopf für alle Seiten, Spiele und Übungen.
 (function(){
