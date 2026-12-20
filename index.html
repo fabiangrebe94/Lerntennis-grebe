@@ -7895,236 +7895,155 @@ function stopConfetti(){
 }
 </script>
 
-<!-- ══ ZURÜCK-KNOPF (kindgerecht, 30.11.2026) ══ -->
-<div id="kt-ecke" hidden>
 <script>
-// Wörter nie trennen: Passt ein Wort nicht in seinen Knopf/seine Kachel, wird die Schrift Schritt für Schritt kleiner
-// (höchstens bis 45 %). Läuft nach jeder Änderung der Seite und bei neuer Fenstergröße.
+// Ein zentraler Zurück- und Vollbild-Knopf für alle Seiten, Spiele und Übungen.
 (function(){
   'use strict';
-  var SEL='button,.scr-title,.tile-lbl,.tile-sub,.geo-card-n,.gpop-n,.ss-w,.lvl-s,.hz-lname,.rr-nm,.geo-opt,.fach-t,.af-k,.af-gap,.af-chip';
-  var geplant=false;
-  // Gemessen wird nur der TEXT: ragt ein Wort über den Innenrand hinaus? (scrollWidth zählte auch Punkte/Symbole am Rand
-  // mit, z. B. den Verbindungspunkt beim Verbinden – dann wurde die Schrift grundlos winzig, Kim 15.12.2026)
-  var RG=document.createRange();
-  function zuBreit(el){
-    var r=el.getBoundingClientRect(), li=r.left+el.clientLeft-0.5, re=r.left+el.clientLeft+el.clientWidth+0.5;
-    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), t;
-    while((t=w.nextNode())){ if(!t.data.trim()) continue; RG.selectNodeContents(t); var q=RG.getClientRects();
-      for(var i=0;i<q.length;i++){ if(q[i].width&&(q[i].left<li||q[i].right>re)) return true; } }
-    return false;
+  const knopf = document.getElementById('kt-zurueck');
+  const ecke  = document.getElementById('kt-ecke');
+  const vb    = document.getElementById('kt-vollbild');
+  const de    = document.documentElement;
+
+  // Vollbild: nur anbieten, wenn der Browser es unterstützt
+  const vbGeht = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  function imVollbild(){
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
   }
-  // Nur Elemente mit eigenem Text verkleinern (eine Kachel mit Symbol + Beschriftung bleibt, ihre Beschriftung wird kleiner)
-  function eigenerText(el){ for(var c=el.firstChild;c;c=c.nextSibling) if(c.nodeType===3&&c.data.trim()) return true; return false; }
-  function passen(el){
-    if(!el.offsetParent&&getComputedStyle(el).position!=='fixed') return;
-    if(el.dataset.ktFs){ el.style.fontSize=''; delete el.dataset.ktFs; }
-    if(!eigenerText(el)||!zuBreit(el)) return;
-    var fs0=parseFloat(getComputedStyle(el).fontSize), fs=fs0, n=0;
-    while(zuBreit(el)&&fs>fs0*.45&&n<25){ fs*=.94; el.style.fontSize=fs.toFixed(2)+'px'; n++; }
-    el.dataset.ktFs='1';
-  }
-  function alle(){ geplant=false; var l=document.querySelectorAll(SEL); for(var i=0;i<l.length;i++){ try{passen(l[i]);}catch(e){} } }
-  function planen(){ if(!geplant){ geplant=true; setTimeout(function(){ requestAnimationFrame(alle); },60); } }
-  window.ktWortePassen=alle;
-  new MutationObserver(planen).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','class']});
-  window.addEventListener('resize',planen);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(planen);
-  planen();
-})();
-</script>
-<button id="kt-zurueck" type="button" aria-label="Zurück" hidden>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <span>Zurück</span>
-</button>
-<button id="kt-vollbild" type="button" aria-label="Vollbild" title="Vollbild" hidden>
-  <svg class="auf" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <svg class="zu" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
-</div>
-<script>
-// Ein Knopf für alle Seiten. Er löst immer die schon vorhandene Rücksprung-Funktion der jeweiligen Seite aus.
-(function(){
-  'use strict';
-  var knopf=document.getElementById('kt-zurueck');
-  var ecke=document.getElementById('kt-ecke');
-  var vb=document.getElementById('kt-vollbild');
-  var de=document.documentElement;
-  // Vollbild: nur anbieten, wenn der Browser es kann (iPad, PC, Tafel – nicht iPhone)
-  var vbGeht=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
-  function imVollbild(){ return !!(document.fullscreenElement||document.webkitFullscreenElement); }
   function vbZeigen(){
-    var an=imVollbild();
-    document.body.classList.toggle('kt-vollbild',an);
-    vb.setAttribute('aria-label',an?'Vollbild beenden':'Vollbild');
-    vb.title=an?'Vollbild beenden':'Vollbild';
+    const an = imVollbild();
+    document.body.classList.toggle('kt-vollbild', an);
+    vb.setAttribute('aria-label', an ? 'Vollbild beenden' : 'Vollbild');
+    vb.title = an ? 'Vollbild beenden' : 'Vollbild';
   }
-  vb.addEventListener('click',function(){
+  vb.addEventListener('click', function(){
     try{
-      var p;
-      if(imVollbild()) p=(document.exitFullscreen||document.webkitExitFullscreen).call(document);
-      else p=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);
-      if(p&&p.catch) p.catch(function(){});
-    }catch(e){}
+      const p = imVollbild()
+        ? (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+        : (de.requestFullscreen || de.webkitRequestFullscreen).call(de);
+      if(p && p.catch) p.catch(function(){});
+    }catch(_){}
   });
-  document.addEventListener('fullscreenchange',vbZeigen);
-  document.addEventListener('webkitfullscreenchange',vbZeigen);
+  document.addEventListener('fullscreenchange', vbZeigen);
+  document.addEventListener('webkitfullscreenchange', vbZeigen);
+
   function sichtbar(el){
-    if(!el||el.hidden) return false;
-    var cs=getComputedStyle(el);
-    return cs.display!=='none'&&cs.visibility!=='hidden';
+    if(!el || el.hidden) return false;
+    const cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden';
   }
   function offeneSeite(){
-    var p=document.querySelector('#modal .menu-page.active');
-    return p?p.id:null;
+    const p = document.querySelector('#modal .menu-page.active');
+    return p ? p.id : null;
   }
   function sichtbarerBildschirm(){
-    var s=document.querySelectorAll('.scr');
-    for(var i=0;i<s.length;i++) if(sichtbar(s[i])) return s[i];
+    const screens = document.querySelectorAll('.scr');
+    for(let i = 0; i < screens.length; i++){
+      if(sichtbar(screens[i])) return screens[i];
+    }
     return null;
   }
-  // Was passiert beim Antippen? Ist ein Fenster offen (Nachfrage, Einstellungen, Steckbrief),
-  // bleibt der Knopf weg – das Fenster hat sein eigenes großes Schließen-Kreuz.
+
+  // Bei offenen Overlays (Nachfrage, Einstellungen, Steckbrief) bleibt der Knopf ausgeblendet
   function fensterOffen(){
-    var co=document.getElementById('confirm-overlay');
-    if(co&&co.classList.contains('visible')) return true;
+    const co = document.getElementById('confirm-overlay');
+    if(co && co.classList.contains('visible')) return true;
     if(document.querySelector('.drawer.open')) return true;
-    var sp=document.getElementById('settings-panel');
-    if(sp&&sp.classList.contains('open')) return true;
-    var pa=document.getElementById('pause-overlay');
-    if(pa&&pa.classList.contains('visible')) return true;
-    var gp=document.getElementById('geo-pop');
-    if(gp&&!gp.hidden&&sichtbar(document.getElementById('geo-screen'))) return true;
+    const sp = document.getElementById('settings-panel');
+    if(sp && sp.classList.contains('open')) return true;
+    const pa = document.getElementById('pause-overlay');
+    if(pa && pa.classList.contains('visible')) return true;
+    const gp = document.getElementById('geo-pop');
+    if(gp && !gp.hidden && sichtbar(document.getElementById('geo-screen'))) return true;
     return false;
   }
+
+  // Ermittelt die passende Rücksprung-Aktion für die aktuelle Ansicht
   function ziel(){
     if(fensterOffen()) return null;
-    var ws=document.getElementById('win-screen');
-    if(sichtbar(ws)) return function(){ goToMenu(); };
-    var md=document.getElementById('modal');
+
+    const ws = document.getElementById('win-screen');
+    if(sichtbar(ws) && typeof goToMenu === 'function') return () => goToMenu();
+
+    const md = document.getElementById('modal');
     if(sichtbar(md)){
-      var id=offeneSeite();
-      if(!id||id==='mn-pageK') return null;
-      if(id==='mn-page2') return function(){ document.getElementById('mn-back-btn').click(); };
-      var b=document.querySelector('#'+id+' [data-back]');
-      return b?function(){ b.click(); }:null;
+      const id = offeneSeite();
+      if(!id || id === 'mn-pageK') return null; // Startseite: kein Zurück-Knopf
+      if(id === 'mn-page2'){
+        const b2 = document.getElementById('mn-back-btn');
+        return b2 ? () => b2.click() : () => showMenuPage('mn-pageK');
+      }
+      const b = document.querySelector('#' + id + ' [data-back], #' + id + ' .back-btn');
+      return b ? () => b.click() : () => showMenuPage('mn-pageK');
     }
-    var scr=sichtbarerBildschirm();
+
+    const scr = sichtbarerBildschirm();
     if(scr){
-      var h=scr.querySelector('.scr-top [id$="-home"]');
-      return h?function(){ h.click(); }:null;
+      const h = scr.querySelector('.scr-top [id$="-home"]');
+      return h ? () => h.click() : null;
     }
-    var g=document.getElementById('game');
-    if(sichtbar(g)) return function(){ askQuit(); };
+
+    const g = document.getElementById('game');
+    if(sichtbar(g)){
+      return typeof askQuit === 'function' ? () => askQuit() : (typeof goToMenu === 'function' ? () => goToMenu() : null);
+    }
     return null;
   }
-  // Im Menü sitzt der Knopf oben links IM Kasten, sonst fest oben links am Bildschirm
+
   function platzieren(imMenue){
-    var panel=document.querySelector('#modal .panel');
-    if(imMenue&&panel){ if(ecke.parentNode!==panel) panel.insertBefore(ecke,panel.firstChild); }
-    else if(ecke.parentNode!==document.body) document.body.appendChild(ecke);
-    ecke.classList.toggle('im-kasten',!!imMenue);
-    if(imMenue&&panel&&!ecke.hidden) panel.style.setProperty('--kt-zb',(ecke.offsetWidth+12)+'px');
-    if(!ecke.hidden&&!imMenue) de.style.setProperty('--kt-ecke-b',(ecke.offsetWidth+12)+'px');
-    document.body.classList.toggle('kt-menue-knopf',!!imMenue&&!ecke.hidden);
+    const panel = document.querySelector('#modal .panel');
+    if(imMenue && panel){
+      if(ecke.parentNode !== panel) panel.insertBefore(ecke, panel.firstChild);
+    } else if(ecke.parentNode !== document.body){
+      document.body.appendChild(ecke);
+    }
+    ecke.classList.toggle('im-kasten', !!imMenue);
+    if(imMenue && panel && !ecke.hidden){
+      panel.style.setProperty('--kt-zb', (ecke.offsetWidth + 12) + 'px');
+    }
+    if(!ecke.hidden && !imMenue){
+      de.style.setProperty('--kt-ecke-b', (ecke.offsetWidth + 12) + 'px');
+    }
+    document.body.classList.toggle('kt-menue-knopf', !!imMenue && !ecke.hidden);
   }
+
+  let geplant = false;
   function aktualisieren(){
-    var z=ziel();
-    knopf.hidden=!z;
-    vb.hidden=!vbGeht;
-    ecke.hidden=fensterOffen()||(knopf.hidden&&vb.hidden);
+    geplant = false;
+    const md = document.getElementById('modal');
+    const imMenue = sichtbar(md) && !sichtbarerBildschirm() && !sichtbar(document.getElementById('game'));
+    const aufStart = imMenue && offeneSeite() === 'mn-pageK';
+
+    const z = ziel();
+    knopf.hidden = !z;
+    vb.hidden = !vbGeht;
+    ecke.hidden = fensterOffen() || (knopf.hidden && vb.hidden);
     vbZeigen();
-    var md=document.getElementById('modal');
-    platzieren(sichtbar(md)&&!sichtbarerBildschirm()&&!sichtbar(document.getElementById('game')));
-    document.body.classList.toggle('kt-start', sichtbar(md)&&offeneSeite()==='mn-pageK');
+    platzieren(imMenue);
+    document.body.classList.toggle('kt-start', aufStart);
   }
-  knopf.addEventListener('click',function(){
-    var z=ziel();
+  function planen(){
+    if(!geplant){
+      geplant = true;
+      requestAnimationFrame(aktualisieren);
+    }
+  }
+
+  knopf.addEventListener('click', function(){
+    const z = ziel();
     if(z) z();
-    setTimeout(aktualisieren,0);
+    planen();
   });
-  // nach jedem Antippen und regelmäßig prüfen, ob der Knopf gebraucht wird
-  document.addEventListener('click',function(){ setTimeout(aktualisieren,0); },true);
-  document.addEventListener('keydown',function(){ setTimeout(aktualisieren,0); });
-  setInterval(aktualisieren,400);
+
+  // Ein sauberer Observer statt setInterval
+  new MutationObserver(planen).observe(document.body, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class', 'style', 'hidden']
+  });
+  document.addEventListener('keydown', planen);
+  window.addEventListener('resize', planen);
+  window.addEventListener('DOMContentLoaded', aktualisieren);
   aktualisieren();
-})();
-</script>
-<script>
-(function(){
-  const ecke = document.getElementById('kt-ecke');
-  const btn = document.getElementById('kt-zurueck');
-  const modalEl = document.getElementById('modal');
-  const panelEl = modalEl ? modalEl.querySelector('.panel') : null;
-
-  function activeMenuPageId(){
-    const act = document.querySelector('#modal .menu-page.active');
-    return act ? act.id : '';
-  }
-
-  function updateBackButton(){
-    const inModal = modalEl && getComputedStyle(modalEl).display !== 'none';
-    const pageId = activeMenuPageId();
-    const isStart = inModal && pageId === 'mn-pageK';
-
-    // Auf der Startseite ausblenden, sonst anzeigen
-    ecke.hidden = isStart;
-    document.body.classList.toggle('kt-start', isStart);
-    document.body.classList.toggle('kt-menue-knopf', inModal && !isStart);
-
-    // Im Menü oben links in den Kasten setzen, in Übungen/Spielen oben links ans Fenster
-    if(inModal && !isStart && panelEl){
-      if(ecke.parentNode !== panelEl) panelEl.prepend(ecke);
-      ecke.classList.add('im-kasten');
-    } else {
-      if(ecke.parentNode !== document.body) document.body.prepend(ecke);
-      ecke.classList.remove('im-kasten');
-    }
-  }
-
-  btn.addEventListener('click', ()=>{
-    // 1. Wenn das Tennis-/Uhr-Duell läuft
-    const gameEl = document.getElementById('game');
-    if(gameEl && getComputedStyle(gameEl).display !== 'none'){
-      if(typeof askQuit === 'function') askQuit();
-      else if(typeof goToMenu === 'function') goToMenu();
-      return;
-    }
-    // 2. Wenn ein Übungsbildschirm offen ist
-    const openScr = [
-      ['pr-screen', 'prHome'],
-      ['lu-screen', 'luHome'],
-      ['hz-screen', 'hzHome'],
-      ['sb-screen', 'sbHome']
-    ];
-    for(const [id, fn] of openScr){
-      const el = document.getElementById(id);
-      if(el && !el.hidden){
-        const homeBtn = document.getElementById(id.replace('-screen', '-home'));
-        if(homeBtn) homeBtn.click();
-        else if(typeof window[fn] === 'function') window[fn]();
-        updateBackButton();
-        return;
-      }
-    }
-    // 3. Wenn wir im Menü sind -> eine Ebene zurück bis mn-pageK
-    const backBtn = document.querySelector('#modal .menu-page.active .back-btn');
-    if(backBtn){
-      backBtn.click();
-    } else {
-      const pageId = activeMenuPageId();
-      if(pageId !== 'mn-pageK' && typeof showMenuPage === 'function'){
-        showMenuPage('mn-pageK');
-      }
-    }
-    updateBackButton();
-  });
-
-  // Bei jedem Seiten- oder Bildschirmwechsel automatisch aktualisieren
-  const obs = new MutationObserver(updateBackButton);
-  obs.observe(document.body, {subtree:true, attributes:true, attributeFilter:['class','style','hidden']});
-  window.addEventListener('DOMContentLoaded', updateBackButton);
-  updateBackButton();
 })();
 </script>
 </body></html>
